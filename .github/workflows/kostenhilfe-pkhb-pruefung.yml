@@ -1,0 +1,133 @@
+name: Kostenhilfe · PKHB-Prüfung (Fork)
+
+# Prüft wöchentlich, ob § 115 ZPO eine neuere Prozesskostenhilfebekanntmachung nennt
+# und ob die Freibeträge im Plugin mit der amtlichen Fassung übereinstimmen.
+# Bei einer Abweichung schlägt der Lauf fehl; GitHub meldet das per E-Mail.
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pkhb:
+    if: github.repository == 'psysm/claude-fuer-deutsches-recht'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: beratungshilfe-prozesskostenhilfe
+      - name: Freibeträge mit der amtlichen Bekanntmachung vergleichen
+        run: |
+          python3 - <<'PY'
+          import html
+          import os
+          import re
+          import sys
+          import time
+          import urllib.request
+          from pathlib import Path
+
+          BASE = "https://www.gesetze-im-internet.de"
+          PLUGIN = Path("beratungshilfe-prozesskostenhilfe")
+          DATEIEN = {
+              "Rechenwerte": PLUGIN / "references/rechenwerte.md",
+              "Kompaktprüfung": PLUGIN / "beratungshilfe-prozesskostenhilfe-kompakt.md",
+              "Werkstatt": PLUGIN / "beratungshilfe-prozesskostenhilfe-werkstatt.md",
+          }
+          ZEILEN = ("Erwerbstätige", "Partei, Ehegatte", "unterhaltsberechtigte Erwachsene",
+                    "Jugendliche", "Kinder vom Beginn", "Kinder bis zur")
+          EURO = re.compile(r"\b(\d{3}) Euro\b")
+
+
+          def laden(url):
+              fehler = None
+              for versuch in range(4):
+                  try:
+                      anfrage = urllib.request.Request(url, headers={"User-Agent": "pkhb-pruefung (GitHub Actions)"})
+                      with urllib.request.urlopen(anfrage, timeout=30) as antwort:
+                          zeichensatz = antwort.headers.get_content_charset() or "iso-8859-1"
+                          return antwort.read().decode(zeichensatz, errors="replace")
+                  except Exception as fehler_neu:
+                      fehler = fehler_neu
+                      time.sleep(15 * (versuch + 1))
+              raise RuntimeError(f"{url} nicht erreichbar: {fehler}")
+
+
+          def text(roh):
+              roh = re.sub(r"<[^>]+>", " ", roh)
+              return re.sub(r"\s+", " ", html.unescape(roh))
+
+
+          def tabelle(inhalt):
+              zeilen = [z for z in inhalt.splitlines() if z.startswith("|") and z.lstrip("| ").startswith(ZEILEN)]
+              return [int(x) for z in zeilen for x in EURO.findall(z)]
+
+
+          def main():
+              befunde, hinweise = [], []
+
+              fussnote = text(laden(f"{BASE}/zpo/__115.html"))
+              eintraege = re.findall(r"ab dem (\d{1,2})\.(\d{1,2})\.(\d{4}) vgl\. Bek\. v\. ([\d.]+) (.*?)\(((?:\d+\. )?PKHB (\d{4}))\)", fussnote)
+              if not eintraege:
+                  raise RuntimeError("Fußnote zu § 115 ZPO ohne erkennbare PKHB-Einträge; Seitenaufbau prüfen.")
+              neueste = max(eintraege, key=lambda e: (int(e[2]), int(e[1]), int(e[0])))
+              ab, bek, fundstelle, name, jahr = ".".join(neueste[:3]), neueste[3], neueste[4].strip(), neueste[5], neueste[6]
+              hinweise.append(f"Neueste Bekanntmachung laut § 115 ZPO: {name} vom {bek} ({fundstelle}), gültig ab {ab}.")
+
+              inhalte = {titel: pfad.read_text(encoding="utf-8") for titel, pfad in DATEIEN.items()}
+              stand = re.search(r"Prozesskostenhilfebekanntmachung (\d{4})", inhalte["Rechenwerte"])
+              if not stand:
+                  befunde.append("In den Rechenwerten ist keine Prozesskostenhilfebekanntmachung genannt.")
+              elif stand.group(1) != jahr or name != f"PKHB {jahr}":
+                  befunde.append(f"Das Plugin stützt sich auf die Prozesskostenhilfebekanntmachung {stand.group(1)}; neu ist {name}.")
+              for titel in ("Kompaktprüfung", "Werkstatt"):
+                  if f"Prozesskostenhilfebekanntmachung {jahr}" not in inhalte[titel]:
+                      befunde.append(f"{titel}: nennt die Prozesskostenhilfebekanntmachung {jahr} nicht.")
+
+              if name == f"PKHB {jahr}":
+                  seite = laden(f"{BASE}/pkhb_{jahr}/index.html")
+                  verweis = re.search(r'href="(BJNR[^"]+\.html)"', seite)
+                  if not verweis:
+                      raise RuntimeError(f"Volltext der {name} auf gesetze-im-internet.de nicht gefunden.")
+                  amtlich = [int(x) for x in EURO.findall(text(laden(f"{BASE}/pkhb_{jahr}/{verweis.group(1)}")))]
+                  hinweise.append(f"Amtliche Werte ({len(amtlich)}): {', '.join(map(str, amtlich))}")
+                  for titel in ("Rechenwerte", "Kompaktprüfung"):
+                      werte = tabelle(inhalte[titel])
+                      if werte != amtlich:
+                          befunde.append(f"{titel}: Tabelle weicht ab ({', '.join(map(str, werte))}).")
+                  bund = amtlich[0::4] if len(amtlich) == 24 else []
+                  werkstatt = next((z for z in inhalte["Werkstatt"].splitlines() if f"Prozesskostenhilfebekanntmachung {jahr}" in z), "")
+                  if bund and [int(x) for x in EURO.findall(werkstatt)] != bund:
+                      befunde.append("Werkstatt: Bundesfreibeträge weichen ab oder fehlen.")
+                  if len(amtlich) != 24:
+                      befunde.append(f"Die {name} enthält {len(amtlich)} statt 24 Beträge; geänderte Regionalspalten prüfen.")
+              else:
+                  befunde.append(f"{name} ist eine Berichtigung; Werte von Hand an der amtlichen Fassung prüfen.")
+
+              bericht = ["## PKHB-Prüfung", ""] + [f"- {h}" for h in hinweise]
+              bericht += ["", "**Ergebnis:** " + ("Abweichungen gefunden" if befunde else "Plugin entspricht der neuesten Bekanntmachung."), ""]
+              bericht += [f"- {b}" for b in befunde]
+              if befunde:
+                  betroffen = [str(p) for p in sorted(PLUGIN.rglob("*.md")) if any(f"{w} Euro" in p.read_text(encoding="utf-8") for w in (619, 282))]
+                  bericht += ["", "Dateien mit Freibeträgen: " + ", ".join(f"`{d}`" for d in betroffen)]
+              ausgabe = "\n".join(bericht)
+              print(ausgabe)
+              if os.environ.get("GITHUB_STEP_SUMMARY"):
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as datei:
+                      datei.write(ausgabe + "\n")
+              if befunde:
+                  print("::error::Freibeträge oder Fundstellen im Plugin prüfen (Details in der Zusammenfassung).")
+                  sys.exit(1)
+
+
+          try:
+              main()
+          except RuntimeError as fehler:
+              print(f"::error::{fehler}")
+              sys.exit(2)
+          PY
