@@ -1,0 +1,53 @@
+name: Linkprüfung · Fundstellen (Fork)
+
+# Ruft jeden Link auf und prüft, ob dort das Aktenzeichen oder die Vorschrift steht,
+# die der Text unmittelbar davor nennt. Ein Link, der woandershin führt (wie der frühere
+# BFH-Link zu IX R 3/22), lässt den Lauf fehlschlagen; GitHub meldet das per E-Mail.
+# Nur im Fork psysm/claude-fuer-deutsches-recht.
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      umfang:
+        description: 'kostenhilfe = Plugin Kostenhilfe (alle Links); gesamt = ganzes Repository (nur Links mit Fundstelle)'
+        type: choice
+        options: [kostenhilfe, gesamt]
+        default: kostenhilfe
+      ref:
+        description: 'Branch oder Commit, der geprüft wird'
+        type: string
+        default: kostenhilfe-1.0.3
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    if: github.repository == 'psysm/claude-fuer-deutsches-recht'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Prüfskript aus main holen
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/fork
+          path: werkzeug
+      - name: Zu prüfenden Stand holen
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref || 'kostenhilfe-1.0.3' }}
+          path: stand
+      - name: PDF-Leser installieren
+        run: python3 -m pip install --quiet pypdf
+      - name: Selbsttest
+        run: python3 werkzeug/.github/fork/linkpruefung.py --selbsttest
+      - name: Links prüfen
+        working-directory: stand
+        run: |
+          if [ "${{ inputs.umfang }}" = "gesamt" ]; then
+            python3 ../werkzeug/.github/fork/linkpruefung.py --nur-fundstellen .
+          else
+            python3 ../werkzeug/.github/fork/linkpruefung.py beratungshilfe-prozesskostenhilfe
+          fi

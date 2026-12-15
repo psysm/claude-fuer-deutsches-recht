@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Prüft, ob verlinkte Entscheidungen und Normen dort stehen, wo der Text sie verortet.
+
+Für jeden Link in den Markdown-Dateien eines Ordners wird die Fundstelle bestimmt,
+die der Text unmittelbar davor nennt:
+
+- ein Aktenzeichen (zum Beispiel ``XII ZB 636/17``, ``1 BvR 2540/12``, ``B 8 SO 13/22 R``),
+- bei gesetze-im-internet.de die Vorschrift aus der Adresse (``/zpo/__851c.html`` = § 851c).
+
+Die verlinkte Seite oder PDF-Datei wird geladen und nach dieser Fundstelle durchsucht.
+
+Ergebnis je Link:
+
+- ``OK``            Fundstelle auf der Seite gefunden.
+- ``FALSCH``        Seite geladen und lesbar, Fundstelle fehlt (der Link führt vermutlich woandershin).
+- ``TOT``           Seite antwortet mit 404 oder 410.
+- ``UNPRÜFBAR``     Seite nicht erreichbar, zu wenig Text (Skript-Seite, Captcha) oder bekannt nicht abrufbar.
+- ``OHNE ANGABE``   Vor dem Link steht keine prüfbare Fundstelle; nur die Erreichbarkeit wird geprüft.
+
+Der Lauf schlägt nur bei ``FALSCH`` und ``TOT`` fehl.
+
+Aufruf: python3 linkpruefung.py [ORDNER ...]   (Standard: beratungshilfe-prozesskostenhilfe)
+         python3 linkpruefung.py --nur-fundstellen .   (ganzes Repository, nur Links mit Fundstelle)
+         python3 linkpruefung.py --selbsttest
+"""
+
+from __future__ import annotations
+
+import concurrent.futures
+import html
+import io
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+
+STANDARD = ["beratungshilfe-prozesskostenhilfe"]
+AUSGENOMMEN_DATEIEN = re.compile(r"(-referenzen\.md$|/testakten/megaprompts/|/node_modules/|/CHANGELOG\.md$)")
+# Seiten, die ohne Browser nicht lesbar sind oder nur auf andere Dateien verweisen.
+NICHT_ABRUFBAR = ("openjur.de", "klotzkette.github.io", "github.com", "gesetze.berlin.de", "web.archive.org")
+
+LINK = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
+# Aktenzeichen: Spruchkörper, Registerzeichen, laufende Nummer/Jahr, ggf. Zusatz (R, B, B PKH).
+AZ = re.compile(
+    r"(?<![\w/])"
+    r"(?:"
+    r"(?:[IVX]{1,5}[a-z]?|\d{1,3}[a-z]?|[A-Z]\s\d{1,2}(?:/\d{1,2}[a-z]?)?)"   # Senat/Kammer, BSG/LSG: "B 8", "L 1"
+    r"\s(?:[A-Z][A-Za-z]{0,5})(?:\s[A-Z][A-Za-z]{0,4})?"                     # Registerzeichen, z. B. ZB, BvR, SO, KR, AZB
+    r"\s\d{1,5}/\d{2}"
+    r"(?:\s(?:R|B(?:\sPKH)?|PKH))?"
+    r"|VerfGH\s\d{1,4}/\d{2}|VGH\s[A-Z]\s\d{1,4}/\d{2}"
+    r"|(?:LwZB|LwZR|RiZ\(R\)|AnwZ(?:\s?\(Brfg\))?|NotZ(?:\s?\(Brfg\))?|EnVR|KVR|KZR)\s\d{1,4}/\d{2}"
+    r")(?![\w/])"
+)
+NORM_URL = re.compile(r"gesetze-im-internet\.de/([^/]+)/__([0-9]+[a-z]?)\.html")
+ART_URL = re.compile(r"gesetze-im-internet\.de/([^/]+)/art_([0-9]+[a-z]?)\.html")
+LEERZEICHEN = re.compile(r"[\s    ]+")
+MINDESTTEXT = 400
+KOPF = {"User-Agent": "Mozilla/5.0 (linkpruefung; GitHub Actions; psysm/claude-fuer-deutsches-recht)"}
+
+
+@dataclass
+class Fundstelle:
+    url: str
+    erwartet: str | None
+    art: str  # "Aktenzeichen", "Vorschrift" oder "-"
+    orte: list[str] = field(default_factory=list)
+
+
+def kompakt(text: str) -> str:
+    return LEERZEICHEN.sub("", text).lower().replace("‑", "-").replace("–", "-")
+
+
+def erwartung(segment: str, url: str, davor: str = "") -> tuple[str | None, str]:
+    norm = NORM_URL.search(url)
+    if norm:
+        return f"§ {norm.group(2)}", "Vorschrift"
+    artikel = ART_URL.search(url)
+    if artikel:
+        return f"Art {artikel.group(2)}", "Vorschrift"
+    # Erst der Text zwischen vorigem Link und diesem (samt Linktext), sonst der Satzanfang davor.
+    for bereich in (segment, davor):
+        treffer = AZ.findall(bereich)
+        if treffer:
+            return LEERZEICHEN.sub(" ", treffer[-1]).strip(), "Aktenzeichen"
+    return None, "-"
+
+
+def sammeln(ordner: list[str]) -> dict[str, Fundstelle]:
+    links: dict[tuple[str, str | None], Fundstelle] = {}
+    for wurzel in ordner:
+        for datei in sorted(Path(wurzel).rglob("*.md")):
+            pfad = datei.as_posix()
+            if AUSGENOMMEN_DATEIEN.search("/" + pfad):
+                continue
+            for nummer, zeile in enumerate(datei.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                anfang, vorige = 0, (None, "-")
+                for treffer in LINK.finditer(zeile):
+                    url = html.unescape(treffer.group(1))
+                    linktext = treffer.group(0)[: treffer.group(0).rfind("](")]
+                    segment = zeile[anfang:treffer.start()] + " " + linktext
+                    satz = re.split(r"(?<=[.;:])\s+(?=[A-ZÄÖÜ])", zeile[: treffer.start()])[-1]
+                    zwischen = zeile[anfang:treffer.start()].strip(" ,·;")
+                    anfang = treffer.end()
+                    erwartet, art = erwartung(segment, url, satz)
+                    if art == "-" and not zwischen and vorige[1] == "Aktenzeichen":
+                        erwartet, art = vorige  # zweiter Link zur selben Entscheidung, etwa [Volltext]
+                    vorige = (erwartet, art)
+                    schluessel = (url, erwartet)
+                    eintrag = links.setdefault(schluessel, Fundstelle(url, erwartet, art))
+                    eintrag.orte.append(f"{pfad}:{nummer}")
+    return {f"{k[0]}\x00{k[1]}": v for k, v in links.items()}
+
+
+def pdf_text(daten: bytes) -> str:
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return ""
+    try:
+        leser = PdfReader(io.BytesIO(daten))
+        return "\n".join((seite.extract_text() or "") for seite in leser.pages[:40])
+    except Exception:
+        return ""
+
+
+_CACHE: dict[str, tuple[int | None, str, str]] = {}
+_SPERREN: dict[str, threading.Lock] = {}
+_SPERRE = threading.Lock()
+
+
+def laden(url: str) -> tuple[int | None, str, str]:
+    """Lädt jede Adresse nur einmal, auch wenn mehrere Fundstellen auf sie zeigen."""
+    with _SPERRE:
+        sperre = _SPERREN.setdefault(url, threading.Lock())
+    with sperre:
+        if url not in _CACHE:
+            _CACHE[url] = _laden(url)
+        return _CACHE[url]
+
+
+def _laden(url: str) -> tuple[int | None, str, str]:
+    """Gibt (HTTP-Status, Text, Fehlermeldung) zurück."""
+    fehler = ""
+    for versuch in range(3):
+        try:
+            anfrage = urllib.request.Request(url, headers=KOPF)
+            with urllib.request.urlopen(anfrage, timeout=45) as antwort:
+                daten = antwort.read(25_000_000)
+                typ = antwort.headers.get("Content-Type", "")
+                if daten[:5] == b"%PDF-" or "pdf" in typ:
+                    return antwort.status, pdf_text(daten), ""
+                zeichensatz = antwort.headers.get_content_charset() or "utf-8"
+                roh = daten.decode(zeichensatz, errors="replace")
+                roh = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", roh)
+                return antwort.status, html.unescape(re.sub(r"<[^>]+>", " ", roh)), ""
+        except urllib.error.HTTPError as http:
+            if http.code in (404, 410):
+                return http.code, "", f"HTTP {http.code}"
+            fehler = f"HTTP {http.code}"
+        except Exception as anderer:  # Zeitüberschreitung, DNS, TLS
+            fehler = type(anderer).__name__ + ": " + str(anderer)[:120]
+        time.sleep(5 * (versuch + 1))
+    return None, "", fehler
+
+
+def pruefen(eintrag: Fundstelle) -> tuple[str, str]:
+    host = urllib.parse.urlparse(eintrag.url).netloc.lower()
+    if any(host == d or host.endswith("." + d) for d in NICHT_ABRUFBAR):
+        return "UNPRÜFBAR", "Seite ist ohne Browser nicht lesbar"
+    status, text, fehler = laden(eintrag.url)
+    if status in (404, 410):
+        return "TOT", fehler
+    if status is None:
+        return "UNPRÜFBAR", fehler or "nicht erreichbar"
+    if eintrag.erwartet is None:
+        return "OHNE ANGABE", f"HTTP {status}"
+    if len(kompakt(text)) < MINDESTTEXT:
+        return "UNPRÜFBAR", f"nur {len(kompakt(text))} Zeichen Text (Skript-Seite oder Captcha?)"
+    if eintrag.art == "Vorschrift":
+        zahl = eintrag.erwartet.split()[-1]
+        muster = re.compile(r"(?:§|art\.?)\s*" + re.escape(zahl) + r"(?![0-9a-z])", re.IGNORECASE)
+        return ("OK", "") if muster.search(LEERZEICHEN.sub(" ", text)) else ("FALSCH", f"{eintrag.erwartet} nicht gefunden")
+    return ("OK", "") if kompakt(eintrag.erwartet) in kompakt(text) else ("FALSCH", f"{eintrag.erwartet} nicht gefunden")
+
+
+def selbsttest() -> None:
+    faelle = {
+        "BGH, Beschluss vom 20.06.2018 – XII ZB 636/17, Rn. 8 ": "XII ZB 636/17",
+        "BVerfG, 1 BvR 2540/12, Rn. 9 ": "1 BvR 2540/12",
+        "BSG, Urteil vom 26.09.2024 – B 8 SO 13/22 R ": "B 8 SO 13/22 R",
+        "BSG, Urteil vom 11.12.2007 – B 8/9b SO 20/06 R, Rn. 15. ": "B 8/9b SO 20/06 R",
+        "LSG, Beschluss vom 23.04.2019 – L 1 KR 337/18 B PKH ": "L 1 KR 337/18 B PKH",
+        "BAG, Beschluss vom 11.02.2025 – 4 AZB 26/24, Rn. 9 ": "4 AZB 26/24",
+        "VerfGH Nordrhein-Westfalen, Beschluss vom 23.03.2021 – VerfGH 135/20 ": "VerfGH 135/20",
+        "OLG Nürnberg, 10 UF 1456/15, openJur ": "10 UF 1456/15",
+        "BFH, Urteil vom 14.02.2023 – IX R 3/22: ": "IX R 3/22",
+        "LAG Bremen (Beschluss vom 23.03.2023 – 3 Ta 3/23) ": "3 Ta 3/23",
+        "erst XII ZB 120/08, dann V ZA 3/25: ": "V ZA 3/25",
+        "BGH, Beschluss vom 14.10.2021 – LwZB 2/20, Rn. 4 f. ": "LwZB 2/20",
+        "Dienstgericht des Bundes, Beschluss vom 22.02.2006 – RiZ(R) 1/05, Rn. 5 ": "RiZ(R) 1/05",
+        "[Gerichtstext 13 Wx 3/10": "13 Wx 3/10",
+        "VerfGH Rheinland-Pfalz, Beschluss vom 17.02.2017 – VGH B 26/16 ": "VGH B 26/16",
+    }
+    for text, soll in faelle.items():
+        ist, art = erwartung(text, "https://example.org/x")
+        assert ist == soll and art == "Aktenzeichen", (text, ist)
+    assert erwartung("", "https://www.gesetze-im-internet.de/zpo/__851c.html") == ("§ 851c", "Vorschrift")
+    assert erwartung("Art. 103 GG", "https://www.gesetze-im-internet.de/gg/art_103.html") == ("Art 103", "Vorschrift")
+    assert erwartung("§ 115 Abs. 3 ZPO ", "https://example.org") == (None, "-")
+    assert kompakt("XII ZB 636/17") == kompakt("XII ZB 636/17")
+    print("Selbsttest bestanden.")
+
+
+def main(argumente: list[str]) -> int:
+    if argumente[:1] == ["--selbsttest"]:
+        selbsttest()
+        return 0
+    nur_fundstellen = "--nur-fundstellen" in argumente
+    ordner = [a for a in argumente if not a.startswith("--")] or STANDARD
+    links = sammeln(ordner)
+    if nur_fundstellen:
+        links = {k: v for k, v in links.items() if v.erwartet is not None}
+    print(f"{len(links)} Links in {', '.join(ordner)}", flush=True)
+    ergebnisse: list[tuple[str, str, Fundstelle]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        auftraege = {pool.submit(pruefen, e): e for e in links.values()}
+        for auftrag in concurrent.futures.as_completed(auftraege):
+            eintrag = auftraege[auftrag]
+            status, grund = auftrag.result()
+            ergebnisse.append((status, grund, eintrag))
+            print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}", flush=True)
+
+    reihenfolge = ["FALSCH", "TOT", "UNPRÜFBAR", "OHNE ANGABE", "OK"]
+    zaehlung = {s: sum(1 for e in ergebnisse if e[0] == s) for s in reihenfolge}
+    bericht = ["## Linkprüfung", "", f"Geprüft: {', '.join(f'`{o}`' for o in ordner)}, {len(ergebnisse)} Links", ""]
+    bericht += [f"- {s}: {zaehlung[s]}" for s in reihenfolge]
+    for status in ("FALSCH", "TOT", "UNPRÜFBAR"):
+        auswahl = sorted((e for e in ergebnisse if e[0] == status), key=lambda e: e[2].orte[0])
+        if not auswahl:
+            continue
+        bericht += ["", f"### {status}", "", "| Erwartet | Link | Fundort | Befund |", "| --- | --- | --- | --- |"]
+        for _, grund, e in auswahl:
+            orte = "<br>".join(e.orte[:3]) + (f"<br>(+{len(e.orte) - 3})" if len(e.orte) > 3 else "")
+            bericht.append(f"| {e.erwartet or '-'} | {e.url} | {orte} | {grund} |")
+    ausgabe = "\n".join(bericht)
+    print("\n" + ausgabe)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as datei:
+            datei.write(ausgabe + "\n")
+    if zaehlung["FALSCH"] or zaehlung["TOT"]:
+        print(f"::error::{zaehlung['FALSCH']} Link(s) führen nicht zur genannten Fundstelle, {zaehlung['TOT']} Link(s) sind tot.")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
