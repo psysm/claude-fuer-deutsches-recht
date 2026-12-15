@@ -605,7 +605,7 @@
       "supports": "OLG Brandenburg, 9 WF 69/24: weitere Nachforschungen nur bei ausreichendem Anlass, konkrete Zweifel (Überprüfung nach § 120a ZPO)."
     },
     {
-      "url": "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE202310089?type=1646225765",
+      "url": "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE202310057?type=1646225765",
       "checked_on": "2026-12-15",
       "supports": "BFH, IX R 3/22: Currency Token als andere Wirtschaftsgüter nach § 23 Abs. 1 Satz 1 Nr. 2 EStG; Veräußerung innerhalb eines Jahres steuerbar."
     },
@@ -929,8 +929,8 @@
   "reviewed_file_hashes": {
     "beratungshilfe-prozesskostenhilfe/skills/beratungshilfe-und-pkh-bearbeiten/SKILL.md": "e6711842133ef04a6dc3b422db497f75a6320960e4f3b8b2494d96a61871e8fc",
     "beratungshilfe-prozesskostenhilfe/references/arbeitsoberflaeche-und-visualisierung.md": "aa216cb12037cb79d2da69b750cba9aa6fc8e93bf78d002d3e76556edf11a9a5",
-    "beratungshilfe-prozesskostenhilfe/references/quellen.md": "096795aca2174a5178cbc59150ea5f20f2f2a954c9ca3cb15f6b1a7eddc0b6fd",
-    "beratungshilfe-prozesskostenhilfe/references/vermoegen-und-haerte.md": "0f2ffec7cb010d4fa9ca5bcaea40049e2b02b081281163fa1944689c6bb843fa",
+    "beratungshilfe-prozesskostenhilfe/references/quellen.md": "2944d7a7e0989c27c53f2997f4331066c4aec1261ed5489e9850f283fdd21932",
+    "beratungshilfe-prozesskostenhilfe/references/vermoegen-und-haerte.md": "a8c6ecb173b9b45ae4700213c1b57175342ff16f7eb3e23e8a34c43809a3da96",
     "beratungshilfe-prozesskostenhilfe/references/formular-ausfuellhilfe.md": "b3a095a60d01ea40c7f2c9f81b65ef3495954cb042f7b2d9369015b60efd90c1",
     "beratungshilfe-prozesskostenhilfe/skills/prozesskostenhilfe-beantragen/SKILL.md": "e17bc811473d1e7930b635ea633a7a364100c06e9610fb5784740944c038ce36"
   }
