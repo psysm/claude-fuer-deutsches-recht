@@ -27,7 +27,7 @@ jobs:
   links:
     if: github.repository == 'psysm/claude-fuer-deutsches-recht'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - name: Prüfskript aus main holen
         uses: actions/checkout@v5
@@ -47,7 +47,9 @@ jobs:
         working-directory: stand
         run: |
           if [ "${{ inputs.umfang }}" = "gesamt" ]; then
+            export LINKPRUEFUNG_MINUTEN=80
             python3 ../werkzeug/.github/fork/linkpruefung.py --nur-fundstellen .
           else
+            export LINKPRUEFUNG_MINUTEN=30
             python3 ../werkzeug/.github/fork/linkpruefung.py beratungshilfe-prozesskostenhilfe
           fi

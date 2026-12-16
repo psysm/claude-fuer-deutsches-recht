@@ -145,28 +145,57 @@ def laden(url: str) -> tuple[int | None, str, str]:
         return _CACHE[url]
 
 
+_HOST_SPERREN: dict[str, threading.Semaphore] = {}
+FRIST = time.monotonic() + float(os.environ.get("LINKPRUEFUNG_MINUTEN", "40")) * 60
+
+
+def _host_sperre(url: str) -> threading.Semaphore:
+    host = urllib.parse.urlparse(url).netloc.lower()
+    with _SPERRE:
+        return _HOST_SPERREN.setdefault(host, threading.Semaphore(2))
+
+
+def _lesen(antwort, ende: float) -> bytes:
+    teile, groesse = [], 0
+    while True:
+        if time.monotonic() > ende:
+            raise TimeoutError("Lesen dauerte länger als 60 Sekunden")
+        stueck = antwort.read(65536)
+        if not stueck:
+            return b"".join(teile)
+        teile.append(stueck)
+        groesse += len(stueck)
+        if groesse > 25_000_000:
+            return b"".join(teile)
+
+
 def _laden(url: str) -> tuple[int | None, str, str]:
     """Gibt (HTTP-Status, Text, Fehlermeldung) zurück."""
     fehler = ""
-    for versuch in range(3):
+    for versuch in range(2):
+        if time.monotonic() > FRIST:
+            return None, "", "Gesamtzeit abgelaufen, nicht mehr geladen"
         try:
-            anfrage = urllib.request.Request(url, headers=KOPF)
-            with urllib.request.urlopen(anfrage, timeout=45) as antwort:
-                daten = antwort.read(25_000_000)
-                typ = antwort.headers.get("Content-Type", "")
-                if daten[:5] == b"%PDF-" or "pdf" in typ:
-                    return antwort.status, pdf_text(daten), ""
-                zeichensatz = antwort.headers.get_content_charset() or "utf-8"
-                roh = daten.decode(zeichensatz, errors="replace")
-                roh = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", roh)
-                return antwort.status, html.unescape(re.sub(r"<[^>]+>", " ", roh)), ""
+            with _host_sperre(url):
+                anfrage = urllib.request.Request(url, headers=KOPF)
+                with urllib.request.urlopen(anfrage, timeout=30) as antwort:
+                    daten = _lesen(antwort, time.monotonic() + 60)
+                    typ = antwort.headers.get("Content-Type", "")
+                    status = antwort.status
+                    zeichensatz = antwort.headers.get_content_charset() or "utf-8"
+                time.sleep(0.5)
+            if daten[:5] == b"%PDF-" or "pdf" in typ:
+                return status, pdf_text(daten), ""
+            roh = daten.decode(zeichensatz, errors="replace")
+            roh = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", roh)
+            return status, html.unescape(re.sub(r"<[^>]+>", " ", roh)), ""
         except urllib.error.HTTPError as http:
             if http.code in (404, 410):
                 return http.code, "", f"HTTP {http.code}"
             fehler = f"HTTP {http.code}"
         except Exception as anderer:  # Zeitüberschreitung, DNS, TLS
             fehler = type(anderer).__name__ + ": " + str(anderer)[:120]
-        time.sleep(5 * (versuch + 1))
+        time.sleep(3 * (versuch + 1))
     return None, "", fehler
 
 
@@ -229,13 +258,13 @@ def main(argumente: list[str]) -> int:
         links = {k: v for k, v in links.items() if v.erwartet is not None}
     print(f"{len(links)} Links in {', '.join(ordner)}", flush=True)
     ergebnisse: list[tuple[str, str, Fundstelle]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         auftraege = {pool.submit(pruefen, e): e for e in links.values()}
         for auftrag in concurrent.futures.as_completed(auftraege):
             eintrag = auftraege[auftrag]
             status, grund = auftrag.result()
             ergebnisse.append((status, grund, eintrag))
-            print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}", flush=True)
+            print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}  {grund}", flush=True)
 
     reihenfolge = ["FALSCH", "TOT", "UNPRÜFBAR", "OHNE ANGABE", "OK"]
     zaehlung = {s: sum(1 for e in ergebnisse if e[0] == s) for s in reihenfolge}
