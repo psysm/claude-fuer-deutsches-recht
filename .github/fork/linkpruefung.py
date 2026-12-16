@@ -332,13 +332,14 @@ def _json(url: str):
         return json.load(antwort)
 
 
-def _enthaelt(url: str, aktenzeichen: str) -> bool:
+def _enthaelt(url: str, aktenzeichen: str) -> bool | None:
+    """True/False nach Abruf; None, wenn die Seite nicht abrufbar war."""
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=KOPF), timeout=40) as antwort:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=KOPF), timeout=20) as antwort:
             text = html.unescape(re.sub(r"<[^>]+>", " ", antwort.read(8_000_000).decode("utf-8", "replace")))
         return kompakt(aktenzeichen) in kompakt(text)
     except Exception:
-        return False
+        return None
 
 
 def vorschlag(aktenzeichen: str, datum: str | None) -> str:
@@ -352,7 +353,7 @@ def vorschlag(aktenzeichen: str, datum: str | None) -> str:
     ergebnis = ""
     try:
         daten = _json("https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung?"
-                      + urllib.parse.urlencode({"searchTerm": aktenzeichen, "size": 20}))
+                      + urllib.parse.urlencode({"fileNumber": aktenzeichen, "size": 20}))
         faelle = [t.get("item", {}) for t in daten.get("member", [])]
         faelle = [f for f in faelle if aktenzeichen in (f.get("fileNumbers") or [])]
         if datum:
@@ -360,7 +361,9 @@ def vorschlag(aktenzeichen: str, datum: str | None) -> str:
         if len(faelle) == 1:
             url = ("https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid="
                    f"{faelle[0]['documentNumber']}&psml=bsjrsprod.psml&max=true")
-            if _enthaelt(url, aktenzeichen):
+            # Dokumentnummer und Aktenzeichen stammen aus der amtlichen API; nur ein ausdrücklich
+            # negativer Abruf verwirft den Vorschlag.
+            if _enthaelt(url, aktenzeichen) is not False:
                 ergebnis = f"{url} ({faelle[0].get('courtName')}, {faelle[0].get('decisionDate')})"
     except Exception:
         pass
@@ -373,7 +376,7 @@ def vorschlag(aktenzeichen: str, datum: str | None) -> str:
                 faelle = [f for f in faelle if f.get("date") == datum]
             if len(faelle) == 1:
                 url = f"https://de.openlegaldata.io/case/{faelle[0]['slug']}"
-                if _enthaelt(url, aktenzeichen):
+                if _enthaelt(url, aktenzeichen) is True:
                     ergebnis = f"{url} ({faelle[0]['court']['name']}, {faelle[0]['date']})"
             elif len(faelle) > 1:
                 ergebnis = "mehrdeutig, Datum im Zitat fehlt: " + "; ".join(
@@ -434,13 +437,18 @@ def main(argumente: list[str]) -> int:
         for auftrag in concurrent.futures.as_completed(auftraege):
             eintrag = auftraege[auftrag]
             status, grund = auftrag.result()
-            neu = ""
-            if (status in VORSCHLAG_FUER and eintrag.art == "Aktenzeichen"
-                    and not _host(eintrag.url).endswith(EIGENE_DATEIEN)):
-                neu = vorschlag(eintrag.erwartet, eintrag.datum)
-            eintrag.vorschlag = neu
             ergebnisse.append((status, grund, eintrag))
             print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}  {grund}", flush=True)
+
+    offen = [e for st, _, e in ergebnisse if st in VORSCHLAG_FUER and e.art == "Aktenzeichen"
+             and not _host(e.url).endswith(EIGENE_DATEIEN)]
+    ende = time.monotonic() + float(os.environ.get("LINKPRUEFUNG_VORSCHLAG_MINUTEN", "20")) * 60
+    def _vorschlagen(e: Fundstelle) -> None:
+        if time.monotonic() < ende:
+            e.vorschlag = vorschlag(e.erwartet, e.datum)
+    print(f"Suche Ersatzlinks für {len(offen)} Links …", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(_vorschlagen, offen))
 
     reihenfolge = ["FALSCH", "TOT", "UMGELEITET", "UNSPEZIFISCH", "MEDIENDATEI", "UNPRÜFBAR", "ÜBERSPRUNGEN",
                    "OHNE ANGABE", "OK"]
