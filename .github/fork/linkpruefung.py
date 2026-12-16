@@ -62,6 +62,25 @@ MONATE = {m: i for i, m in enumerate(("januar", "februar", "märz", "april", "ma
                                       "september", "oktober", "november", "dezember"), 1)}
 DATUM = re.compile(r"(?:vom|v\.)\s*(\d{1,2})\.\s?(\d{1,2}\.|" + "|".join(MONATE) + r")\s?(\d{4})", re.IGNORECASE)
 EIGENE_DATEIEN = ("raw.githubusercontent.com", "github.com", "klotzkette.github.io")
+BLOSSES_DATUM = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2}\.)(\d{4})(?!\d)")
+GERICHTSARTEN = {  # Abkürzung oder Wort -> Gerichtsart; längere Wörter zuerst prüfen
+    "bverfg": "bundesverfassungsgericht", "bgh": "bundesgerichtshof", "bag": "bundesarbeitsgericht",
+    "bsg": "bundessozialgericht", "bfh": "bundesfinanzhof", "bverwg": "bundesverwaltungsgericht",
+    "eugh": "gerichtshof der europäischen union", "olg": "oberlandesgericht", "lg": "landgericht",
+    "ag": "amtsgericht", "lag": "landesarbeitsgericht", "lsg": "landessozialgericht",
+    "ovg": "oberverwaltungsgericht", "vgh": "verwaltungsgerichtshof", "vg": "verwaltungsgericht",
+    "kg": "kammergericht", "sg": "sozialgericht", "fg": "finanzgericht", "arbg": "arbeitsgericht",
+    "verfgh": "verfassungsgerichtshof", "lfg": "landesfinanzgericht", "bpatg": "bundespatentgericht",
+}
+ARTWOERTER = sorted(set(GERICHTSARTEN.values()) | {"europäischer gerichtshof"}, key=len, reverse=True)
+ABKUERZUNGEN = ("BVerfG", "BGH", "BAG", "BSG", "BFH", "BVerwG", "EuGH", "OLG", "LG", "AG", "LAG", "LSG", "OVG",
+                "VGH", "VG", "KG", "SG", "FG", "ArbG", "VerfGH", "LFG", "BPatG")
+GERICHT = re.compile(r"\b(" + "|".join(sorted(ABKUERZUNGEN, key=len, reverse=True)) + "|"
+                     + "|".join(w.capitalize() for w in ARTWOERTER if " " not in w)
+                     + r")\b(?:\s+([A-ZÄÖÜ][a-zäöüß]{2,}))?")
+KEIN_ORT = {"urteil", "beschluss", "hinweisbeschluss", "vorlagebeschluss", "entscheidung", "teilurteil",
+            "endurteil", "versäumnisurteil", "gerichtsbescheid", "zwischenurteil", "kammerbeschluss",
+            "großer", "senat", "vom", "und", "oder", "zur", "zum", "mit", "nach"}
 LINK = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
 # Aktenzeichen: Spruchkörper, Registerzeichen, laufende Nummer/Jahr, ggf. Zusatz (R, B, B PKH).
 AZ = re.compile(
@@ -89,7 +108,9 @@ class Fundstelle:
     art: str  # "Aktenzeichen", "Vorschrift" oder "-"
     orte: list[str] = field(default_factory=list)
     datum: str | None = None  # Entscheidungsdatum aus dem Zitat, JJJJ-MM-TT
+    gericht: tuple | None = None  # (Gerichtsart, Ortsanfang) aus dem Zitat
     vorschlag: str = ""
+    quelle: str = ""  # Gericht und Datum des Treffers oder Grund, warum keiner übernommen wurde
 
 
 def kompakt(text: str) -> str:
@@ -120,9 +141,10 @@ def erwartung(segment: str, url: str, davor: str = "") -> tuple[str | None, str]
 
 
 def zitatdatum(*bereiche: str) -> str | None:
-    """Letztes Entscheidungsdatum ("vom 20.06.2018", "vom 20. Juni 2018") im Zitat."""
-    for bereich in bereiche:
-        treffer = DATUM.findall(bereich)
+    """Letztes Entscheidungsdatum ("vom 20.06.2018", "vom 20. Juni 2018") im Zitat; im eigenen
+    Zitatabschnitt (erster Bereich) zählt auch ein bloßes Datum ("BGH, 11.11.2022, V ZR 213/21")."""
+    for nummer, bereich in enumerate(bereiche):
+        treffer = DATUM.findall(bereich) or (BLOSSES_DATUM.findall(bereich) if nummer == 0 else [])
         if treffer:
             tag, monat, jahr = treffer[-1]
             monat = monat.rstrip(".")
@@ -134,6 +156,42 @@ def zitatdatum(*bereiche: str) -> str | None:
     return None
 
 
+def gerichtsart(name: str) -> str | None:
+    """Gerichtsart aus einer Gerichtsbezeichnung (Abkürzung oder ausgeschrieben)."""
+    klein = name.lower()
+    for wort in re.findall(r"[a-zäöüß]+", klein):
+        if wort in GERICHTSARTEN and wort != "ag" or wort == "ag" and klein.strip() == "ag":
+            return GERICHTSARTEN[wort]
+    for art in ARTWOERTER:
+        if art in klein:
+            return "gerichtshof der europäischen union" if art == "europäischer gerichtshof" else art
+    return None
+
+
+def zitatgericht(*bereiche: str) -> tuple | None:
+    """Letztes Gericht im Zitat als (Gerichtsart, Ortsanfang oder None)."""
+    for bereich in bereiche:
+        treffer = [t for t in GERICHT.finditer(bereich)
+                   if not (t.group(1) == "AG" and not t.group(2))]  # "AG" ohne Ort ist meist eine Gesellschaft
+        if treffer:
+            t = treffer[-1]
+            art = GERICHTSARTEN.get(t.group(1).lower()) or gerichtsart(t.group(1))
+            ort = t.group(2)
+            ort = ort.lower()[:4] if ort and ort.lower() not in KEIN_ORT else None
+            if art:
+                return art, ort
+    return None
+
+
+def gericht_passt(zitat: tuple | None, treffer: str) -> bool:
+    if not zitat:
+        return True
+    art, ort = zitat
+    if gerichtsart(treffer) != art:
+        return False
+    return not ort or ort in treffer.lower()
+
+
 def sammeln(ordner: list[str]) -> dict[str, Fundstelle]:
     links: dict[tuple[str, str | None], Fundstelle] = {}
     for wurzel in ordner:
@@ -142,7 +200,7 @@ def sammeln(ordner: list[str]) -> dict[str, Fundstelle]:
             if AUSGENOMMEN_DATEIEN.search("/" + pfad):
                 continue
             for nummer, zeile in enumerate(datei.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                anfang, vorige = 0, (None, "-")
+                anfang, vorige, zeilenkontext = 0, (None, "-"), {}
                 for treffer in LINK.finditer(zeile):
                     url = html.unescape(treffer.group(1))
                     linktext = treffer.group(0)[: treffer.group(0).rfind("](")]
@@ -158,6 +216,14 @@ def sammeln(ordner: list[str]) -> dict[str, Fundstelle]:
                     eintrag = links.setdefault(schluessel, Fundstelle(url, erwartet, art))
                     if art == "Aktenzeichen" and not eintrag.datum:
                         eintrag.datum = zitatdatum(segment, satz)
+                    if art == "Aktenzeichen" and not eintrag.gericht:
+                        vor_az = segment[: segment.rfind(erwartet)] if erwartet and erwartet in segment else segment
+                        eintrag.gericht = zitatgericht(vor_az, satz)
+                    if art == "Aktenzeichen":
+                        # Weitere Links zur selben Entscheidung in derselben Zeile übernehmen Datum und Gericht.
+                        frueher = zeilenkontext.setdefault(erwartet, (eintrag.datum, eintrag.gericht))
+                        eintrag.datum = eintrag.datum or frueher[0]
+                        eintrag.gericht = eintrag.gericht or frueher[1]
                     eintrag.orte.append(f"{pfad}:{nummer}")
     return {f"{k[0]}\x00{k[1]}": v for k, v in links.items()}
 
@@ -342,45 +408,63 @@ def _enthaelt(url: str, aktenzeichen: str) -> bool | None:
         return None
 
 
-def vorschlag(aktenzeichen: str, datum: str | None) -> str:
+def waehlen(treffer: list[tuple[str, str, str]], datum: str | None, gericht: tuple | None) -> tuple[str, str]:
+    """Wählt aus (Gericht, Datum, Adresse) höchstens einen Treffer, der zu Gericht und Datum im Zitat passt.
+    Rückgabe: (Adresse oder "", Gericht und Datum oder Grund)."""
+    if not treffer:
+        return "", "nicht gefunden"
+    passend = [t for t in treffer if gericht_passt(gericht, t[0])]
+    if not passend:
+        return "", f"verworfen: Treffer bei {treffer[0][0]}, Zitat nennt anderes Gericht"
+    if datum:
+        gleich = [t for t in passend if t[1] == datum]
+        if not gleich:
+            return "", f"verworfen: Treffer {passend[0][0]} {passend[0][1]}, Zitat nennt {datum}"
+        passend = gleich
+    if len({(gerichtsart(t[0]), t[1]) for t in passend}) == 1:
+        return passend[0][2], f"{passend[0][0]}, {passend[0][1]}"
+    zusatz = "" if datum else ", Datum im Zitat fehlt"
+    return "", f"mehrdeutig{zusatz}: " + "; ".join(f"{t[0]} {t[1]} {t[2]}" for t in passend[:3])
+
+
+def vorschlag(aktenzeichen: str, datum: str | None, gericht: tuple | None = None) -> tuple[str, str]:
     """Sucht eine abrufbare Fundstelle: Bundesgerichte über rechtsprechung-im-internet.de
-    (Dokumentnummer aus NeuRIS), übrige Gerichte über Open Legal Data. Das Datum aus dem
-    Zitat schließt gleichlautende Aktenzeichen anderer Gerichte aus; der Vorschlag wird
-    nur genannt, wenn das Aktenzeichen auf der Zielseite steht."""
-    schluessel = (aktenzeichen, datum)
+    (Dokumentnummer aus NeuRIS), übrige Gerichte über Open Legal Data. Gericht und Datum aus dem
+    Zitat schließen gleichlautende Aktenzeichen anderer Gerichte aus; mehrere passende Treffer
+    ohne Datum bleiben mehrdeutig. Rückgabe: (Adresse oder "", Gericht und Datum oder Grund)."""
+    schluessel = (aktenzeichen, datum, gericht)
     if schluessel in _VORSCHLAEGE:
         return _VORSCHLAEGE[schluessel]
-    ergebnis = ""
+    ergebnis = ("", "nicht gefunden")
+    neuris_fehlt = True
     try:
         daten = _json("https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung?"
                       + urllib.parse.urlencode({"fileNumber": aktenzeichen, "size": 20}))
         faelle = [t.get("item", {}) for t in daten.get("member", [])]
-        faelle = [f for f in faelle if aktenzeichen in (f.get("fileNumbers") or [])]
-        if datum:
-            faelle = [f for f in faelle if f.get("decisionDate") == datum] or (faelle if not faelle else [])
-        if len(faelle) == 1:
-            url = ("https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid="
-                   f"{faelle[0]['documentNumber']}&psml=bsjrsprod.psml&max=true")
+        treffer = [(f.get("courtName") or "", f.get("decisionDate") or "",
+                    "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid="
+                    f"{f.get('documentNumber')}&psml=bsjrsprod.psml&max=true")
+                   for f in faelle if aktenzeichen in (f.get("fileNumbers") or [])]
+        if treffer:
+            ergebnis = waehlen(treffer, datum, gericht)
+            # Nur ein Treffer bei einem anderen Gericht gibt Open Legal Data noch eine Chance.
+            neuris_fehlt = ergebnis[1].endswith("Zitat nennt anderes Gericht")
             # Dokumentnummer und Aktenzeichen stammen aus der amtlichen API; nur ein ausdrücklich
             # negativer Abruf verwirft den Vorschlag.
-            if _enthaelt(url, aktenzeichen) is not False:
-                ergebnis = f"{url} ({faelle[0].get('courtName')}, {faelle[0].get('decisionDate')})"
+            if ergebnis[0] and _enthaelt(ergebnis[0], aktenzeichen) is False:
+                ergebnis = ("", "rechtsprechung-im-internet.de: Seite ohne Aktenzeichen")
     except Exception:
         pass
-    if not ergebnis:
+    if neuris_fehlt:
         try:
             daten = _json("https://de.openlegaldata.io/api/cases/?"
                           + urllib.parse.urlencode({"format": "json", "file_number": aktenzeichen}))
-            faelle = daten.get("results", [])
-            if datum:
-                faelle = [f for f in faelle if f.get("date") == datum]
-            if len(faelle) == 1:
-                url = f"https://de.openlegaldata.io/case/{faelle[0]['slug']}"
-                if _enthaelt(url, aktenzeichen) is True:
-                    ergebnis = f"{url} ({faelle[0]['court']['name']}, {faelle[0]['date']})"
-            elif len(faelle) > 1:
-                ergebnis = "mehrdeutig, Datum im Zitat fehlt: " + "; ".join(
-                    f"{f['court']['name']} {f['date']} https://de.openlegaldata.io/case/{f['slug']}" for f in faelle[:3])
+            treffer = [(f["court"]["name"], f.get("date") or "", f"https://de.openlegaldata.io/case/{f['slug']}")
+                       for f in daten.get("results", [])]
+            if treffer:
+                ergebnis = waehlen(treffer, datum, gericht)
+                if ergebnis[0] and _enthaelt(ergebnis[0], aktenzeichen) is not True:
+                    ergebnis = ("", "Open Legal Data: Seite ohne Aktenzeichen oder nicht abrufbar")
         except Exception:
             pass
     _VORSCHLAEGE[schluessel] = ergebnis
@@ -389,6 +473,65 @@ def vorschlag(aktenzeichen: str, datum: str | None) -> str:
 
 
 VORSCHLAG_FUER = ("FALSCH", "TOT", "UMGELEITET", "UNSPEZIFISCH", "MEDIENDATEI", "ÜBERSPRUNGEN", "UNPRÜFBAR")
+# Gesetzes- und Gesetzblattseiten: ein davor stehendes Aktenzeichen gehört nicht zu diesem Link.
+GESETZESSEITEN = ("gesetze-im-internet.de", "recht.bund.de", "gesetze-bayern.de")
+
+
+def eigene_datei(url: str) -> bool:
+    return _host(url).endswith(EIGENE_DATEIEN) or "/docs/downloads/" in url
+
+
+def braucht_vorschlag(status: str, e: Fundstelle) -> bool:
+    return (status in VORSCHLAG_FUER and e.art == "Aktenzeichen" and not eigene_datei(e.url)
+            and not _host(e.url).endswith(GESETZESSEITEN))
+
+
+ERKLAERUNG = {
+    "UMGELEITET": "Der Server leitet die alte Adresse auf eine Such- oder Übersichtsseite um.",
+    "MEDIENDATEI": "Der Link führt auf eine Audio- oder Videodatei statt auf den Entscheidungstext.",
+    "UNSPEZIFISCH": "Der Link zeigt nur auf eine Start- oder Suchseite des Gerichts.",
+    "TOT": "Die Seite antwortet mit 404 oder 410.",
+    "FALSCH": "Die Seite nennt das zitierte Aktenzeichen nicht. Teils ist der Link bewusst eine andere Quelle "
+              "(Tabelle, Pressemitteilung, Gesetzblatt); bitte im Einzelfall prüfen.",
+}
+
+
+def bericht_md(ergebnisse: list, ordner: list[str], stand: str) -> str:
+    """Bericht zum Weitergeben: Teil A reparaturbedürftige Links nach Befund und Plugin,
+    Teil B nicht prüfbare Links mit einer zusätzlichen prüfbaren Quelle."""
+    def zelle(e: Fundstelle) -> str:
+        return f"{e.vorschlag}<br>({e.quelle})" if e.vorschlag else f"– ({e.quelle or 'nicht gesucht'})"
+    teil_a = {st: [e for s, _, e in ergebnisse if s == st and braucht_vorschlag(s, e)] for st in ERKLAERUNG}
+    teil_b = sorted((e for s, _, e in ergebnisse if s in ("UNPRÜFBAR", "ÜBERSPRUNGEN") and braucht_vorschlag(s, e)),
+                    key=lambda e: e.orte[0])
+    zeilen = [f"# Linkprüfung vom {stand}", "",
+              f"Automatischer Abgleich aller Links in {', '.join(f'`{o}`' for o in ordner)}, vor denen ein "
+              "Aktenzeichen steht: Die verlinkte Seite wird geladen und nach dem zitierten Aktenzeichen durchsucht.", "",
+              "**Ersatzvorschläge:** Bundesgerichte über rechtsprechung-im-internet.de (Dokumentnummer aus der "
+              "NeuRIS-API), andere Gerichte über Open Legal Data. Gericht und Datum des Treffers müssen zum Zitat "
+              "passen; mehrere passende Treffer ohne Datum im Zitat bleiben mehrdeutig. Randnummern sind nicht geprüft.",
+              "", "## Übersicht", "", "| Befund | Links | davon mit Ersatzvorschlag |", "| --- | ---: | ---: |"]
+    for st, liste in teil_a.items():
+        zeilen.append(f"| {st} | {len(liste)} | {sum(1 for e in liste if e.vorschlag)} |")
+    zeilen += [f"| nur zusätzliche Quelle (Link nicht automatisch prüfbar) | {len(teil_b)} | "
+               f"{sum(1 for e in teil_b if e.vorschlag)} |", "", "## Teil A: Links reparieren"]
+    kopf = ["| Fundort | Aktenzeichen | bisheriger Link | Vorschlag |", "| --- | --- | --- | --- |"]
+    for st, liste in teil_a.items():
+        if not liste:
+            continue
+        zeilen += ["", f"### {st} ({len(liste)})", "", ERKLAERUNG[st]]
+        plugins: dict[str, list] = {}
+        for e in sorted(liste, key=lambda e: e.orte[0]):
+            plugins.setdefault(e.orte[0].split("/", 1)[0], []).append(e)
+        for plugin, eintraege in plugins.items():
+            zeilen += ["", f"**{plugin}** ({len(eintraege)})", ""] + kopf
+            zeilen += [f"| {'<br>'.join(e.orte)} | {e.erwartet} | {e.url} | {zelle(e)} |" for e in eintraege]
+    if teil_b:
+        zeilen += ["", "## Teil B: zusätzliche prüfbare Quelle", "",
+                   "Diese Links sind nicht nachweislich falsch, aber maschinell nicht prüfbar (etwa openJur oder "
+                   "Zeitüberschreitung). Ein zusätzlicher Link auf eine prüfbare Quelle macht sie kontrollierbar.", ""]
+        zeilen += kopf + [f"| {'<br>'.join(e.orte)} | {e.erwartet} | {e.url} | {zelle(e)} |" for e in teil_b]
+    return "\n".join(zeilen) + "\n"
 
 
 def selbsttest() -> None:
@@ -418,6 +561,25 @@ def selbsttest() -> None:
     assert erwartung("Art. 103 GG", "https://www.gesetze-im-internet.de/gg/art_103.html") == ("Art 103", "Vorschrift")
     assert erwartung("§ 115 Abs. 3 ZPO ", "https://example.org") == (None, "-")
     assert kompakt("XII ZB 636/17") == kompakt("XII ZB 636/17")
+    # Gericht und Datum aus dem Zitat
+    assert zitatdatum("BGH, 11.11.2022, V ZR 213/21") == "2022-11-11"
+    assert zitatgericht("LG Freiburg, Urteil vom 21.09.2023 – ") == ("landgericht", "frei")
+    assert zitatgericht("LAG Hessen, ") == ("landesarbeitsgericht", "hess")
+    assert zitatgericht("Hanseatisches OLG, Urteil vom 12.10.2023 – ") == ("oberlandesgericht", None)
+    assert zitatgericht("Die Interstate AG schuldet nach ") is None
+    assert gericht_passt(("bundesgerichtshof", None), "Bundesgerichtshof")
+    assert gericht_passt(("bundesgerichtshof", None), "BGH")
+    assert not gericht_passt(("arbeitsgericht", "berl"), "Landesarbeitsgericht Berlin-Brandenburg")
+    # Auswahl: anderes Gericht, anderes Datum, mehrdeutig ohne Datum, doppelter Treffer am selben Tag
+    bochum = [("Landgericht Bochum", "2021-08-11", "https://x/bochum")]
+    assert waehlen(bochum, "2023-09-21", ("landgericht", "frei"))[1].startswith("verworfen: Treffer bei Landgericht Bochum")
+    assert waehlen(bochum, "2023-09-21", None)[1].startswith("verworfen: Treffer Landgericht Bochum 2021-08-11")
+    bvl = [("BVerfG", "2012-06-13", "a"), ("BVerfG", "2012-10-01", "b"), ("BVerfG", "2012-07-18", "c")]
+    assert waehlen(bvl, None, ("bundesverfassungsgericht", None))[1].startswith("mehrdeutig, Datum im Zitat fehlt")
+    assert waehlen(bvl, "2012-07-18", None) == ("c", "BVerfG, 2012-07-18")
+    vzr = [("BGH", "2022-11-11", "u1"), ("BGH", "2022-11-11", "u2")]
+    assert waehlen(vzr, "2022-11-11", ("bundesgerichtshof", None)) == ("u1", "BGH, 2022-11-11")
+    assert waehlen([], None, None) == ("", "nicht gefunden")
     print("Selbsttest bestanden.")
 
 
@@ -440,12 +602,13 @@ def main(argumente: list[str]) -> int:
             ergebnisse.append((status, grund, eintrag))
             print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}  {grund}", flush=True)
 
-    offen = [e for st, _, e in ergebnisse if st in VORSCHLAG_FUER and e.art == "Aktenzeichen"
-             and not _host(e.url).endswith(EIGENE_DATEIEN)]
+    offen = [e for st, _, e in ergebnisse if braucht_vorschlag(st, e)]
     ende = time.monotonic() + float(os.environ.get("LINKPRUEFUNG_VORSCHLAG_MINUTEN", "20")) * 60
     def _vorschlagen(e: Fundstelle) -> None:
         if time.monotonic() < ende:
-            e.vorschlag = vorschlag(e.erwartet, e.datum)
+            e.vorschlag, e.quelle = vorschlag(e.erwartet, e.datum, e.gericht)
+        else:
+            e.quelle = "nicht gesucht (Zeitgrenze)"
     print(f"Suche Ersatzlinks für {len(offen)} Links …", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(_vorschlagen, offen))
@@ -466,9 +629,12 @@ def main(argumente: list[str]) -> int:
             orte = "<br>".join(e.orte[:3]) + (f"<br>(+{len(e.orte) - 3})" if len(e.orte) > 3 else "")
             bericht.append(f"| {e.erwartet or '-'} | {e.url} | {orte} | {grund} | {e.vorschlag or '–'} |")
     with open("linkpruefung-ergebnis.json", "w", encoding="utf-8") as datei:
-        json.dump([{"status": st, "befund": gr, "erwartet": e.erwartet, "datum": e.datum, "link": e.url,
-                    "fundorte": e.orte, "vorschlag": e.vorschlag} for st, gr, e in ergebnisse
+        json.dump([{"status": st, "befund": gr, "erwartet": e.erwartet, "datum": e.datum,
+                    "gericht": " ".join(x for x in e.gericht if x) if e.gericht else None, "link": e.url,
+                    "fundorte": e.orte, "vorschlag": e.vorschlag, "quelle": e.quelle} for st, gr, e in ergebnisse
                    if st not in ("OK", "OHNE ANGABE")], datei, ensure_ascii=False, indent=1)
+    with open("linkpruefung-bericht.md", "w", encoding="utf-8") as datei:
+        datei.write(bericht_md(ergebnisse, ordner, time.strftime("%d.%m.%Y")))
     ausgabe = "\n".join(bericht)
     print("\n" + ausgabe)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
