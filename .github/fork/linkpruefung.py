@@ -16,6 +16,7 @@ Ergebnis je Link:
 - ``TOT``           Seite antwortet mit 404 oder 410.
 - ``UNPRÜFBAR``     Seite nicht erreichbar, zu wenig Text (Skript-Seite, Captcha) oder bekannt nicht abrufbar.
 - ``OHNE ANGABE``   Vor dem Link steht keine prüfbare Fundstelle; nur die Erreichbarkeit wird geprüft.
+- ``ÜBERSPRUNGEN``  Seite ist ohne Browser grundsätzlich nicht lesbar (openJur, Download-Seiten); Sichtprüfung nötig.
 
 Der Lauf schlägt nur bei ``FALSCH`` und ``TOT`` fehl.
 
@@ -149,10 +150,18 @@ _HOST_SPERREN: dict[str, threading.Semaphore] = {}
 FRIST = time.monotonic() + float(os.environ.get("LINKPRUEFUNG_MINUTEN", "40")) * 60
 
 
+EINZELN = ("gesetze-im-internet.de", "bundesgerichtshof.de", "bverfg.de", "bundesverfassungsgericht.de")
+_AUSFAELLE: dict[str, int] = {}
+
+
+def _host(url: str) -> str:
+    return urllib.parse.urlparse(url).netloc.lower()
+
+
 def _host_sperre(url: str) -> threading.Semaphore:
-    host = urllib.parse.urlparse(url).netloc.lower()
+    host = _host(url)
     with _SPERRE:
-        return _HOST_SPERREN.setdefault(host, threading.Semaphore(2))
+        return _HOST_SPERREN.setdefault(host, threading.Semaphore(1 if host.endswith(EINZELN) else 2))
 
 
 def _lesen(antwort, ende: float) -> bytes:
@@ -172,18 +181,22 @@ def _lesen(antwort, ende: float) -> bytes:
 def _laden(url: str) -> tuple[int | None, str, str]:
     """Gibt (HTTP-Status, Text, Fehlermeldung) zurück."""
     fehler = ""
-    for versuch in range(2):
+    host = _host(url)
+    for versuch in range(3):
         if time.monotonic() > FRIST:
             return None, "", "Gesamtzeit abgelaufen, nicht mehr geladen"
+        if _AUSFAELLE.get(host, 0) >= 4:
+            return None, "", "Server antwortete wiederholt nicht, übrige Links übersprungen"
         try:
             with _host_sperre(url):
                 anfrage = urllib.request.Request(url, headers=KOPF)
-                with urllib.request.urlopen(anfrage, timeout=30) as antwort:
+                with urllib.request.urlopen(anfrage, timeout=40) as antwort:
                     daten = _lesen(antwort, time.monotonic() + 60)
                     typ = antwort.headers.get("Content-Type", "")
                     status = antwort.status
                     zeichensatz = antwort.headers.get_content_charset() or "utf-8"
-                time.sleep(0.5)
+                time.sleep(1.0)
+            _AUSFAELLE[host] = 0
             if daten[:5] == b"%PDF-" or "pdf" in typ:
                 return status, pdf_text(daten), ""
             roh = daten.decode(zeichensatz, errors="replace")
@@ -195,14 +208,17 @@ def _laden(url: str) -> tuple[int | None, str, str]:
             fehler = f"HTTP {http.code}"
         except Exception as anderer:  # Zeitüberschreitung, DNS, TLS
             fehler = type(anderer).__name__ + ": " + str(anderer)[:120]
-        time.sleep(3 * (versuch + 1))
+            if "timed out" in fehler or "Timeout" in fehler:
+                with _SPERRE:
+                    _AUSFAELLE[host] = _AUSFAELLE.get(host, 0) + 1
+        time.sleep(10 * (versuch + 1))
     return None, "", fehler
 
 
 def pruefen(eintrag: Fundstelle) -> tuple[str, str]:
     host = urllib.parse.urlparse(eintrag.url).netloc.lower()
     if any(host == d or host.endswith("." + d) for d in NICHT_ABRUFBAR):
-        return "UNPRÜFBAR", "Seite ist ohne Browser nicht lesbar"
+        return "ÜBERSPRUNGEN", "Seite ist ohne Browser nicht lesbar"
     status, text, fehler = laden(eintrag.url)
     if status in (404, 410):
         return "TOT", fehler
@@ -266,12 +282,13 @@ def main(argumente: list[str]) -> int:
             ergebnisse.append((status, grund, eintrag))
             print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}  {grund}", flush=True)
 
-    reihenfolge = ["FALSCH", "TOT", "UNPRÜFBAR", "OHNE ANGABE", "OK"]
+    reihenfolge = ["FALSCH", "TOT", "UNPRÜFBAR", "ÜBERSPRUNGEN", "OHNE ANGABE", "OK"]
     zaehlung = {s: sum(1 for e in ergebnisse if e[0] == s) for s in reihenfolge}
     bericht = ["## Linkprüfung", "", f"Geprüft: {', '.join(f'`{o}`' for o in ordner)}, {len(ergebnisse)} Links", ""]
     bericht += [f"- {s}: {zaehlung[s]}" for s in reihenfolge]
-    for status in ("FALSCH", "TOT", "UNPRÜFBAR"):
-        auswahl = sorted((e for e in ergebnisse if e[0] == status), key=lambda e: e[2].orte[0])
+    for status in ("FALSCH", "TOT", "UNPRÜFBAR", "ÜBERSPRUNGEN"):
+        auswahl = sorted((e for e in ergebnisse if e[0] == status and (status != "ÜBERSPRUNGEN" or e[2].erwartet)),
+                         key=lambda e: e[2].orte[0])
         if not auswahl:
             continue
         bericht += ["", f"### {status}", "", "| Erwartet | Link | Fundort | Befund |", "| --- | --- | --- | --- |"]
