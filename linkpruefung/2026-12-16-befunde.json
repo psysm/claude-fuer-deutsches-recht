@@ -60,8 +60,8 @@
    "bautraegervertrag-pruefer/references/hauptworkflow-entscheidungen.md:29",
    "bautraegervertrag-pruefer/references/rechtsprechung-und-rollen.md:20"
   ],
-  "vorschlag": "",
-  "quelle": "mehrdeutig: BGH 2022-11-11; BGH 2022-11-11"
+  "vorschlag": "https://de.openlegaldata.io/case/bgh-2022-11-11-v-zr-21321",
+  "quelle": "Bundesgerichtshof, 2022-11-11"
  },
  {
   "status": "UMGELEITET",
@@ -2181,8 +2181,8 @@
   "fundorte": [
    "bautraegervertrag-pruefer/bautraegervertrag-pruefer-schnellstart.md:41"
   ],
-  "vorschlag": "",
-  "quelle": "mehrdeutig: BGH 2022-11-11; BGH 2022-11-11"
+  "vorschlag": "https://de.openlegaldata.io/case/bgh-2022-11-11-v-zr-21321",
+  "quelle": "Bundesgerichtshof, 2022-11-11"
  },
  {
   "status": "UMGELEITET",
@@ -6570,5 +6570,41 @@
   ],
   "vorschlag": "https://de.openlegaldata.io/case/bgh-2026-10-13-ii-zr-3025",
   "quelle": "Bundesgerichtshof, 2026-10-13"
+ },
+ {
+  "status": "UNPRÜFBAR",
+  "erwartet": "VII ZR 129/09",
+  "datum": null,
+  "link": "https://dejure.org/dienste/vernetzung/rechtsprechung?Text=VII+ZR+129/09",
+  "befund": "HTTP 429",
+  "fundorte": [
+   "hoai-leistungsphasen-praxis/skills/lph8-bauueberwachung-pflegeheim-brandabschnitte/FACHINHALT.md:85"
+  ],
+  "vorschlag": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE308572010&psml=bsjrsprod.psml&max=true",
+  "quelle": "BGH, 2010-07-22"
+ },
+ {
+  "status": "UNPRÜFBAR",
+  "erwartet": "IX ZR 188/24",
+  "datum": null,
+  "link": "https://dejure.org/dienste/vernetzung/rechtsprechung?Aktenzeichen=IX+ZR+188%2F24&Datum=15.01.2026&Gericht=BGH",
+  "befund": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+  "fundorte": [
+   "quality/ki-native-kanzlei/probelaeufe/beruf/werkzeuglog.md:40"
+  ],
+  "vorschlag": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE701172026&psml=bsjrsprod.psml&max=true",
+  "quelle": "BGH, 2026-01-15"
+ },
+ {
+  "status": "UNPRÜFBAR",
+  "erwartet": "1 BvR 2656/18",
+  "datum": "2021-03-24",
+  "link": "https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BVerfG&Datum=24.03.2021&Aktenzeichen=1+BvR+2656%2F18",
+  "befund": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+  "fundorte": [
+   "testakten/windpark-drittanfechtung-buergerinitiative-uckermark/README.md:150"
+  ],
+  "vorschlag": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KVRE443042101&psml=bsjrsprod.psml&max=true",
+  "quelle": "BVerfG, 2021-03-24"
  }
 ]
