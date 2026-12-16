@@ -51,7 +51,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 STANDARD = ["beratungshilfe-prozesskostenhilfe"]
-AUSGENOMMEN_DATEIEN = re.compile(r"(-referenzen\.md$|/testakten/megaprompts/|/node_modules/|/CHANGELOG\.md$)")
+AUSGENOMMEN_DATEIEN = re.compile(r"(-referenzen\.md$|/testakten/megaprompts/|/node_modules/|/CHANGELOG\.md$|^/linkpruefung/)")
 # Seiten, die ohne Browser nicht lesbar sind oder nur auf andere Dateien verweisen.
 NICHT_ABRUFBAR = ("openjur.de", "klotzkette.github.io", "github.com", "gesetze.berlin.de", "web.archive.org")
 
