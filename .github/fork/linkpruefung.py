@@ -50,7 +50,7 @@ AUSGENOMMEN_DATEIEN = re.compile(r"(-referenzen\.md$|/testakten/megaprompts/|/no
 NICHT_ABRUFBAR = ("openjur.de", "klotzkette.github.io", "github.com", "gesetze.berlin.de", "web.archive.org")
 
 SPEICHERFORMAT = re.compile(r"\.(docx?|xlsx?|pptx?|zip|odt)$", re.IGNORECASE)
-ALLGEMEINE_SEITE = re.compile(r"(entscheidungen_node\.html|home_node\.html|SiteGlobals/Forms/Suche|/suche(?:\.html)?$|entscheidungen\.html$|"
+ALLGEMEINE_SEITE = re.compile(r"(/[a-z]+_node\.html$|SiteGlobals/Forms/Suche|/suche(?:\.html)?$|entscheidungen\.html$|"
                               r"entscheidungen-online/?$|/rechtsprechung/?$)", re.IGNORECASE)
 LINK = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
 # Aktenzeichen: Spruchkörper, Registerzeichen, laufende Nummer/Jahr, ggf. Zusatz (R, B, B PKH).
@@ -283,9 +283,11 @@ def datenbanken(aktenzeichen: str) -> str:
             for treffer in json.load(antwort).get("member", []):
                 fall = treffer.get("item", {})
                 if aktenzeichen in (fall.get("fileNumbers") or []):
+                    # Adresse aus der API übernehmen; NeuRIS hat das Schema in der Testphase schon geändert.
+                    html_url = next((e.get("contentUrl") for e in fall.get("encoding") or []
+                                     if e.get("encodingFormat") == "text/html"), "")
                     funde.append(f"NeuRIS: {fall.get('courtName')}, {fall.get('decisionDate')}, "
-                                 f"https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/"
-                                 f"{fall.get('documentNumber')}.html")
+                                 f"https://testphase.rechtsinformationen.bund.de{html_url}")
     except Exception as fehler:
         funde.append(f"NeuRIS nicht erreichbar ({type(fehler).__name__})")
     treffer = [f for f in funde if "nicht erreichbar" not in f]
