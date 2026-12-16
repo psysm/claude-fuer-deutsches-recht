@@ -2,6 +2,8 @@
 
 Auf Klotzkettes 1.1.0: Peterssche Formel als gekennzeichnetes Szenario für die langfristige Härteprognose ohne Beschluss und Angebot (OLG Hamm, 22 U 125/04, Rn. 93); Freibeträge 2026 im Bund im Schnellstart; Open-Legal-Data-Links mit Randnummernhinweisen in `references/quellen.md`.
 
+Nachtrag vom 17.12.2026 nach einem Praxislauf: kumulative Gegenrechnung der streitigen Abzüge in `beduerftigkeit-berechnen` (die ungünstigste Kombination entscheidet, nicht die Einzelrechnung); Abgrenzung und Begründung bei laufendem Rechtsstreit in `andere-hilfe-und-mutwilligkeit-pruefen`; in `antrag-und-rechtsbehelf-vor-absenden-pruefen` der Abgleich von Text und Rechenblatt, die Summenprobe über die Abschnitte, Zitate aus früheren Fassungen, Überschriften mit den Begriffen des Gesetzes, widerspruchsfreie Bitten zum Verfahren und die Sichtprüfung der Versanddatei; in `references/vermoegen-und-haerte.md` der Umgang mit unbelegten Annahmen in der Deckungsrechnung. Werkstatt und Vollprüfung nachgeführt.
+
 ## Beratungshilfe und Prozesskostenhilfe 1.1.0
 
 Das [Fachrelease](docs/releases/beratungshilfe-prozesskostenhilfe-v1.1.0.md) liefert die sieben Referenzen der Vollprüfung als gemeinsames Chat-Dokument. Werkstatt und Skills prüfen gerichtliche Hinweise mit Gegenrechnung, die zugelassene Rechtsbeschwerde, Kryptowerte und die Folgen einer Verwertung für die Altersvorsorge. Die Ausfüllhilfe trennt fehlende Begründung und unrichtige Angaben. Die [fachlichen Gegenproben](quality/source-audits/kostenhilfe/nachpruefung-1.1.0.md) dokumentieren die Anregungen von psysm und die Grenzen der Schätzungen.
