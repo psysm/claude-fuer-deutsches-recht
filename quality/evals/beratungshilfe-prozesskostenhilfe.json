@@ -828,7 +828,7 @@
       "Hinweis auf die Prüfung eines Ablehnungsgesuchs gegen Richter oder Rechtspfleger ergänzt.",
       "Direkte Beratung zu notwendigen Ausgaben von gezielter Vermögensverminderung getrennt und Frist des schriftlichen Vorverfahrens eingegrenzt."
     ],
-    "sha256": "8e37e7d979d8e5de1057d01e0c4b9c8fc71524b801873920c7bde908a35d1cc8"
+    "sha256": "e35e514dbb29cd6e626fde3a68be89e2ac3dedd3bda4f8bd04d0e8f1d9b90969"
   },
   "artifact_hashes": {
     "beratungshilfe-prozesskostenhilfe/testakten/erinnerung-oldenburg/gesamt-pdf/testakte-kostenhilfe-erinnerung-oldenburg_gesamt.pdf": "9ab95abab3d21d4e1d61cffd105398bf3cb9b44522754b09f3675dd7ff12af2d",
@@ -839,8 +839,8 @@
   "reviewed_file_hashes": {
     "beratungshilfe-prozesskostenhilfe/skills/beratungshilfe-und-pkh-bearbeiten/SKILL.md": "67d1d214cba4242170b66964a56f00c776754f69fb44a3e3736e899a334d4518",
     "beratungshilfe-prozesskostenhilfe/references/arbeitsoberflaeche-und-visualisierung.md": "a4fa9112c6ebac4546c6383c5c006ec272544e125fba5d9a6503047580517de0",
-    "beratungshilfe-prozesskostenhilfe/references/quellen.md": "c536ad1545462b8b077bc316bc87590b32d4e5b7386fb935154527adaa306ba9",
-    "beratungshilfe-prozesskostenhilfe/references/vermoegen-und-haerte.md": "ee1face8620d4912dd36619cc9dc55c388b44daf26834bd4ed32cd3f993e8131",
+    "beratungshilfe-prozesskostenhilfe/references/quellen.md": "3c1537b01414b1dd683751cfc12f1ebb1c75268c4f225d3b546db9222ec451f5",
+    "beratungshilfe-prozesskostenhilfe/references/vermoegen-und-haerte.md": "44c812d24c9254fc1e5b4f0185844497aeba13be37510fcf00c1ca745c9a4cac",
     "beratungshilfe-prozesskostenhilfe/references/formular-ausfuellhilfe.md": "4e2d3f5c8f21fc0111d5556aa5e7c1f7ef19df39461f091719c7c1fb59ed8785",
     "beratungshilfe-prozesskostenhilfe/skills/prozesskostenhilfe-beantragen/SKILL.md": "1b11c0ee5473e76f04d1d069b8eb201d178a2db217a4edc2f653b223feb7cea6"
   }
