@@ -89,9 +89,9 @@ def erwartung(segment: str, url: str, davor: str = "") -> tuple[str | None, str]
     # Erst der Text zwischen vorigem Link und diesem (samt Linktext), sonst der Satzanfang davor.
     for bereich in (segment, davor):
         # Zitierform "Gericht, Beschluss vom … – Az." hat Vorrang vor später nur erwähnten Aktenzeichen.
-        haupt = re.search(r"[–-]\s(" + AZ.pattern + r")", bereich)
+        haupt = list(re.finditer(r"[–-]\s(" + AZ.pattern + r")", bereich))
         if haupt:
-            return LEERZEICHEN.sub(" ", haupt.group(1)).strip(), "Aktenzeichen"
+            return LEERZEICHEN.sub(" ", haupt[-1].group(1)).strip(), "Aktenzeichen"
         treffer = AZ.findall(bereich)
         if treffer:
             return LEERZEICHEN.sub(" ", treffer[-1]).strip(), "Aktenzeichen"
