@@ -15,10 +15,12 @@ Ergebnis je Link:
 - ``FALSCH``        Seite geladen und lesbar, Fundstelle fehlt (der Link führt vermutlich woandershin).
 - ``TOT``           Seite antwortet mit 404 oder 410.
 - ``UNPRÜFBAR``     Seite nicht erreichbar, zu wenig Text (Skript-Seite, Captcha) oder bekannt nicht abrufbar.
+- ``UMGELEITET``    Der Server leitet auf eine Such- oder Startseite um; die Entscheidung ist dort nicht mehr.
+- ``UNSPEZIFISCH``  Der Link zeigt nur auf eine Start- oder Suchseite, nicht auf die Entscheidung.
 - ``OHNE ANGABE``   Vor dem Link steht keine prüfbare Fundstelle; nur die Erreichbarkeit wird geprüft.
 - ``ÜBERSPRUNGEN``  Seite ist ohne Browser grundsätzlich nicht lesbar (openJur, Download-Seiten); Sichtprüfung nötig.
 
-Der Lauf schlägt nur bei ``FALSCH`` und ``TOT`` fehl.
+Der Lauf schlägt bei ``FALSCH``, ``TOT`` und ``UMGELEITET`` fehl.
 
 Aufruf: python3 linkpruefung.py [ORDNER ...]   (Standard: beratungshilfe-prozesskostenhilfe)
          python3 linkpruefung.py --nur-fundstellen .   (ganzes Repository, nur Links mit Fundstelle)
@@ -47,6 +49,9 @@ AUSGENOMMEN_DATEIEN = re.compile(r"(-referenzen\.md$|/testakten/megaprompts/|/no
 # Seiten, die ohne Browser nicht lesbar sind oder nur auf andere Dateien verweisen.
 NICHT_ABRUFBAR = ("openjur.de", "klotzkette.github.io", "github.com", "gesetze.berlin.de", "web.archive.org")
 
+SPEICHERFORMAT = re.compile(r"\.(docx?|xlsx?|pptx?|zip|odt)$", re.IGNORECASE)
+ALLGEMEINE_SEITE = re.compile(r"(entscheidungen_node\.html|home_node\.html|SiteGlobals/Forms/Suche|/suche(?:\.html)?$|entscheidungen\.html$|"
+                              r"entscheidungen-online/?$|/rechtsprechung/?$)", re.IGNORECASE)
 LINK = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
 # Aktenzeichen: Spruchkörper, Registerzeichen, laufende Nummer/Jahr, ggf. Zusatz (R, B, B PKH).
 AZ = re.compile(
@@ -86,7 +91,11 @@ def erwartung(segment: str, url: str, davor: str = "") -> tuple[str | None, str]
     artikel = ART_URL.search(url)
     if artikel:
         return f"Art {artikel.group(2)}", "Vorschrift"
-    # Erst der Text zwischen vorigem Link und diesem (samt Linktext), sonst der Satzanfang davor.
+    # Ein Aktenzeichen im Linktext selbst ("[BGH, XII ZB 338/24](…)") geht vor.
+    im_link = AZ.findall(segment.rsplit("[", 1)[-1]) if "[" in segment else []
+    if im_link:
+        return LEERZEICHEN.sub(" ", im_link[-1]).strip(), "Aktenzeichen"
+    # Sonst der Text zwischen vorigem Link und diesem, dann der Satzanfang davor.
     for bereich in (segment, davor):
         # Zitierform "Gericht, Beschluss vom … – Az." hat Vorrang vor später nur erwähnten Aktenzeichen.
         haupt = list(re.finditer(r"[–-]\s(" + AZ.pattern + r")", bereich))
@@ -136,12 +145,12 @@ def pdf_text(daten: bytes) -> str:
         return ""
 
 
-_CACHE: dict[str, tuple[int | None, str, str]] = {}
+_CACHE: dict[str, tuple] = {}
 _SPERREN: dict[str, threading.Lock] = {}
 _SPERRE = threading.Lock()
 
 
-def laden(url: str) -> tuple[int | None, str, str]:
+def laden(url: str) -> tuple:
     """Lädt jede Adresse nur einmal, auch wenn mehrere Fundstellen auf sie zeigen."""
     with _SPERRE:
         sperre = _SPERREN.setdefault(url, threading.Lock())
@@ -183,15 +192,15 @@ def _lesen(antwort, ende: float) -> bytes:
             return b"".join(teile)
 
 
-def _laden(url: str) -> tuple[int | None, str, str]:
-    """Gibt (HTTP-Status, Text, Fehlermeldung) zurück."""
+def _laden(url: str) -> tuple:
+    """Gibt (HTTP-Status, Text, Fehlermeldung, Endadresse, Inhaltstyp) zurück."""
     fehler = ""
     host = _host(url)
     for versuch in range(3):
         if time.monotonic() > FRIST:
-            return None, "", "Gesamtzeit abgelaufen, nicht mehr geladen"
+            return None, "", "Gesamtzeit abgelaufen, nicht mehr geladen", url, ""
         if _AUSFAELLE.get(host, 0) >= 4:
-            return None, "", "Server antwortete wiederholt nicht, übrige Links übersprungen"
+            return None, "", "Server antwortete wiederholt nicht, übrige Links übersprungen", url, ""
         try:
             with _host_sperre(url):
                 anfrage = urllib.request.Request(url, headers=KOPF)
@@ -199,17 +208,20 @@ def _laden(url: str) -> tuple[int | None, str, str]:
                     daten = _lesen(antwort, time.monotonic() + 60)
                     typ = antwort.headers.get("Content-Type", "")
                     status = antwort.status
+                    endadresse = antwort.geturl()
                     zeichensatz = antwort.headers.get_content_charset() or "utf-8"
                 time.sleep(1.0)
             _AUSFAELLE[host] = 0
             if daten[:5] == b"%PDF-" or "pdf" in typ:
-                return status, pdf_text(daten), ""
+                return status, pdf_text(daten), "", endadresse, typ
+            if not re.match(r"text/|application/(xhtml|xml|json)", typ or "text/html"):
+                return status, "", "", endadresse, typ
             roh = daten.decode(zeichensatz, errors="replace")
             roh = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", roh)
-            return status, html.unescape(re.sub(r"<[^>]+>", " ", roh)), ""
+            return status, html.unescape(re.sub(r"<[^>]+>", " ", roh)), "", endadresse, typ
         except urllib.error.HTTPError as http:
             if http.code in (404, 410):
-                return http.code, "", f"HTTP {http.code}"
+                return http.code, "", f"HTTP {http.code}", url, ""
             fehler = f"HTTP {http.code}"
         except Exception as anderer:  # Zeitüberschreitung, DNS, TLS
             fehler = type(anderer).__name__ + ": " + str(anderer)[:120]
@@ -217,20 +229,32 @@ def _laden(url: str) -> tuple[int | None, str, str]:
                 with _SPERRE:
                     _AUSFAELLE[host] = _AUSFAELLE.get(host, 0) + 1
         time.sleep(10 * (versuch + 1))
-    return None, "", fehler
+    return None, "", fehler, url, ""
 
 
 def pruefen(eintrag: Fundstelle) -> tuple[str, str]:
     host = urllib.parse.urlparse(eintrag.url).netloc.lower()
     if any(host == d or host.endswith("." + d) for d in NICHT_ABRUFBAR):
         return "ÜBERSPRUNGEN", "Seite ist ohne Browser nicht lesbar"
-    status, text, fehler = laden(eintrag.url)
+    if eintrag.erwartet and SPEICHERFORMAT.search(urllib.parse.urlparse(eintrag.url).path):
+        return "ÜBERSPRUNGEN", "Datei (docx, zip …), keine Entscheidung"
+    status, text, fehler, endadresse, typ = laden(eintrag.url)
     if status in (404, 410):
         return "TOT", fehler
     if status is None:
         return "UNPRÜFBAR", fehler or "nicht erreichbar"
     if eintrag.erwartet is None:
         return "OHNE ANGABE", f"HTTP {status}"
+    for adresse, art in ((eintrag.url, "UNSPEZIFISCH"), (endadresse, "UMGELEITET")):
+        pfad = urllib.parse.urlparse(adresse).path
+        if pfad in ("", "/") or ALLGEMEINE_SEITE.search(adresse):
+            if art == "UMGELEITET" and adresse == eintrag.url:
+                continue
+            return art, ("führt auf " if art == "UMGELEITET" else "nur Start- oder Suchseite: ") + adresse
+    if typ and re.match(r"(audio|video|image)/", typ):
+        return "FALSCH", f"führt auf eine Mediendatei ({typ}): {endadresse}"
+    if host.endswith("curia.europa.eu") and not re.match(r"[CT]-", eintrag.erwartet):
+        return "UNPRÜFBAR", "EuGH-Seite nennt das nationale Aktenzeichen in der Regel nicht"
     if len(kompakt(text)) < MINDESTTEXT:
         return "UNPRÜFBAR", f"nur {len(kompakt(text))} Zeichen Text (Skript-Seite oder Captcha?)"
     if eintrag.art == "Vorschrift":
@@ -286,6 +310,7 @@ def selbsttest() -> None:
         "Dienstgericht des Bundes, Beschluss vom 22.02.2006 – RiZ(R) 1/05, Rn. 5 ": "RiZ(R) 1/05",
         "[Gerichtstext 13 Wx 3/10": "13 Wx 3/10",
         "VerfGH Rheinland-Pfalz, Beschluss vom 17.02.2017 – VGH B 26/16 ": "VGH B 26/16",
+        "BGH, Beschluss vom 17.06.2025 – VIII ZB 54/24, Rn. 24. [BGH, XII ZB 338/24": "XII ZB 338/24",
         "OLG Bamberg, Beschluss vom 30.11.2020 – 8 EK 76/20, Rn. 14: nennt OLG Nürnberg (4 EK 1305/15). ": "8 EK 76/20",
     }
     for text, soll in faelle.items():
@@ -319,11 +344,11 @@ def main(argumente: list[str]) -> int:
             ergebnisse.append((status, grund, eintrag))
             print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}  {grund}", flush=True)
 
-    reihenfolge = ["FALSCH", "TOT", "UNPRÜFBAR", "ÜBERSPRUNGEN", "OHNE ANGABE", "OK"]
+    reihenfolge = ["FALSCH", "TOT", "UMGELEITET", "UNSPEZIFISCH", "UNPRÜFBAR", "ÜBERSPRUNGEN", "OHNE ANGABE", "OK"]
     zaehlung = {s: sum(1 for e in ergebnisse if e[0] == s) for s in reihenfolge}
     bericht = ["## Linkprüfung", "", f"Geprüft: {', '.join(f'`{o}`' for o in ordner)}, {len(ergebnisse)} Links", ""]
     bericht += [f"- {s}: {zaehlung[s]}" for s in reihenfolge]
-    for status in ("FALSCH", "TOT", "UNPRÜFBAR", "ÜBERSPRUNGEN"):
+    for status in ("FALSCH", "TOT", "UMGELEITET", "UNSPEZIFISCH", "UNPRÜFBAR", "ÜBERSPRUNGEN"):
         auswahl = sorted((e for e in ergebnisse if e[0] == status and (status != "ÜBERSPRUNGEN" or e[2].erwartet)),
                          key=lambda e: e[2].orte[0])
         if not auswahl:
@@ -337,8 +362,9 @@ def main(argumente: list[str]) -> int:
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as datei:
             datei.write(ausgabe + "\n")
-    if zaehlung["FALSCH"] or zaehlung["TOT"]:
-        print(f"::error::{zaehlung['FALSCH']} Link(s) führen nicht zur genannten Fundstelle, {zaehlung['TOT']} Link(s) sind tot.")
+    if zaehlung["FALSCH"] or zaehlung["TOT"] or zaehlung["UMGELEITET"]:
+        print(f"::error::{zaehlung['FALSCH']} Link(s) führen nicht zur genannten Fundstelle, "
+              f"{zaehlung['UMGELEITET']} werden auf eine Such- oder Startseite umgeleitet, {zaehlung['TOT']} sind tot.")
         return 1
     return 0
 
