@@ -45,6 +45,9 @@ jobs:
         run: python3 werkzeug/.github/fork/linkpruefung.py --selbsttest
       - name: Links prüfen
         working-directory: stand
+        env:
+          # Optional: Open-Legal-Data-Token als Repository-Secret hebt das Abfragelimit an; nie ins Repository schreiben.
+          OPENLEGALDATA_TOKEN: ${{ secrets.OPENLEGALDATA_TOKEN }}
         run: |
           if [ "${{ inputs.umfang }}" = "gesamt" ]; then
             export LINKPRUEFUNG_MINUTEN=55

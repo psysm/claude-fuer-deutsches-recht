@@ -398,6 +398,27 @@ def _json(url: str):
         return json.load(antwort)
 
 
+_OLD_SPERRE = threading.Semaphore(2)
+
+
+def _old_json(url: str):
+    """Open Legal Data schonend abfragen: höchstens zwei Anfragen gleichzeitig, bei 429 warten und
+    bis zu dreimal neu versuchen. Ein Token aus OPENLEGALDATA_TOKEN (GitHub-Secret) hebt das Limit an."""
+    kopf = dict(KOPF)
+    if os.environ.get("OPENLEGALDATA_TOKEN"):
+        kopf["Authorization"] = "Token " + os.environ["OPENLEGALDATA_TOKEN"]
+    for versuch in range(4):
+        with _OLD_SPERRE:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=kopf), timeout=30) as antwort:
+                    return json.load(antwort)
+            except urllib.error.HTTPError as fehler:
+                if fehler.code != 429 or versuch == 3:
+                    raise
+                warten = min(int(fehler.headers.get("Retry-After") or 20), 90)
+        time.sleep(warten)
+
+
 def _enthaelt(url: str, aktenzeichen: str) -> bool | None:
     """True/False nach Abruf; None, wenn die Seite nicht abrufbar war."""
     try:
@@ -406,6 +427,10 @@ def _enthaelt(url: str, aktenzeichen: str) -> bool | None:
         return kompakt(aktenzeichen) in kompakt(text)
     except Exception:
         return None
+
+
+def _fehlertext(fehler: Exception) -> str:
+    return f"HTTP {fehler.code}" if isinstance(fehler, urllib.error.HTTPError) else type(fehler).__name__
 
 
 def waehlen(treffer: list[tuple[str, str, str]], datum: str | None, gericht: tuple | None) -> tuple[str, str]:
@@ -453,20 +478,28 @@ def vorschlag(aktenzeichen: str, datum: str | None, gericht: tuple | None = None
             # negativer Abruf verwirft den Vorschlag.
             if ergebnis[0] and _enthaelt(ergebnis[0], aktenzeichen) is False:
                 ergebnis = ("", "rechtsprechung-im-internet.de: Seite ohne Aktenzeichen")
-    except Exception:
-        pass
+    except Exception as fehler:
+        ergebnis = ("", f"NeuRIS nicht erreichbar ({_fehlertext(fehler)})")
     if neuris_fehlt:
         try:
-            daten = _json("https://de.openlegaldata.io/api/cases/?"
+            daten = _old_json("https://de.openlegaldata.io/api/cases/?"
                           + urllib.parse.urlencode({"format": "json", "file_number": aktenzeichen}))
             treffer = [(f["court"]["name"], f.get("date") or "", f"https://de.openlegaldata.io/case/{f['slug']}")
                        for f in daten.get("results", [])]
             if treffer:
                 ergebnis = waehlen(treffer, datum, gericht)
-                if ergebnis[0] and _enthaelt(ergebnis[0], aktenzeichen) is not True:
+                if ergebnis[0]:
+                    with _OLD_SPERRE:
+                        enthalten = _enthaelt(ergebnis[0], aktenzeichen)
+                    if enthalten is None:  # Seite gerade nicht abrufbar: einmal später erneut
+                        time.sleep(20)
+                        with _OLD_SPERRE:
+                            enthalten = _enthaelt(ergebnis[0], aktenzeichen)
+                if ergebnis[0] and enthalten is not True:
                     ergebnis = ("", "Open Legal Data: Seite ohne Aktenzeichen oder nicht abrufbar")
-        except Exception:
-            pass
+        except Exception as fehler:
+            if not ergebnis[0]:
+                ergebnis = ("", f"Open Legal Data nicht erreichbar ({_fehlertext(fehler)})")
     _VORSCHLAEGE[schluessel] = ergebnis
     time.sleep(0.3)
     return ergebnis
