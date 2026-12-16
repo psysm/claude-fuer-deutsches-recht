@@ -30,6 +30,7 @@ from __future__ import annotations
 import concurrent.futures
 import html
 import io
+import json
 import os
 import re
 import sys
@@ -87,6 +88,10 @@ def erwartung(segment: str, url: str, davor: str = "") -> tuple[str | None, str]
         return f"Art {artikel.group(2)}", "Vorschrift"
     # Erst der Text zwischen vorigem Link und diesem (samt Linktext), sonst der Satzanfang davor.
     for bereich in (segment, davor):
+        # Zitierform "Gericht, Beschluss vom … – Az." hat Vorrang vor später nur erwähnten Aktenzeichen.
+        haupt = re.search(r"[–-]\s(" + AZ.pattern + r")", bereich)
+        if haupt:
+            return LEERZEICHEN.sub(" ", haupt.group(1)).strip(), "Aktenzeichen"
         treffer = AZ.findall(bereich)
         if treffer:
             return LEERZEICHEN.sub(" ", treffer[-1]).strip(), "Aktenzeichen"
@@ -235,6 +240,35 @@ def pruefen(eintrag: Fundstelle) -> tuple[str, str]:
     return ("OK", "") if kompakt(eintrag.erwartet) in kompakt(text) else ("FALSCH", f"{eintrag.erwartet} nicht gefunden")
 
 
+def datenbanken(aktenzeichen: str) -> str:
+    """Sucht das Aktenzeichen in Open Legal Data und NeuRIS (ohne Anmeldung)."""
+    funde = []
+    try:
+        url = "https://de.openlegaldata.io/api/cases/?" + urllib.parse.urlencode(
+            {"format": "json", "file_number": aktenzeichen})
+        with urllib.request.urlopen(urllib.request.Request(url, headers=KOPF), timeout=30) as antwort:
+            for fall in json.load(antwort).get("results", [])[:3]:
+                funde.append(f"Open Legal Data: {fall['court']['name']}, {fall['date']}, "
+                             f"https://de.openlegaldata.io/case/{fall['slug']}")
+    except Exception as fehler:
+        funde.append(f"Open Legal Data nicht erreichbar ({type(fehler).__name__})")
+    try:
+        url = "https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung?" + urllib.parse.urlencode(
+            {"searchTerm": aktenzeichen, "size": 20})
+        with urllib.request.urlopen(urllib.request.Request(url, headers=KOPF), timeout=30) as antwort:
+            for treffer in json.load(antwort).get("member", []):
+                fall = treffer.get("item", {})
+                if aktenzeichen in (fall.get("fileNumbers") or []):
+                    funde.append(f"NeuRIS: {fall.get('courtName')}, {fall.get('decisionDate')}, "
+                                 f"https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/"
+                                 f"{fall.get('documentNumber')}.html")
+    except Exception as fehler:
+        funde.append(f"NeuRIS nicht erreichbar ({type(fehler).__name__})")
+    treffer = [f for f in funde if "nicht erreichbar" not in f]
+    return "; ".join(funde) if treffer else "in keiner offenen Datenbank gefunden" + (
+        "; " + "; ".join(funde) if funde else "")
+
+
 def selbsttest() -> None:
     faelle = {
         "BGH, Beschluss vom 20.06.2018 – XII ZB 636/17, Rn. 8 ": "XII ZB 636/17",
@@ -252,6 +286,7 @@ def selbsttest() -> None:
         "Dienstgericht des Bundes, Beschluss vom 22.02.2006 – RiZ(R) 1/05, Rn. 5 ": "RiZ(R) 1/05",
         "[Gerichtstext 13 Wx 3/10": "13 Wx 3/10",
         "VerfGH Rheinland-Pfalz, Beschluss vom 17.02.2017 – VGH B 26/16 ": "VGH B 26/16",
+        "OLG Bamberg, Beschluss vom 30.11.2020 – 8 EK 76/20, Rn. 14: nennt OLG Nürnberg (4 EK 1305/15). ": "8 EK 76/20",
     }
     for text, soll in faelle.items():
         ist, art = erwartung(text, "https://example.org/x")
@@ -279,6 +314,8 @@ def main(argumente: list[str]) -> int:
         for auftrag in concurrent.futures.as_completed(auftraege):
             eintrag = auftraege[auftrag]
             status, grund = auftrag.result()
+            if status in ("UNPRÜFBAR", "ÜBERSPRUNGEN") and eintrag.art == "Aktenzeichen":
+                grund = (grund + " · " if grund else "") + datenbanken(eintrag.erwartet)
             ergebnisse.append((status, grund, eintrag))
             print(f"{status:12} {eintrag.erwartet or '-':24} {eintrag.url}  {grund}", flush=True)
 
