@@ -8,8 +8,15 @@ import lzma
 from pathlib import Path
 
 import modefuchs_erhaltungsfassungen as modefuchs
+from readme_editions_500 import before_platform500
 
+FALLNACHTRAG = Path("quality/plugin-consolidation/2026-12-15")
+FALLNACHTRAG_SHA256 = "8770e5a1e5a35f73bb6d7e51e8c1f59fdeaee4f91b9d2defc12a4fdcc106b59f"
+AKTENKORREKTUR = Path("quality/plugin-consolidation/2026-12-16/akten")
+AKTENKORREKTUR_SHA256 = "afe348031a9e017a664d60e5e3aaf7eeecc6410fce3254c9497db8f0a0bf517f"
 NACHWEIS = Path("quality/plugin-consolidation/2026-11-27")
+EML_KALENDER = Path("quality/plugin-consolidation/2026-12-16/eml-kalender.json")
+EML_KALENDER_SHA256 = "64f548fb51b5889898f7f9519923035b16274e8446afec88a60d657d49b49778"
 REGISTER_SHA256 = "c7dcc400b00a14849883f65b26515f5b3dafd40568d65049fb0671145ef9b910"
 NEURALIS = Path("scripts/data/neuralis-readme-vorfassungen.json")
 NEURALIS_SHA256 = "3f6bb5f3e4832012af6d3a26c71c6f44b492614adddaf321b3b9cc67f61ff6dd"
@@ -54,6 +61,31 @@ def register(root):
     return geprueft(ort / "bestand.json.gz", REGISTER_SHA256)
 
 
+def fallnachtrag(root):
+    ort = root / FALLNACHTRAG
+    if not ort.exists():
+        return {}
+    return geprueft(ort / "bestand.json", FALLNACHTRAG_SHA256)
+
+
+def aktenkorrektur(root):
+    ort = root / AKTENKORREKTUR
+    return geprueft(ort / "bestand.json", AKTENKORREKTUR_SHA256) if ort.is_dir() else {}
+
+
+def eml_kalender(root):
+    path = root / EML_KALENDER
+    return geprueft(path, EML_KALENDER_SHA256) if path.is_file() else {}
+
+
+def urkunde(ort, nachweis, name, beleg):
+    urkunden = geprueft(ort / "urkunden.xz", nachweis["archiv_sha256"])
+    start, umfang = beleg["archivposition"]
+    if start < 0 or umfang < 1 or start + umfang > len(urkunden):
+        raise ValueError(f"{name}: beschädigte Urkundenposition")
+    return urkunden[start:start + umfang]
+
+
 def rueckweg(name, data, abschnitte):
     teile = []
     pos = 0
@@ -69,6 +101,10 @@ def vor_neuralis(root, name, data):
     """Rekonstruiert für die Bestandsprüfungen genau die drei belegten README-Vorfassungen."""
     if name not in NEURALIS_VERWEISE or not (root / NEURALIS).is_file():
         return data
+    if name == "sozialversicherungspflicht-pruefer/README.md":
+        # Auch der Direktaufruf prüft erst die pfad- und hashgebundene
+        # Skill-Navigation, danach die unveränderte Neuralis-Ausgabe.
+        data = before_platform500(root, name, data)
     neu, alt = (text.encode("utf-8") for text in NEURALIS_VERWEISE[name])
     if data.count(neu) != 1:
         raise ValueError(f"{name}: Verweis auf die Neuralis-Archivnachlieferung fehlt oder ist mehrdeutig")
@@ -101,6 +137,35 @@ def modefuchs_belegt(root, name):
 
 
 def vorher(root, name, data):
+    nachweis = aktenkorrektur(root)
+    eintrag = nachweis.get("dateien", {}).get(name)
+    if eintrag:
+        if sha256(data).hexdigest() != eintrag["nachher"]:
+            raise ValueError(f"{name}: korrigierte Aktenfassung weicht ab")
+        data = urkunde(root / AKTENKORREKTUR, nachweis, name, eintrag)
+        if sha256(data).hexdigest() != eintrag["vorher"]:
+            raise ValueError(f"{name}: Original der Aktenkorrektur weicht ab")
+        data = before_platform500(root, name, data)
+    if name.endswith(".eml"):
+        kalender = eml_kalender(root).get(name)
+        if kalender:
+            checksum = sha256(data).hexdigest()
+            if checksum != kalender["vorher"]:
+                if checksum != kalender["nachher"]:
+                    raise ValueError(f"{name}: E-Mail weicht vom Kalendernachweis ab")
+                data = rueckweg(name, data, kalender["rueckweg"])
+                if sha256(data).hexdigest() != kalender["vorher"]:
+                    raise ValueError(f"{name}: Mailvorfassung nicht bytegleich erhalten")
+    # Die Akten aus #754 und #764 auf ihre jeweiligen Elternstände zurückführen.
+    # Für die BVerfG-README greifen anschließend die älteren Nachweise.
+    nachtrag = fallnachtrag(root)
+    eintrag = nachtrag.get("dateien", {}).get(name)
+    if eintrag:
+        if sha256(data).hexdigest() != eintrag["nachher"]:
+            raise ValueError(f"{name}: Abweichung vom Aktennachtrag")
+        data = urkunde(root / FALLNACHTRAG, nachtrag, name, eintrag)
+        if sha256(data).hexdigest() != eintrag["vorher"]:
+            raise ValueError(f"{name}: Vorfassung des Nachtrags nicht bytegleich erhalten")
     if name.startswith("testakten/"):
         data = vor_neuralis(root, name, data)
     data = modefuchs.vorher(root, name, data, geprueft)
@@ -120,11 +185,7 @@ def vorher(root, name, data):
                 raise ValueError(f"{name}: Archivpfad außerhalb des Repositorys")
             data = pfad.read_bytes()
         else:
-            urkunden = geprueft(root / NACHWEIS / "urkunden.xz", nachweis["archiv_sha256"])
-            start, umfang = beleg["archivposition"]
-            if start < 0 or umfang < 1 or start + umfang > len(urkunden):
-                raise ValueError(f"{name}: beschädigte Urkundenposition")
-            data = urkunden[start:start + umfang]
+            data = urkunde(root / NACHWEIS, nachweis, name, beleg)
         if sha256(data).hexdigest() != beleg["vorher"]:
             raise ValueError(f"{name}: Vorfassung der Fallakte nicht bytegleich erhalten ({stufe})")
     return data

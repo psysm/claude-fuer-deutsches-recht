@@ -22,6 +22,22 @@ def put(root, path, data):
 
 
 class WerkstattRevisionTests(unittest.TestCase):
+    def test_decision_link_revisions_are_bound_to_actual_bytes(self):
+        root = Path(__file__).resolve().parents[1]
+        rows = workshop.citation_rows(root)
+        self.assertTrue(rows)
+        for name, row in rows.items():
+            with self.subTest(path=name):
+                current = (root / name).read_bytes()
+                prior = workshop.before_citations(root, name, current, plugin=row["plugin"])
+                self.assertNotEqual(prior, current)
+                self.assertEqual(rev.digest(prior), row["before_sha256"])
+                for changed in (prior, current + b" "):
+                    with self.assertRaises(ValueError):
+                        workshop.before_citations(root, name, changed)
+                with self.assertRaises(ValueError):
+                    workshop.before_citations(root, name, current, plugin="falsche-zuordnung")
+
     def test_registered_prompts_require_current_content_and_owner(self):
         root = Path(__file__).resolve().parents[1]
         rows = workshop.proof(root)["files"]
@@ -132,6 +148,21 @@ class VergabestellenRevisionTests(unittest.TestCase):
 
 
 class FachkorrekturTests(unittest.TestCase):
+    def test_bfh_kryptowerte_belegt_ix_r_3_22_und_nur_der_link_aendert_sich(self):
+        root = Path(__file__).resolve().parents[1]
+        plugin = "steuerrecht-anwalt-und-berater"
+        path = root / plugin / "skills/rechtsstand-mai-2026-faktenbank/FACHINHALT.md"
+        live = path.read_bytes()
+        rows = [line for line in live.splitlines() if b"BFH, Urteil vom 14.02.2023, IX R 3/22" in line]
+        self.assertEqual(len(rows), 1)
+        # Leitsatz 1 des BFH zum Tausch von Currency Token. STRE202310089 betrifft VI R 13/21.
+        url = b"https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE202310057?type=1646225765"
+        self.assertEqual(rows[0].split(b"|")[-2].strip(), url)
+        old = live.replace(b"STRE202310057", b"STRE202310089", 1)
+        self.assertEqual(rev.before_fachkorrektur(root, path, live, plugin=plugin), old)
+        with self.assertRaises(ValueError):
+            rev.before_fachkorrektur(root, path, live + b"X", plugin=plugin)
+
     def test_unveraenderte_vorlage_und_gepruefter_nachfolger(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -474,7 +505,9 @@ class RevisionTests(unittest.TestCase):
             (repository / "scripts/data/rechtsprechung-pruefer-release.json").read_bytes())
         record = rev.pruefer_release_manifest(self.root)
         for name in record["files"]:
-            put(self.root, name, (repository / name).read_bytes())
+            # Diese isolierte Prüfung beginnt beim damaligen Stand des Prüferpakets.
+            data = workshop.before_citations(repository, name, (repository / name).read_bytes())
+            put(self.root, name, data)
         self.assertEqual(rev.validate_all(self.root), 1)
         name = "bautraegervertrag-pruefer/skills/mabv-ratenplan-pruefen/FACHINHALT.md"
         path = self.root / name

@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from akten_erhaltungsfassungen import aktenkorrektur, eml_kalender, vorher as vor_aktenausgabe
 from testakte_disclaimer import NOTICE_MARKDOWN, pdf_content_errors
 from testakte_file_filter import INSOLVENZ_PRUEFMATERIAL, include_in_working_dump
 
@@ -105,16 +106,22 @@ def expected_material():
     return material
 
 
-def evidence_snapshot(case):
-    """Fingerabdruck der nativen Fallunterlagen und nicht ihrer Lesefassungen."""
+def evidence_snapshot(case, *, vorfassung=False):
+    """Erfasst native Belege im aktuellen oder nachgewiesenen früheren Stand."""
     records = []
+    akten = aktenkorrektur(ROOT).get("dateien", {}) if vorfassung else {}
+    kalender = eml_kalender(ROOT) if vorfassung else {}
     for path in sorted(case.rglob("*")):
         rel = path.relative_to(case)
         if (not path.is_file() or INSOLVENZ_PRUEFMATERIAL in rel.parts or rel.parts[0] == "Arbeitsvorlagen"
                 or "gesamt-pdf" in rel.parts or any(part.startswith(".") for part in rel.parts)
                 or path.name in {"README.md", "rubric.yaml"}):
             continue
-        records.append([rel.as_posix(), digest(path)])
+        name = path.relative_to(ROOT).as_posix()
+        data = path.read_bytes()
+        if name in akten or name in kalender:
+            data = vor_aktenausgabe(ROOT, name, data)
+        records.append([rel.as_posix(), hashlib.sha256(data).hexdigest()])
     encoded = json.dumps(records, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return {"dateien": len(records), "sha256": hashlib.sha256(encoded).hexdigest()}
 
@@ -184,9 +191,26 @@ def create_docx(converter, source, target):
             archive.writestr(info, original.read(name))
 
 
+SOURCE_LINK = re.compile(r"\[([^]\n]+)\]\((https?://[^)\s]+)\)")
+
+
+def check_pdf_links(target, source):
+    """Prüft die anklickbaren Ziele auch im eingecheckten Vergleichsgutachten."""
+    from pypdf import PdfReader
+
+    expected = {url for _, url in SOURCE_LINK.findall(source.read_text(encoding="utf-8"))}
+    uris = set()
+    for page in PdfReader(target).pages:
+        for reference in page.get("/Annots", []):
+            action = reference.get_object().get("/A", {})
+            if action.get("/URI"):
+                uris.add(str(action["/URI"]))
+    if uris != expected:
+        raise ValueError(f"Quellenlinks im PDF weichen von der Vorlage ab: {source.name}")
+
+
 def create_pdf(renderer, release, source, target):
     from reportlab.lib.pagesizes import A4
-    from pypdf import PdfReader
     from reportlab.platypus import Paragraph, SimpleDocTemplate
 
     release.register_fonts()
@@ -197,7 +221,6 @@ def create_pdf(renderer, release, source, target):
     for style in (renderer.s_h1, renderer.s_h2, renderer.s_h3):
         style.fontName, style.keepWithNext = release.FONT_BOLD, True
     original = source.read_text(encoding="utf-8")
-    link_pattern = re.compile(r"\[([^]\n]+)\]\((https?://[^)\s]+)\)")
     links = {}
 
     def link_token(match):
@@ -205,7 +228,7 @@ def create_pdf(renderer, release, source, target):
         links[token] = match.groups()
         return token
 
-    markdown = link_pattern.sub(link_token, original)
+    markdown = SOURCE_LINK.sub(link_token, original)
     flowables = renderer.md_to_flowables(markdown)
     for index, flowable in enumerate(flowables):
         if isinstance(flowable, Paragraph) and "QUELLENLINK" in flowable.text:
@@ -224,17 +247,10 @@ def create_pdf(renderer, release, source, target):
         canvas.drawRightString(A4[0] - 60, 29, str(doc.page))
 
     document.build(flowables, onFirstPage=footer, onLaterPages=footer)
-    uris = set()
-    for page in PdfReader(target).pages:
-        for reference in page.get("/Annots", []):
-            action = reference.get_object().get("/A", {})
-            if action.get("/URI"):
-                uris.add(str(action["/URI"]))
-    if uris != {url for _, url in links.values()}:
-        raise ValueError(f"Quellenlinks im PDF weichen von der Vorlage ab: {source.name}")
+    check_pdf_links(target, source)
     with TemporaryDirectory(prefix="gutachten-textkontrolle-") as temp:
         expected = Path(temp) / source.name
-        expected.write_text(link_pattern.sub(r"\1", original), encoding="utf-8")
+        expected.write_text(SOURCE_LINK.sub(r"\1", original), encoding="utf-8")
         release.inspect_pdf(expected, target)
 
 
@@ -298,6 +314,7 @@ def inspect_material(material):
                 if name == CLAIM_TEMPLATE and body.count("[") < 10:
                     raise ValueError(f"Ausfüllfelder fehlen: {target}")
             if target.suffix == ".pdf":
+                check_pdf_links(target, source)
                 errors = pdf_content_errors(target.read_bytes())
                 if errors:
                     raise ValueError(f"{target}: {errors}")
@@ -339,6 +356,22 @@ def build(material):
             update_readme(case, entries)
 
 
+def stale_cases(expected, actual):
+    """Lässt redaktionelle Aktenkorrekturen nur mit bytegenauem Nachweis zu."""
+    stale = []
+    for slug in sorted(expected.keys() | actual.keys()):
+        old = expected.get(slug)
+        current = actual.get(slug)
+        if old == current:
+            continue
+        if (old is not None and current is not None
+                and old["material"] == current["material"]
+                and old["aktenstand"] == evidence_snapshot(CASES / slug, vorfassung=True)):
+            continue
+        stale.append(slug)
+    return stale
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true", help="Geprüfte Materialquellen setzen und Bestand erfassen")
@@ -352,7 +385,7 @@ def main():
         manifest.write_text(json.dumps(actual, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     else:
         expected = json.loads(manifest.read_text(encoding="utf-8"))
-        stale = [key for key in sorted(expected.keys() | actual.keys()) if expected.get(key) != actual.get(key)]
+        stale = stale_cases(expected, actual)
         if stale:
             raise SystemExit("Akten-, Vorlagen- oder Materialstand geändert. Fachlich abgleichen: " + ", ".join(stale))
     print(f"{len(actual)} Akten, {sum(len(row['material']) for row in actual.values())} Dateien geprüft.")

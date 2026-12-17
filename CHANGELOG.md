@@ -1,3 +1,25 @@
+## Kostenhilfe 1.1.2 und gerichtliche Fundstellen
+
+Die [Kostenhilfe](docs/releases/beratungshilfe-prozesskostenhilfe-v1.1.2.md) prüft Instandhaltung, das Zusammenwirken mehrerer Abzüge und die versandfertigen Unterlagen. Der [Prüfbericht zu den Hinweisen von psysm](quality/entscheidungsnachweise-2026-12-17/Pruefbericht.md) ordnet die Linkbefunde aus #770 ein und enthält die Direktnachweise zu den BGH-Entscheidungen.
+
+## Beratungshilfe und Prozesskostenhilfe 1.1.1
+
+[Schnellstart und Kompaktprüfung](docs/releases/beratungshilfe-prozesskostenhilfe-v1.1.1.md) enthalten die Tabellen für die erste Rechnung ohne Netzabruf. Der Paketbau vergleicht Freibeträge, Schonbeträge und Fundstelle mit der Fachreferenz. Die Anregung zur sparsamen Chatnutzung stammt von [psysm in #771](https://github.com/Klotzkette/claude-fuer-deutsches-recht/pull/771).
+
+## Beratungshilfe und Prozesskostenhilfe 1.1.0
+
+Das [Fachrelease](docs/releases/beratungshilfe-prozesskostenhilfe-v1.1.0.md) liefert die sieben Referenzen der Vollprüfung als gemeinsames Chat-Dokument. Werkstatt und Skills prüfen gerichtliche Hinweise mit Gegenrechnung, die zugelassene Rechtsbeschwerde, Kryptowerte und die Folgen einer Verwertung für die Altersvorsorge. Die Ausfüllhilfe trennt fehlende Begründung und unrichtige Angaben. Die [fachlichen Gegenproben](quality/source-audits/kostenhilfe/nachpruefung-1.1.0.md) dokumentieren die Anregungen von psysm und die Grenzen der Schätzungen.
+
+## Fachliche Aktualisierungen und Landesverfassungsrecht 1.0.1
+
+Die Fachtexte berücksichtigen die maßgeblichen Stichtage für Grundsicherung, Bekanntgabe, Vergabeschwellen und gerichtliche Rechtsmittel. Die Fallunterlagen enthalten überprüfbare Kalender- und Belegverweise. Landesverfassungsrecht verweist auf direkt zugängliche amtliche Lesefassungen und ordnet die Nachlieferungen der jeweiligen Eingangs-E-Mail zu. Das Qualitätslabor prüft auch XML-Ergebnisse und erwartet bei ELSTER konkrete Ausgabedateien.
+
+## Landesverfassungsrecht 1.0.0 und Fallwerkstatt
+
+Die 16 Länderskills verbinden die Prüfung von Organrechten, Grundrechten und Wahlen mit regionalen Entscheidungen, Verfassungstext und je einer zweistufigen Testakte. Jedes Handbuch ist als PDF mit Lesezeichen verfügbar.
+
+Der [Weg zur ersten Akte](docs/plugin-arbeitswege.md) führt für jedes Plugin zum Hauptskill und zu passenden Unterlagen. Die [Fallwerkstatt](docs/fallwerkstatt/README.md) umfasst 17 Vorgänge mit mehreren beruflichen Perspektiven und Nachlieferungen für 16 bestehende Fälle. Die Beschreibungen in den Plugin-Anleitungen und im Skillverzeichnis erklären den jeweiligen Arbeitsauftrag.
+
 ## Kostenhilfe 1.0.2, SCHUFA und Aktennavigation
 
 Die Kostenhilfe trennt belegten Vermögensverbrauch von zurechenbarer Bedürftigkeit, ergänzt die Prognose zur Härte und präzisiert Beratungshilfe in Strafsachen und den Schutz laufender Fristen. Die Synchronisierung prüft bei unveränderten Ausgaben auch die belegten historischen Fachstände des AGB-Skills. Die SCHUFA-Übung zu Mara Vogt enthält eine eigenständige Meldungsakte, und die Familienrechts-README führt zur Weber-Werkstatt.

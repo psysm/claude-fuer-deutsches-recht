@@ -1,14 +1,66 @@
 #!/usr/bin/env python3
 """Nachweis: Aktenverlust, Verfälschung und kaputte Zusammenführung fallen auf."""
 import copy
+import io
 import json
 from pathlib import Path
 import runpy
 import subprocess
 import tempfile
 import unittest
+import zipfile
+
+from openpyxl import load_workbook
 
 V = runpy.run_path(str(Path(__file__).with_name("validate-plugin-consolidation.py")))
+
+
+class WorkbookRevisionTests(unittest.TestCase):
+    def test_corrected_case_workbooks_expose_formula_results(self):
+        examples = (
+            ("zwangsverwaltung-zvg-versteigerung-eppendorf-altbau/18_verkehrswert_ermittlung.xlsx",
+             "Vergleichswert", {"H23": 621764.900514404, "E28": 479500, "E29": 342500}),
+            ("share-deal-familienunternehmen-pellbach-werkzeugbau-passau-nachfolge/xlsx/kaufpreis-bruecke-equity-bridge.xlsx",
+             "Equity-Bridge", {"C5": 106.05, "C12": 90.85}),
+            ("markenstreit-3d-marke-rosenbluete-gartendeko-leichtenstein/xlsx/schadensberechnung_lizenzanalogie.xlsx",
+             "Lizenzanalogie", {"C24": 33012, "C26": 35983.08, "D32": 33012}),
+            ("kuendigungsschutzklage-weber-techlogix/annahmeverzug_berechnung.xlsx",
+             "Annahmeverzug & Abfindung", {"B28": 5, "B29": 24250 / (4850 * 8.5)}),
+            ("cmr-transportschaden-pharma-kuehlkette-spedition-schwarmstedt/xlsx/cmr_haftungsberechnung_szr.xlsx",
+             "CMR-Haftungsberechnung", {"C25": 348 * 8.33 * 1.2427}),
+            ("gesellschafterstreit-squeeze-out-kuechenkoenig-paderborn/xlsx/ertragswert_bewertung_idw_s1.xlsx",
+             "Ertragswert IDW S1", {"I23": 9208.629335133828}),
+            ("schriftform-maklervertrag-muenchen-eheleute-haspelbeck/Aufstellung_Provisionsstreitwert.xlsx",
+             "Streitwert-Aufstellung", {"G10": 8737.34, "G13": 73.42, "G14": 8810.76, "F39": 2957.4}),
+            ("rechtsberatungsstelle-koeln-quartier-kalk-q3-2026-monatsmix-pellbach/xlsx/statistik-quartal-2026.xlsx",
+             "Monatstrend Q3", {"E5": 151}),
+        )
+        for path, sheet, expected in examples:
+            with self.subTest(path=path):
+                source = V["ROOT"] / "testakten" / path
+                formulas = load_workbook(source, read_only=True, data_only=False)
+                computed = load_workbook(source, read_only=True, data_only=True)
+                self.addCleanup(formulas.close)
+                self.addCleanup(computed.close)
+                self.assertFalse(any(cell.data_type == "e" for tab in computed for row in tab for cell in row))
+                for cell, value in expected.items():
+                    self.assertEqual(formulas[sheet][cell].data_type, "f")
+                    self.assertAlmostEqual(computed[sheet][cell].value, value, places=6)
+
+    def test_export_labels_are_text_not_formulas(self):
+        root = V["ROOT"]
+        path = root / "testakten/bu-deckungsklage-pflegekraft-vogelweide-aachen/xlsx/02-rueckkaufswert-vergleich-hdi.xlsx"
+        workbook = load_workbook(path, read_only=True)
+        self.addCleanup(workbook.close)
+        self.assertEqual(workbook["Rückkaufswert-Vergleich"]["B21"].value, "Rückkaufswert (netto)")
+        package = root / "projekte/rechtsabteilung-forderungsmanagement-immobilienunternehmen/downloads/testakte-mietrueckstand-meier-wilhelmstrasse.zip"
+        with zipfile.ZipFile(package) as archive:
+            self.assertIsNone(archive.testzip())
+            workbook = load_workbook(io.BytesIO(archive.read("sap__sap-statusauszug.xlsx")), read_only=True)
+        self.addCleanup(workbook.close)
+        for name in ("A2", "A5", "A74", "A76"):
+            self.assertEqual(workbook["Auszug"][name].data_type, "s")
+            self.assertEqual(workbook["Auszug"][name].value, "=" * 73)
 
 
 class PreservationTests(unittest.TestCase):
@@ -49,6 +101,76 @@ class PreservationTests(unittest.TestCase):
 
     def test_intact_sources_and_archived_entry_pass(self):
         self.assertEqual(self.check(), [])
+
+    def test_nachtrag_sichert_vollstaendige_akten_und_verwirft_abweichungen(self):
+        root = V["ROOT"]
+        nachtrag = V["fallnachtrag"](root)
+        akten = set(nachtrag["dateien"]) | set(nachtrag["eingangszeilen"])
+        self.assertEqual(len(akten), 11)
+        bestand = json.loads((root / V["INVENTORY"]).read_bytes())
+        blobs = {x["path"]: x["git_blob"] for x in bestand["protected_files"]}
+        for name in sorted(akten):
+            with self.subTest(name=name):
+                expected = blobs[name]
+                self.assertTrue(V["same_stored_blob"](root / name, expected, root, name, None))
+                geaendert = self.write(name, (root / name).read_bytes() + b"X")
+                self.assertFalse(V["same_stored_blob"](geaendert, expected, root, name, None))
+
+    def test_kalenderkorrekturen_bewahren_maildatum_und_altstand(self):
+        from email import policy
+        from email.parser import BytesParser
+
+        root = V["ROOT"]
+        beleg = V["eml_kalender"](root)
+        self.assertEqual(len(beleg), 45)
+        inventar = json.loads((root / V["INVENTORY"]).read_bytes())
+        blobs = {x["path"]: x["git_blob"] for x in inventar["protected_files"]}
+        for name, row in beleg.items():
+            with self.subTest(name=name):
+                aktuell = (root / name).read_bytes()
+                alt = V["vor_aktenausgabe"](root, name, aktuell)
+                self.assertEqual(V["content_blob"](alt), blobs[name])
+                heute = BytesParser(policy=policy.default).parsebytes(aktuell)
+                vorher = BytesParser(policy=policy.default).parsebytes(alt)
+                self.assertEqual(heute.items(), vorher.items())
+                self.assertEqual(heute["Date"].datetime, vorher["Date"].datetime)
+                self.assertEqual(aktuell.split(b"\n\n", 1)[1], alt.split(b"\n\n", 1)[1])
+                self.assertEqual(len(row["rueckweg"]), 1)
+                self.assertTrue(V["same_stored_blob"](root / name, blobs[name], root, name, None))
+                geaendert = self.write(name, aktuell + b"x")
+                self.assertFalse(V["same_stored_blob"](geaendert, blobs[name], root, name, None))
+
+    def test_sauer_entscheidungsentwurf_unterscheidet_bedarf_und_antrag(self):
+        from decimal import Decimal
+        from pypdf import PdfReader
+
+        akte = V["ROOT"] / "gerichtsplugins/richter-familiengericht/testakte"
+        antrag = (akte / "01-antragsschrift.md").read_text()
+        beschluss = (akte / "08-beschlussentwurf.md").read_text()
+        tenor, gruende = beschluss.split("## Gruende", 1)
+        self.assertIn("monatlich 480 Euro", antrag)
+        frueher = Decimal("558.00") - Decimal("259.00") / 2
+        mai = Decimal("653.00") - Decimal("259.00") / 2
+        self.assertEqual(frueher * 3 + mai, Decimal("1809.00"))
+        self.assertEqual(frueher * 3 + min(mai, Decimal("480.00")), Decimal("1765.50"))
+        self.assertIn("1.765,50 Euro", tenor)
+        self.assertIn("1.809,00 Euro", gruende)
+        self.assertIn("§ 308 Abs. 1 ZPO", gruende)
+        self.assertIn("§§ 130a und 130d ZPO", gruende)
+        self.assertNotIn("§ 14b Abs. 1 FamFG", gruende)
+        pdf = PdfReader(akte / "gesamt-pdf/testakte_gesamt.pdf")
+        text = " ".join(" ".join(page.extract_text() for page in pdf.pages).split())
+        for check in ("1.765,50 Euro", "1.809,00 Euro", "130d ZPO"):
+            self.assertIn(check, text)
+
+    def test_beschaedigtes_nachtragsarchiv_faellt_auf(self):
+        root = V["ROOT"]
+        pfad = "quality/plugin-consolidation/2026-12-15/"
+        self.write(pfad + "bestand.json", (root / pfad / "bestand.json").read_bytes())
+        self.write(pfad + "urkunden.xz", b"defekt")
+        name = next(iter(V["fallnachtrag"](root)["dateien"]))
+        with self.assertRaisesRegex(ValueError, "Erhaltungsnachweis beschädigt"):
+            V["vor_aktenausgabe"](self.root, name, (root / name).read_bytes())
 
     def test_missing_or_altered_case_fails(self):
         p = self.root / "testakten/fall/beleg.pdf"
