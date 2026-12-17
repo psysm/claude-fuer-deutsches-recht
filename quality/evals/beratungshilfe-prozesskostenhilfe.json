@@ -813,9 +813,10 @@
       "Vermögen mit dem Nettoerlös nach Schulden, Verwertungskosten und den durch die Verwertung ausgelösten Steuern angesetzt (Realisationsprinzip), gestützt auf die Rechtsprechung des Bundesgerichtshofs zu latenten Steuern als Argument; Deckungsrechnung für Lebensführung und Alterssicherung als Darlegungshilfe; Hinweis zu § 6 RDG für Beratungsstellen und Ehrenamtliche; in den Testakten die Rolle jeder handelnden Person in Einstieg und Kopfzeilen genannt.",
       "Fristbeginn nach Übermittlungsweg: Zustellungsfiktion des § 173 Abs. 4 Satz 4 ZPO nur bei elektronischer Zustellung, Bekanntgabefiktion des § 15 Abs. 2 Satz 2 FamFG nur bei Aufgabe zur Post, bei formloser Mitteilung (in der Regel beim Beschluss über eine Anhörungsrüge) ab Eingang; die Viertagesregel des § 321a Abs. 2 Satz 3 ZPO betrifft nur die Jahresfrist.",
       "Gegenprüfung am 15. Dezember 2026: Zustellung, Bekanntgabe und Vertretungszwang getrennt. Vermögensverbrauch auf absehbare Kosten, vermeidbare Ausgabe und böswillig verursachte Leistungsunfähigkeit bezogen. Amtliche Quellen und Rechengrenzen geprüft.",
-      "Gerichtshinweise in zwei Varianten gerechnet, Sie-Ansprache, Kryptowerte und Rechtsbeschwerde anhand der Fachprüfung abgeglichen."
+      "Gerichtshinweise in zwei Varianten gerechnet, Sie-Ansprache, Kryptowerte und Rechtsbeschwerde anhand der Fachprüfung abgeglichen.",
+      "Nach einem Praxislauf am 17. Dezember 2026: kumulative Gegenrechnung der streitigen Abzüge, Abgrenzung bei laufendem Rechtsstreit und erweiterte Prüfung vor dem Versand (Text und Rechenblatt, Zitate aus früheren Fassungen, Überschriften, Bitten zum Verfahren, Versanddatei) ergänzt; zitierte Randnummern ganz lesen, jede tragende Begründung in der Zusammenfassung."
     ],
-    "sha256": "0de6351cf6c10e38ffad6a23d6400ce346ffd591dd30c5c7860982f1d0946f87"
+    "sha256": "6e101a3bcc4d34b315d5bd554a5b500a2c9515008b9d8757519244157d27fefe"
   },
   "mini_review": {
     "verdict": "revised",
@@ -840,8 +841,8 @@
   "reviewed_file_hashes": {
     "beratungshilfe-prozesskostenhilfe/skills/beratungshilfe-und-pkh-bearbeiten/SKILL.md": "67d1d214cba4242170b66964a56f00c776754f69fb44a3e3736e899a334d4518",
     "beratungshilfe-prozesskostenhilfe/references/arbeitsoberflaeche-und-visualisierung.md": "a4fa9112c6ebac4546c6383c5c006ec272544e125fba5d9a6503047580517de0",
-    "beratungshilfe-prozesskostenhilfe/references/quellen.md": "c536ad1545462b8b077bc316bc87590b32d4e5b7386fb935154527adaa306ba9",
-    "beratungshilfe-prozesskostenhilfe/references/vermoegen-und-haerte.md": "ee1face8620d4912dd36619cc9dc55c388b44daf26834bd4ed32cd3f993e8131",
+    "beratungshilfe-prozesskostenhilfe/references/quellen.md": "3c1537b01414b1dd683751cfc12f1ebb1c75268c4f225d3b546db9222ec451f5",
+    "beratungshilfe-prozesskostenhilfe/references/vermoegen-und-haerte.md": "6e4658d0343108c86f091b334741ec98c6a878379d9fd442989367a24434871a",
     "beratungshilfe-prozesskostenhilfe/references/formular-ausfuellhilfe.md": "4e2d3f5c8f21fc0111d5556aa5e7c1f7ef19df39461f091719c7c1fb59ed8785",
     "beratungshilfe-prozesskostenhilfe/skills/prozesskostenhilfe-beantragen/SKILL.md": "1b11c0ee5473e76f04d1d069b8eb201d178a2db217a4edc2f653b223feb7cea6"
   }
