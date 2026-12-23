@@ -1,3 +1,7 @@
+# Archiviert am 23.12.2026, läuft nicht mehr: GitHub führt nur Dateien in .github/workflows/ aus.
+# Der voreingestellte Branch kostenhilfe-1.0.3 ist überholt; vor einer Wiederverwendung anpassen.
+# Das Prüfskript liegt weiter in .github/fork/linkpruefung.py, die Berichte in linkpruefung/.
+
 name: Linkprüfung · Fundstellen (Fork)
 
 # Ruft jeden Link auf und prüft, ob dort das Aktenzeichen oder die Vorschrift steht,
