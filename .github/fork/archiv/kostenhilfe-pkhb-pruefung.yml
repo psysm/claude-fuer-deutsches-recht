@@ -1,3 +1,8 @@
+# Archiviert am 23.12.2026, läuft nicht mehr: GitHub führt nur Dateien in .github/workflows/ aus.
+# Die PKHB 2027 (BGBl. 2026 I Nr. 420) ist eingearbeitet; die Bekanntmachung für 2028 wird von Hand geprüft.
+# Vor einer Wiederverwendung anpassen: Die Prüfung erwartet 24 Beträge in vier Spalten.
+# Die PKHB 2027 enthält 18 Beträge in drei Spalten (ohne Landkreis Fürstenfeldbruck).
+
 name: Kostenhilfe · PKHB-Prüfung (Fork)
 
 # Fragt wöchentlich im Rechtsinformationsportal des Bundes nach der neuesten
