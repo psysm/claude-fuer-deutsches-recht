@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 
+from insolvenzpraxis_paket import PLUGIN as INSOLVENZ, SCHEME_TAG
 from package_edition import EDITION, activate_routes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,8 @@ SOURCE_GROUPS[VERGABE_TAG] = tuple(Path("vergaberecht-werkstatt") / name for nam
 
 QUELLEN_TAG = "qualitaetsrunde-v445.36.20"
 SOURCE_GROUPS[QUELLEN_TAG] = (Path("ki-native-kanzlei"), Path("gerichtsplugins/richter-verwaltungsgericht"))
+
+SOURCE_GROUPS[SCHEME_TAG] = (Path(INSOLVENZ),)
 
 
 def archives(plugin):
@@ -111,6 +114,15 @@ def metadata_changes(root, scope, report):
     if json.loads(updated) != data:
         raise ValueError(f"{EDITION}: unerwartetes Format im Ausgabenplan")
     updates[path] = updated.encode()
+    if scope["tag"] == SCHEME_TAG:
+        plugin, = scope["plugins"]
+        index = root / "scripts/plugin-consolidations.json"
+        registry = json.loads(index.read_bytes())
+        row, = (r for r in registry["consolidations"] if r["canonical"] == plugin["name"])
+        if row["version"] not in (plugin["previous_release"]["version"], scope["version"]):
+            raise ValueError("Unbekannte Paketversion der Insolvenz-Zusammenführung")
+        row["version"] = scope["version"]
+        updates[index] = (json.dumps(registry, ensure_ascii=False, indent=2) + "\n").encode()
     return updates
 
 
@@ -140,6 +152,8 @@ def main(default_tag=None):
         if path.read_bytes() != contents:
             path.write_bytes(contents)
     generators = ["scripts/generate-root-plugin-catalog.py", "scripts/generate-skills-md.py"]
+    if scope["tag"] == SCHEME_TAG:
+        generators.append("scripts/generate-asset-index.py")
     if any(path.parent == Path("vergaberecht-werkstatt") for path in SOURCE_GROUPS[scope["tag"]]):
         generators.append("vergaberecht-werkstatt/scripts/generate-skills-md.py")
     for generator in generators:

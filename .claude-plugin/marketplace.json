@@ -329,7 +329,7 @@
     },
     {
       "name": "beratungshilfe-prozesskostenhilfe",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "Beratungshilfe, Prozess- und Verfahrenskostenhilfe für Rechtsuchende, Kanzleien, Beratungsstellen und Gerichte: Antrag, Bedürftigkeit, Rechtsbehelfe bis zur Anhörungsrüge, Vergütung und Kosten. Siebzehn Skills mit geprüften, frei zugänglichen Quellen.",
       "author": {
         "name": "Klotzkette",
@@ -931,7 +931,7 @@
       "name": "fachanwalt-insolvenz-sanierungsrecht",
       "source": "./fachanwalt-insolvenz-sanierungsrecht",
       "description": "Insolvenz- und Sanierungsmandate führen. Insolvenzgründe und Antragspflichten belegen, Gläubigeranträge vorbereiten, Verfahrenswege und Sanierungsinstrumente prüfen und den passenden Entwurf erstellen.",
-      "version": "445.36.10",
+      "version": "445.36.21",
       "author": {
         "name": "Klotzkette",
         "email": "39582916+Klotzkette@users.noreply.github.com"

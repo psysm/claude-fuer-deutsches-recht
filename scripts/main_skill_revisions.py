@@ -381,7 +381,9 @@ FACHKORREKTUR_PFADE["vergaberecht"] = FACHRUNDE_DEZEMBER
 FACHKORREKTUR_PFADE["bekanntgabe-einladung"] = FACHRUNDE_DEZEMBER
 FACHKORREKTUR_PFADE["zivilprozess-schwellen"] = FACHRUNDE_DEZEMBER
 FACHKORREKTUR_PFADE["oeffentliche-fristen"] = FACHRUNDE_DEZEMBER
+FACHKORREKTUR_PFADE["scheme-anerkennung"] = "quality/fachkorrekturen-2026-12-22"
 FACHKORREKTUR_REGISTER = {
+    "scheme-anerkennung": {"fachanwalt-insolvenz-sanierungsrecht"},
     "oeffentliche-fristen": {"fachanwalt-agrarrecht", "fachanwalt-verwaltungsrecht", "strafbefehl-verteidiger", "verkehrsowi-verteidiger"},
     "sozialrecht-grundsicherung": {"fachanwalt-sozialrecht", "selbstvertreter-sozialgericht"},
     "wirtschaftsrecht-rechtsstand": {"fachanwalt-insolvenz-sanierungsrecht", "kanzlei-allgemein", "steuerrecht-anwalt-und-berater", "zwangsvollstreckung"},
@@ -402,6 +404,7 @@ FACHKORREKTUR_REGISTER = {
 }
 # Die Einzelregister binden Pfad und beide Hashes an genau diese Prüfung.
 FACHKORREKTUR_HASHES = {
+    "scheme-anerkennung": "a734e5961bd9cb2fc242019fdc81b08cebbddc95486261c6ca5130a26ae2a867",
     "oeffentliche-fristen": "772cd9fe508ba8efb34ba959c975131fd8098b449decfd56d62b7e9623adc934",
     "sozialrecht-grundsicherung": "d09548fea605ce3bd59d04042a5339ce22922a6b45e454680ad5a711467dde0f",
     "wirtschaftsrecht-rechtsstand": "4f56eca4e0b360786ae3195eeda6d616e4bd55c2d0e1a8b881e340a86f51658b",
@@ -510,6 +513,10 @@ def fachkorrektur_vorfassung(root, topic, relative, row, current, plugin):
     owner = fachkorrektur_owner(relative)
     if plugin is not None and plugin != owner:
         raise ValueError("Falsches Plugin der belegten Fachkorrektur")
+    # Auch beim direkten Aufruf die nachgelagerte Quellenrevision
+    # pfad- und inhaltsgebunden bis zum Stand des Fachregisters zurückführen.
+    from werkstatt_edition import before_followup
+    current = before_followup(root, str(relative), current, plugin=owner)
     if "ersetzung" not in row:
         return archived_fachtext(root, base, relative, row, current, None)
     previous, revised = (text.encode("utf-8") for text in row["ersetzung"])
@@ -696,6 +703,12 @@ def historical_bytes(root, path, expected, *, plugin=None):
     current = previous_edition(root, path.relative_to(root).as_posix(), live, plugin=plugin)
     if digest(live) == expected:
         return live
+    # Ein Prüfprofil kann sich auf die unmittelbar vor der Nachprüfung
+    # veröffentlichte Fassung beziehen, auch wenn davor weitere Editionen liegen.
+    from werkstatt_edition import before_followup
+    prior = before_followup(root, path.relative_to(root).as_posix(), live, plugin=plugin)
+    if digest(prior) == expected:
+        return prior
     relative = path.relative_to(root)
     if (len(relative.parts) == 4 and relative.parts[0] == "gerichtsplugins"
             and relative.parts[2:] == ("testakte", "README.md")

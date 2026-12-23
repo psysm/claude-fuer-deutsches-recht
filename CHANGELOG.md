@@ -1,3 +1,15 @@
+## Formulare und Vorlagen
+
+Die [Formularsuche](https://klotzkette.github.io/claude-fuer-deutsches-recht/formulare.html) führt zu den bearbeitbaren Fassungen und ihren Anwendungshinweisen. Die [Vorlagensammlung](./docs/experimentell/vorlagensammlung-recht/README.md) enthält eigene Pakete für die Offline-Arbeit. Der Abgleich erfasst Einzeldateien, Archive und Prüfsummen.
+
+## Insolvenz- und Sanierungsrecht 445.36.21
+
+Die [Komponentenausgabe](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/tag/qualitaetsrunde-v445.36.21) trennt Scheme of Arrangement und Restructuring Plan in der Anerkennungsprüfung nach § 343 InsO. Zwei Vergleichsfälle halten Gläubiger, Stimmwerte und Klageverbot konstant. Das native ZIP im Fachbereich entspricht dem veröffentlichten Download.
+
+## Neuralis und gerichtliche Fundstellen
+
+Die [Neuralis-Arbeitsakte](docs/workshops/status-notariat/Grundakte-zum-Bescheid/README.md) trennt Ausgangsbescheid, Änderungsurkunde, Vorschläge und Archiv. Die [Quellenprüfung](quality/nachpruefung-entscheidungen/Pruefbericht.md) dokumentiert tragende Passagen, Grenzen und offene Abrufe. Die [Kostenhilfe 1.1.3](docs/releases/beratungshilfe-prozesskostenhilfe-v1.1.3.md) beschreibt den Umgang mit fehlenden Volltexten.
+
 ## Kostenhilfe 1.1.2 und gerichtliche Fundstellen
 
 Die [Kostenhilfe](docs/releases/beratungshilfe-prozesskostenhilfe-v1.1.2.md) prüft Instandhaltung, das Zusammenwirken mehrerer Abzüge und die versandfertigen Unterlagen. Der [Prüfbericht zu den Hinweisen von psysm](quality/entscheidungsnachweise-2026-12-17/Pruefbericht.md) ordnet die Linkbefunde aus #770 ein und enthält die Direktnachweise zu den BGH-Entscheidungen.
