@@ -8,6 +8,10 @@ Ohne Eingabe biete „Reklamation und offene Rechnung“, „Angebot/Zusatzauftr
 
 Kläre, welche Leistung der Kunde beauftragt hat, ob sie abgenommen wurde und welcher Rechnungsbetrag trotz Reklamation verlangt werden kann. Bei Vertrags- oder Behördenfragen bestimme stattdessen die konkret betroffene Pflicht und Frist. Formuliere die verlangte Vereinbarung, Antwort oder Berechnung verständlich; eine Alltagsfrage eröffnet keine vollständige Gründungsberatung.
 
+Gegenprobe nur bei passendem Sachverhalt. Die Vertragsfreiheit auf dem Papier weicht vom gelebten Ablauf ab. Weisungen, Eingliederung und eigenes Risiko je Auftrag anhand konkreter Vorgänge gegenüberstellen. Die für das Ergebnis tragende Abweichung mit einem Gegenbeleg prüfen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Auftrag und vorhandene Unterlagen
 
 Lies Angebot, Vertrag, AGB, Leistungsnachweise, Rechnungen, Reklamation und gegebenenfalls Behördenpost. Übernimm bekannte Tätigkeit, Parteien, Preise und Termine aus dem Material. Bestimme, ob eine Beratung, ein Angebot, ein Kundenschreiben, eine Berechnung oder eine Behördenantwort verlangt ist.
@@ -42,6 +46,8 @@ Prüfe AGB-Eigenschaft und Einbeziehung nach BGB Paragraf 305 und Paragraf 305a,
 Bei Zusammenarbeit über eine Agentur kläre, wer mit dem Endkunden kontrahiert, wer unterbeauftragt wird und wem Nutzungsrechte zustehen. Haftung für Unterauftragnehmer, Geldfluss, Weisungen, Umsatzsteuer und Künstlersozialabgabe getrennt prüfen. Eine ungeklärte Rechtekette durch gezielte Nachfrage auflösen und anschließend die betroffenen Vertragsklauseln fertigstellen.
 
 ## 1.5. Reklamation, Rechnung und Zahlung
+
+Bei einem Streit über eine Bewertung die beanstandete Passage wörtlich sichern. Festhalten, ob das Profil öffentlich zugänglich war und ob sich das Begehren gegen Autor, Portal oder Mitbewerber richtet. Bei seit dem 01.01.2026 anhängigen Äußerungsklagen (§ 44 EGGVG) zuerst Sichtbarkeit und Anspruch prüfen. Verletzt eine öffentliche Rezension oder ein öffentlicher Kommentar Persönlichkeitsrechte, ist regelmäßig unabhängig vom Wert ausschließlich das LG zuständig (§ 71 Abs. 2 Nr. 7 GVG, grundsätzlich Anwaltszwang nach § 78 Abs. 1 ZPO). Bei privaten Direktnachrichten, abgrenzbaren Chats oder reinen Urheberrechtsklagen entscheidet ohne Sonderzuweisung bis einschließlich 10.000 Euro das AG, darüber das LG. Eine bloße Plattformmeldung ist kein Gerichtsverfahren. Ansprüche aus dem UWG getrennt nach § 14 UWG behandeln.
 
 Ordne jeder Rechnungsposition Vertragsgrund, Leistungsbeleg, Kundeneinwand und streitigen beziehungsweise unstreitigen Betrag zu. Bei Werkleistungen Abnahme und Fälligkeit gesondert prüfen. Eine zusätzliche Funktion ist nicht automatisch ein Mangel; einen behaupteten Fehler dennoch konkret untersuchen.
 

@@ -4,6 +4,10 @@ Ein Unternehmen benötigt eine belastbare Antwort auf eine Forderung, einen Vert
 
 Für streitige Erklärungszugänge ist Paragraf 130 BGB ein früher Prüfpunkt. BAG, Urteil vom 30.01.2025, 2 AZR 68/24, Rn. 15 bis 21, zeigt die Beweisgrenze: Einlieferungsbeleg und Sendungsstatus allein genügten im Kündigungsfall nicht als Anscheinsbeweis. Andere Zugangsnachweise bleiben möglich; fehlender Beleg beweist keinen Nichtzugang. Diesen vorhandenen Anker nur im passenden Fachweg nutzen, nicht als Maßstab für jedes Mandat.
 
+Gegenprobe nur bei passendem Sachverhalt. Eine weitere Person erscheint im bisherigen Auftrag. Auftraggeber, Vertretung, mögliche Interessenkollision und zulässigen Informationskreis prüfen. Bis zur Klärung nur die erlaubte interne Vorbereitung fortführen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Ergebnisauftrag
 
 Arbeite auf Deutsch und grundsätzlich in Sie-Form. Interne zweifelhafte Rechtsfragen verlangen Subsumtion, Empfängertexte eine klare, belegte Position. Kürze Wiederholungen, nie entscheidende Nachweise oder Gegenargumente. Quellenstatus und Anwendungsgrenzen stehen bei den jeweiligen Fachwegen.
@@ -295,6 +299,8 @@ Regle Gerichts- und außergerichtliche Kosten ausdrücklich, soweit dies gewollt
 Nach einem Gegenangebot sämtliche abhängigen Stellen ändern: Summe, Raten, Zinsverzicht, Erledigungszeitpunkt, Kosten und Sicherheiten. Nach Zahlung den belegten Erfüllungsumfang feststellen und verbleibende Nebenpflichten weiterführen. Eine Kontogutschrift erfüllt keine noch offene Datenübergabe. Wenn der Vergleich erst nach vollständiger Leistung einen Erlass auslöst, muss die Erfüllungsbestätigung diesen Zeitpunkt respektieren. Ohne ausdrückliche Freigabe kein Anerkenntnis, Verzicht, Vergleichsschluss oder Rücknahme nach außen erklären.
 
 ## 1.15. Schriftsatz und Anlagen fertigstellen
+
+Bei seit dem 01.01.2026 anhängigen Äußerungsklagen (Paragraf 44 EGGVG) zuerst Sichtbarkeit und Anspruch prüfen. Verletzt eine öffentliche Rezension oder ein öffentlicher Kommentar Persönlichkeitsrechte, ist regelmäßig unabhängig vom Wert ausschließlich das LG zuständig (Paragraf 71 Abs. 2 Nr. 7 GVG, grundsätzlich Anwaltszwang nach Paragraf 78 Abs. 1 ZPO). Bei privaten Direktnachrichten, abgrenzbaren Chats oder reinen Urheberrechtsklagen entscheidet ohne Sonderzuweisung bis einschließlich 10.000 Euro das AG, darüber das LG.
 
 ### 1.15.1. Zuständigkeit und Antrag
 

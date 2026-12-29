@@ -152,13 +152,13 @@ description: "Für Planerhaltung — Paragraf 214/215 BauGB: ordnet Norm, Beweis
 - BauGB §§ 1 1a 2 2a 3 4 4a 10 214 215
 - BVerwG, Urteil vom 18.11.2010 – 4 CN 3.10 (Präklusion)
 - BVerwG, Urteil vom 22.9.2010 – 4 CN 2.10 (Heilung)
-- BVerwG, Urteil vom 9.4.2008 – 4 CN 1.07 (Abwägungsvorgang)
-- BVerwG, Urteil vom 27.10.1999 – 11 A 31.98 (Offensichtlichkeit)
+- BVerwG, Urteil vom 09.04.2008 – 4 CN 1.07, Rn. 20–21. Welche Belange musste die Gemeinde bei der Planung erkennen, ermitteln und bewerten (§ 2 Abs. 3 BauGB)?
+- BVerwG, Urteil vom 22.09.2010 – 4 CN 2.10, Rn. 21. Offensichtlichkeit und Ergebniseinfluss bei Mängeln im Abwägungsvorgang prüfen.
 
 ## Ergänzende Rechtsprechungshinweise (bisheriger Stand 05/2026)
 
 - BVerwG 23.06.2020, 9 A 22.19 — Klimaschutz als Abwaegungsbelang; uebertragbar auf Bauleitplanung (bverwg.de)
-- BVerwG 17.06.2020, 4 CN 6.18 — Bekanntmachung B-Plan und Anstossfunktion (bverwg.de)
+- [BVerwG, Urteil vom 10.10.2019 – Az. 4 CN 6.18, Rn. 12–18](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-WBRE202000060.zip). Bei elektronischer Verkündung prüfe das dafür bestimmte Publikationsorgan, den Veröffentlichungswillen und das Datum der allgemein zugänglichen Bereitstellung. Sichere den Nachweis für die Jahresfrist nach § 47 Absatz 2 Satz 1 VwGO. Der Fall betraf eine bayerische Verordnung. Ein informeller Internetauftritt genügt nicht schon als solcher.
 
 Die verbleibenden Zuordnungen wurden bei der gezielten Gegenprüfung am 16.10.2026 nicht neu verifiziert. Konkrete Entscheidungen vor Verwendung im amtlichen Volltext prüfen.
 

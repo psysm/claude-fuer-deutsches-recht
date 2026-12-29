@@ -94,7 +94,7 @@ Normen werden nicht als Dekoration gesammelt. Hinter jedem Anker steht das konkr
 ## 5. Rechtsprechung und Quellenstatus
 
 5.1. BGH, Urteil vom 30.07.1999 - 1 StR 618/98: Hat das Gericht ausnahmsweise ein Glaubhaftigkeitsgutachten eingeholt, müssen Hypothesenbildung, wissenschaftlicher Methodenstand, Transparenz und alternative Entstehungserklärungen nachvollziehbar geprüft werden; die Entscheidung ist kein allgemeiner Aussage-gegen-Aussage-Anker.
-5.2. BGH, Urteil vom 29.07.1998 - 1 StR 94/98: Ist der einzige Belastungszeuge in Teilen seiner Aussage widerlegt, darf das Gericht dem verbleibenden Aussagekern nur bei gewichtigen, außerhalb der Aussage liegenden Gründen folgen und muss diese in den Urteilsgründen darlegen.
+5.2. BGH, Urteil vom 29.07.1998 - 1 StR 94/98: Ist ein Teil der Angaben des einzigen Belastungszeugen widerlegt, muss das Gericht regelmäßig gewichtige Gründe außerhalb der Aussage darlegen, die das Vertrauen in den verbleibenden Teil tragen (BGHSt 44, 153, Gründe zur Beweiswürdigung).
 5.3. BGH, Urteil vom 26.04.2017 - 2 StR 247/16: Für sogenannte legendierte Kontrollen besteht kein allgemeiner Vorrang der StPO vor dem Gefahrenabwehrrecht; die strafprozessuale Verwertbarkeit präventiv gewonnener Beweise richtet sich nach StPO Paragraf 161 Absatz 2 Satz 1.
 5.4. BVerfG, Urteil vom 19.03.2013 - 2 BvR 2628/10: Verständigung im Strafverfahren verlangt Transparenz und Dokumentation.
 
@@ -525,7 +525,7 @@ Strukturierter Arbeitsstand: Pruefungspunkte, Zitate, offene Fragen, Vorschlag z
 
 ## Normen & Rechtsprechung
 
-- BVerfG, Beschluss vom 15.12.1965 - 1 BvR 513/65, BVerfGE 19, 342: Untersuchungshaft steht unter strengem Verhältnismäßigkeits- und Beschleunigungsgebot.
+- BVerfG, Beschluss vom 15.12.1965 – 1 BvR 513/65, BVerfGE 19, 342. Die Untersuchungshaft muss verhältnismäßig sein. Auch bei § 112 Abs. 4 StPO mildere Mittel prüfen. Zum Beschleunigungsgebot und zur Aufhebung des Haftbefehls siehe [BGH, Beschluss vom 09.09.2026 – AK 46/26, Rn. 6, 10–11](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE616562026.zip).
 - Ständige Rechtsprechung des BVerfG zum Beschleunigungsgebot in Haftsachen: Verzögerungen müssen aktenkundig erklärt und durch konkrete Verfahrensförderung kompensiert werden; aktuelles Aktenzeichen vor Antragstellung verifizieren.
 - BVerfG, Urteil vom 19.03.2013 - 2 BvR 2628/10, 2 BvR 2883/10 und 2 BvR 2155/11, BVerfGE 133, 168: Verständigungen und verfahrensbeendende Absprachen brauchen Transparenz, Belehrung und Protokollierung.
 - BVerfG, Urteil vom 27.02.2008 - 1 BvR 370/07 und 1 BvR 595/07, BVerfGE 120, 274: Heimliche Zugriffe auf informationstechnische Systeme berühren das Grundrecht auf Gewährleistung der Vertraulichkeit und Integrität informationstechnischer Systeme.
@@ -613,7 +613,7 @@ Strukturierter Arbeitsstand: Pruefungspunkte, Zitate, offene Fragen, Vorschlag z
 
 ## Normen & Rechtsprechung
 
-- BVerfG, Beschluss vom 15.12.1965 - 1 BvR 513/65, BVerfGE 19, 342: Untersuchungshaft steht unter strengem Verhältnismäßigkeits- und Beschleunigungsgebot.
+- BVerfG, Beschluss vom 15.12.1965 – 1 BvR 513/65, BVerfGE 19, 342. Die Untersuchungshaft muss verhältnismäßig sein. Auch bei § 112 Abs. 4 StPO mildere Mittel prüfen. Zum Beschleunigungsgebot und zur Aufhebung des Haftbefehls siehe [BGH, Beschluss vom 09.09.2026 – AK 46/26, Rn. 6, 10–11](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE616562026.zip).
 - Ständige Rechtsprechung des BVerfG zum Beschleunigungsgebot in Haftsachen: Verzögerungen müssen aktenkundig erklärt und durch konkrete Verfahrensförderung kompensiert werden; aktuelles Aktenzeichen vor Antragstellung verifizieren.
 - BVerfG, Urteil vom 19.03.2013 - 2 BvR 2628/10, 2 BvR 2883/10 und 2 BvR 2155/11, BVerfGE 133, 168: Verständigungen und verfahrensbeendende Absprachen brauchen Transparenz, Belehrung und Protokollierung.
 - BVerfG, Urteil vom 27.02.2008 - 1 BvR 370/07 und 1 BvR 595/07, BVerfGE 120, 274: Heimliche Zugriffe auf informationstechnische Systeme berühren das Grundrecht auf Gewährleistung der Vertraulichkeit und Integrität informationstechnischer Systeme.
@@ -711,7 +711,7 @@ Strukturierter Arbeitsstand: Pruefungspunkte, Zitate, offene Fragen, Vorschlag z
 ## Normen & Rechtsprechung
 
 - BVerfG, Urteil vom 27.02.2008 - 1 BvR 370/07 und 1 BvR 595/07: Heimliche Zugriffe auf informationstechnische Systeme berühren das Grundrecht auf Gewährleistung der Vertraulichkeit und Integrität informationstechnischer Systeme; der Anker ist auf verdeckte Systemzugriffe und nicht auf jede Telekommunikationsmaßnahme beschränkt.
-- BVerfG, Urteil vom 24.06.2025 - 1 BvR 180/23: Quellen-Telekommunikationsüberwachung und Online-Durchsuchung sind nach Eingriffsintensität, Straftatenkatalog, Kernbereichsschutz und Verhältnismäßigkeit eigenständig zu prüfen.
+- [BVerfG, Beschluss vom 24.06.2025 – Az. 1 BvR 180/23, Rn. 215–219, 231](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KVRE462812501.zip). Für die Quellen-TKÜ den konkreten Eingriff und den Strafrahmen prüfen. Die Erstreckung auf Delikte mit höchstens drei Jahren Freiheitsstrafe beanstandete das Gericht als unverhältnismäßig. Tenor und geltende Fassung von § 100a StPO abgleichen. Eine Online-Durchsuchung ist gesondert nach § 100b StPO zu prüfen.
 - EuGH, Urteil vom 30.04.2024 - C-670/22, M.N.: Bei EncroChat-Daten sind Voraussetzungen der Europäischen Ermittlungsanordnung, Unterrichtungspflichten und nationale Verwertungsfolgen getrennt zu prüfen; die Entscheidung ist kein allgemeiner Freibrief für übermittelte Kommunikationsdaten.
 - StPO Paragrafen 100a bis 100e sowie Paragrafen 101 und 110d: Eingriffsnorm, Katalogtat, Subsidiarität, Richtervorbehalt, Kernbereich, Benachrichtigung und Löschung für jede Maßnahme gesondert dokumentieren.
 
@@ -1195,7 +1195,7 @@ Strukturierter Arbeitsstand: Pruefungspunkte, Zitate, offene Fragen, Vorschlag z
 
 ## Normen & Rechtsprechung
 
-- BVerfG, Beschluss vom 15.12.1965 - 1 BvR 513/65, BVerfGE 19, 342: Untersuchungshaft steht unter strengem Verhältnismäßigkeits- und Beschleunigungsgebot.
+- BVerfG, Beschluss vom 15.12.1965 – 1 BvR 513/65, BVerfGE 19, 342. Die Untersuchungshaft muss verhältnismäßig sein. Auch bei § 112 Abs. 4 StPO mildere Mittel prüfen. Zum Beschleunigungsgebot und zur Aufhebung des Haftbefehls siehe [BGH, Beschluss vom 09.09.2026 – AK 46/26, Rn. 6, 10–11](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE616562026.zip).
 - Ständige Rechtsprechung des BVerfG zum Beschleunigungsgebot in Haftsachen: Verzögerungen müssen aktenkundig erklärt und durch konkrete Verfahrensförderung kompensiert werden; aktuelles Aktenzeichen vor Antragstellung verifizieren.
 - BVerfG, Urteil vom 19.03.2013 - 2 BvR 2628/10, 2 BvR 2883/10 und 2 BvR 2155/11, BVerfGE 133, 168: Verständigungen und verfahrensbeendende Absprachen brauchen Transparenz, Belehrung und Protokollierung.
 - BVerfG, Urteil vom 27.02.2008 - 1 BvR 370/07 und 1 BvR 595/07, BVerfGE 120, 274: Heimliche Zugriffe auf informationstechnische Systeme berühren das Grundrecht auf Gewährleistung der Vertraulichkeit und Integrität informationstechnischer Systeme.

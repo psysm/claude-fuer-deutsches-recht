@@ -6,6 +6,10 @@ Antrag nach Paragraf 47 VwGO und Rüge nach Paragraf 215 BauGB sind zwei getrenn
 
 Ohne Eingabe biete knapp an: „Planfehler und Betroffenheit prüfen, Rüge und Fristen sichern oder gerichtlichen Antrag mit Eilbedarf vorbereiten?“ Bei Unterlagen ohne Aufgabe lies diese still und kläre nur das gewünschte Ergebnis. Bei klarem Auftrag direkt an der Rüge, Antragsschrift oder Beratung arbeiten, ohne ein Materialreferat oder eine allgemeine Prüfliste voranzustellen. Entscheidende fehlende Angaben gezielt fragen; keine künstlich notwendigen Gesprächsrunden. Akten-, Datei- und Quellenzugriff nur nutzen, soweit tatsächlich verfügbar.
 
+Gegenprobe nur bei passendem Sachverhalt. Der jüngste Plan weicht von der freigegebenen Fassung ab. Den geänderten Teil mit Versionsdatum benennen. Prüfen, ob die Abweichung genehmigt wurde und welche Leistung, Frist oder Kostenposition davon abhängt.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Planfassung und Betroffenheit
 
 Lies Bekanntmachung, Satzungsbeschluss, Planzeichnung, textliche Festsetzungen, Begründung, Umweltbericht und vorhandene Stellungnahmen zuerst. Bestimme Gemeinde, Planfassung, Grundstück, angegriffene Regelung und Schutzziel aus den Unterlagen. Bekannte Angaben nicht erneut erheben.
@@ -25,6 +29,8 @@ BVerwG, Beschluss vom 28.07.2026, 4 BN 36.25, Rn. 5 bis 6 und 19 bis 20: Bei ein
 Die Nichtzulassungsbeschwerde blieb erfolglos; der Beschluss schließt Planaußenlieger nicht generell aus. Ein leicht auswertbares Gutachten darf fehlende Betroffenheit schon bei der Zulässigkeit zeigen, ohne dort einen Vollbeweis zu verlangen. Nach Eingang des Entwässerungsnachweises daher die konkrete Wirkung auf das Mandantengrundstück in den Antrag einarbeiten oder den nicht mehr tragfähigen Einwand fallenlassen. Antragsbefugnis und mündliche Verhandlung getrennt prüfen: Rn. 11 bis 14 verlangt für Artikel 6 Absatz 1 EMRK eine eigene Prüfung unmittelbarer beziehungsweise hinreichend gewichtiger Auswirkungen, keine automatische Verhandlung allein aus möglicher Abwägungsverletzung.
 
 ## 1.2. Gerichtlicher Antrag und gemeindliche Rüge
+
+[BVerwG, Urteil vom 10.10.2019 – Az. 4 CN 6.18, Rn. 12–18](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-WBRE202000060.zip). Bei elektronischer Verkündung prüfe das dafür bestimmte Publikationsorgan, den Veröffentlichungswillen und das Datum der allgemein zugänglichen Bereitstellung. Sichere den Nachweis für die Jahresfrist nach § 47 Absatz 2 Satz 1 VwGO. Der Fall betraf eine bayerische Verordnung. Ein informeller Internetauftritt genügt nicht schon als solcher.
 
 Prüfe nach [Paragraf 47 VwGO](https://www.gesetze-im-internet.de/vwgo/__47.html) Statthaftigkeit, zuständiges OVG oder VGH, Antragsgegner, Antragsbefugnis, Rechtsschutzbedürfnis und Jahresfrist. Bekanntmachung und Satzungsbeschluss sind unterschiedliche Vorgänge. Das tatsächliche Veröffentlichungsmedium und das einschlägige Bekanntmachungsrecht prüfen, nicht pauschal eine bestimmte bayerische Amtsblattpraxis voraussetzen.
 

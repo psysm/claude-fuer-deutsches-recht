@@ -4,6 +4,10 @@ Prüfe, ob Finanzierung, Gruppen und Vergleichsrechnung die versprochenen Planwi
 
 Bei zugesagter Drittkompensation verlangt BGH, Beschluss vom 20.07.2017, IX ZB 13/16: Bonität, Rang und tatsächlicher Sicherheitenwert müssen volle und sichere Deckung tragen, nicht bloß Nennbeträge. Die Entscheidung betrifft eine Vorprüfung nach Paragraf 231 InsO und einen offensichtlichen Minderheitenschutzangriff. Für den Restrukturierungsplan sind die eigenen Voraussetzungen des Paragrafen 64 StaRUG zu prüfen; kein unmittelbares StaRUG-Präjudiz behaupten. Insolvenzreife und die unten behandelte Fortsetzungsfrage bleiben gesondert.
 
+Gegenprobe nur bei passendem Sachverhalt. Die Bank stellt eine Linie in Aussicht, hat sie aber noch nicht freigegeben. Nur tatsächlich verfügbare Mittel ansetzen. Die Zusage gesondert simulieren, die erste ungedeckte Fälligkeit zeigen und den rechtlichen Befund unabhängig von einer bloßen Planlücke begründen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Planfassung und Auftrag feststellen
 
 Lies Planentwurf, Forderungsverzeichnis, Sicherheitenregister, Liquiditätsplanung, Finanzierungszusagen, Beschlüsse und Vergleichsrechnung zuerst. Übernimm geklärte Schuldner-, Verfahrens- und Stichtagsdaten. Bestimme Vorleger, Verfahrensstand, Empfänger, Entscheidungstermin und Auftragsumfang. Ordne jede Zahl ihrer Fassung und Belegstelle zu; das Stimmrechtsverzeichnis kann einen anderen Stand als die OP-Liste haben.
@@ -93,6 +97,8 @@ Führe je Gruppe Berechtigte, Stimmrecht, Ja, Nein, Nichtteilnahme, streitige Po
 Fehlt eine Gruppenmehrheit, nur bei entsprechendem Auftrag die Ersetzung nach Paragraf 245 InsO beziehungsweise Paragrafen 26 bis 28 StaRUG prüfen. Schlechterstellung, angemessene Beteiligung am Planwert und Zustimmung anderer Gruppen einzeln belegen. Rangwahrung und Ausnahmen nicht aus einem allgemeinen Sanierungsinteresse ableiten. Gruppenübergreifende Annahme, individueller Minderheitenschutz und Bestätigung sind getrennte Fragen.
 
 ## 1.8. Darstellenden und gestaltenden Teil verfassen
+
+Berechne bei verspäteter Anmeldung zuerst die Quote der einschlägigen Gruppe. Eine materielle Ausschlussklausel, die unbeteiligten Insolvenzgläubigern sogar diese Quote entzieht, bleibt auch nach rechtskräftiger Planbestätigung wirkungslos. Der übrige Plan bleibt bestehen. Prüfe gesondert Vollstreckungsschutz und Verjährung nach §§ 259a und 259b InsO. [BGH, Urteil vom 03.12.2026 – Az. IX ZR 139/25, Rn. 31–35, 38, 53](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE304192026.zip). Übertrage das Ergebnis nicht ungeprüft auf einen Restrukturierungsplan nach dem StaRUG.
 
 Der darstellende Teil nach Paragraf 220 InsO beziehungsweise Paragraf 6 StaRUG erläutert Ausgangslage, Krisenursachen, bisherige und geplante Maßnahmen, Wirkungszusammenhang, Alternative und finanzielle Folgen. Verknüpfe Zahlen mit Anlagen. Ein Sanierungsziel ist keine bereits erreichte Finanzierung.
 

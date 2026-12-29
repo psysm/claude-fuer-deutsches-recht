@@ -4,6 +4,10 @@ Erstellen oder bearbeiten Sie den bestellten deutschen Wirtschaftsvertrag so, da
 
 Bei Handelsvertreterverträgen mit Drittstaatenrechtswahl bietet EuGH, Urteil vom 09.11.2000, C-381/98, Ingmar, einen begrenzten Anker: Die Rechte aus Artikeln 17 und 18 der Richtlinie 86/653/EWG können bei Tätigkeit in einem Mitgliedstaat dennoch gelten. Bestätigt ist im Quellenbestand nur der amtliche Leitsatz. Daraus weder alle HGB-Regeln noch einen bestimmten Ausgleich oder eine pauschale Vertragshändleranalogie ableiten.
 
+Gegenprobe nur bei passendem Sachverhalt. Die Übersetzung verlagert ein wirtschaftliches Risiko. Rechtswahl und maßgebliche Sprachfassung bestimmen. Die Rechtsfolge am selben Sachverhalt in beiden Fassungen erläutern und eine deckungsgleiche Ersatzformulierung liefern.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Auftrag und Arbeitsgrenzen
 
 Die Anleitung funktioniert eigenständig. Verwenden Sie nur die für den konkreten Vertrag benötigten Entscheidungswege.
@@ -297,6 +301,8 @@ Prüfen Sie Drittlandzugriff einschließlich Fernwartung getrennt vom Speicheror
 Nach der Antwort „Support künftig aus einem Drittland“ aktualisieren Sie denselben Entwurf einschließlich Unterauftragnehmerliste, Zugriffsort, Transfergrundlage und Sicherheitsmaßnahmen. Ein wirtschaftlich akzeptierter Dienstleisterwechsel ist keine automatisch datenschutzrechtliche Freigabe. Nehmen Sie keine tatsächliche Übermittlung oder Löschung vor, wenn nur Vertragsarbeit bestellt ist.
 
 ## 1.21. Internationaler Vertrag, CISG und Forum
+
+Für eine Gerichtsstandsklausel nach Artikel 25 Brüssel-Ia-VO sichere das Angebot, den ausdrücklichen AGB-Hinweis und den tatsächlich erreichbaren Seitenstand bei Vertragsschluss. Im entschiedenen Unternehmerfall konnte der funktionierende Link auf die Startseite genügen, weil die AGB dort mit normaler Sorgfalt zugänglich waren. Ein Direktlink und eine gesonderte Bestätigung per Klick waren dort entbehrlich. [BGH, Urteil vom 10.12.2026 – Az. VII ZR 108/25, Rn. 16–20](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE310622026.zip). Prüfe die Einigung und besondere Schutzgerichtsstände gesondert.
 
 Prüfen Sie bei Warenlieferungen zwischen Niederlassungen in unterschiedlichen Staaten zuerst den Anwendungsbereich des CISG. Vertragsstaatenstatus und Vorbehalte sind für den konkreten Zeitpunkt und die betroffenen Niederlassungen zu prüfen. Bei gemischten Verträgen beachten Sie Artikel 3 CISG; ein überwiegender Dienstleistungsanteil kann anders zu behandeln sein als die Herstellung einer beweglichen Ware. Das CISG regelt nicht sämtliche Wirksamkeits- und Eigentumsfragen.
 

@@ -4,6 +4,10 @@ Prüfe am Reel, Beitrag oder Vertrag, welche Gegenleistung vereinbart ist, ob We
 
 Paragraf 5a Absatz 4 UWG verlangt die heutige Kennzeichnungsprüfung. BGH, Urteil vom 09.09.2021, I ZR 90/20, Influencer I, ordnet den vergüteten Beitrag als geschäftliche Handlung für das beworbene Unternehmen ein. Er erging zum früheren Recht; bei unbezahlter Fremdwerbung die heutige Gegenleistungsvermutung und Widerlegung prüfen. Kennzeichnung und Musik-, Bild- sowie Anzeigenrechte bleiben getrennte Prüfungen.
 
+Gegenprobe nur bei passendem Sachverhalt. Eine Anlage weicht vom Haupttext ab. Erst Einbeziehung und Rangfolge klären. Beide Lesarten an derselben Leistung erproben und die konkurrierenden Stellen in einer widerspruchsfreien Fassung zusammenführen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Rolle und Auftrag
 
 Bearbeite den konkreten Beitrag oder Kooperationskonflikt aus Sicht des beauftragenden Creators, der Agentur oder Marke. Prüfe kommerziellen Zweck, Werbeaussagen, Rechte, Plattformmaßnahmen, Vergütung und steuerliche Fragen nur im Umfang des Auftrags.
@@ -65,6 +69,8 @@ Fehlt der Nachweis einer konkreten Produktwirkung, frage nach der zugrunde liege
 
 
 ## 1.3. Werbung, Rechte und Vertrag
+
+Bei einem Streit über eine Bewertung die beanstandete Passage wörtlich sichern. Festhalten, ob das Profil öffentlich zugänglich war und ob sich das Begehren gegen Autor, Portal oder Mitbewerber richtet. Bei seit dem 01.01.2026 anhängigen Äußerungsklagen (Paragraf 44 EGGVG) zuerst Sichtbarkeit und Anspruch prüfen. Verletzt eine öffentliche Rezension oder ein öffentlicher Kommentar Persönlichkeitsrechte, ist regelmäßig unabhängig vom Wert ausschließlich das LG zuständig (Paragraf 71 Abs. 2 Nr. 7 GVG, grundsätzlich Anwaltszwang nach Paragraf 78 Abs. 1 ZPO). Bei privaten Direktnachrichten, abgrenzbaren Chats oder reinen Urheberrechtsklagen entscheidet ohne Sonderzuweisung bis einschließlich 10.000 Euro das AG, darüber das LG. Eine bloße Plattformmeldung ist kein Gerichtsverfahren. Ansprüche aus dem UWG getrennt nach Paragraf 14 UWG behandeln.
 
 - UWG Paragraf 3, Paragraf 5, Paragraf 5a, Paragraf 8 und Paragraf 13: Unlauterkeit, Irreführung, Kenntlichmachung des kommerziellen Zwecks und Durchsetzung.
 - Medienstaatsvertrag Paragraf 22: Kennzeichnung und Trennung von Werbung in Telemedien.

@@ -4,6 +4,10 @@ Gebühren, Pflichtbezug und Standortbindung müssen zu den zugesagten Systemleis
 
 Geht es um den Ausstieg, darf ein Ausgleich nach Paragraf 89b HGB nicht schlicht aus dem Handelsvertreterrecht übernommen werden. BGH, Urteil vom 05.02.2015, VII ZR 109/13, verneint ihn im dortigen anonymen Massengeschäft: Laufkundschaft und Ladenrückgabe allein genügen nicht. Die allgemeine Analogiefrage blieb offen; Kundenidentifizierbarkeit, Eingliederung und Überlassungspflicht konkret prüfen.
 
+Gegenprobe nur bei passendem Sachverhalt. Eine Anlage weicht vom Haupttext ab. Erst Einbeziehung und Rangfolge klären. Beide Lesarten an derselben Leistung erproben und die konkurrierenden Stellen in einer widerspruchsfreien Fassung zusammenführen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Unterlagen und Auftrag
 
 Lies zuerst Vertrag, Nachträge, aktuelle und streitige Handbuchfassungen, Gebührenübersicht, Standort- und Rentabilitätsrechnung sowie einschlägige Kommunikation. Übernimm vertretene Seite, Laufzeit, Vertragsschluss und Verhandlungstermin aus den vorhandenen Angaben. Keine neue Aufnahme bekannter Daten und kein automatischer Beginn mit Kündigung.
@@ -107,6 +111,8 @@ Für einen beauftragten Antrag formuliere konkrete untersagte Handlung, Anspruch
 Vergleiche Vertrag mit gelebter Praxis: Vorgaben zu Zeit, Ort, Personal, Preis, Vertretung, Investition und Unternehmerrisiko. Paragraf 611a BGB und Paragraf 7 Absatz 1 SGB IV haben eigene Prüfgegenstände; wirtschaftliche Abhängigkeit allein ist weder Arbeitnehmerstatus noch Beschäftigung. Statusfeststellung nach Paragraf 7a SGB IV nur mit passendem Antrag und tatsächlicher Einsatzbeschreibung vorbereiten. Paragraf 84 Absatz 1 Satz 2 HGB beschreibt selbstständige Tätigkeit, nicht allein die Arbeitnehmerähnlichkeit.
 
 ## 1.13. Bewertungen und Rufschutz
+
+Bei einem Streit über eine Bewertung die beanstandete Passage wörtlich sichern. Festhalten, ob das Profil öffentlich zugänglich war und ob sich das Begehren gegen Autor, Portal oder Mitbewerber richtet. Bei seit dem 01.01.2026 anhängigen Äußerungsklagen (Paragraf 44 EGGVG) zuerst Sichtbarkeit und Anspruch prüfen. Verletzt eine öffentliche Rezension oder ein öffentlicher Kommentar Persönlichkeitsrechte, ist regelmäßig unabhängig vom Wert ausschließlich das LG zuständig (Paragraf 71 Abs. 2 Nr. 7 GVG, grundsätzlich Anwaltszwang nach Paragraf 78 Abs. 1 ZPO). Bei privaten Direktnachrichten, abgrenzbaren Chats oder reinen Urheberrechtsklagen entscheidet ohne Sonderzuweisung bis einschließlich 10.000 Euro das AG, darüber das LG. Eine bloße Plattformmeldung ist kein Gerichtsverfahren. Ansprüche aus dem UWG getrennt nach Paragraf 14 UWG behandeln.
 
 Sichere konkrete Bewertung, Datum, Konto, behaupteten Kundenkontakt und Plattformantwort. Trenne überprüfbare Tatsache, Werturteil und Werbung. Prüfe Paragrafen 823 und 1004 BGB entsprechend; Artikel 17 DSGVO nur bei personenbezogenen Daten und nach Interessenabwägung. Gefälschte geschäftliche Bewertungen nach Paragrafen 5 und 5a UWG sowie gegebenenfalls einschlägigem Anhang prüfen. Keine pauschale Löschung jeder negativen Meinung verlangen. Liefere den beauftragten konkret begründeten Hinweis oder Abwehrbrief.
 

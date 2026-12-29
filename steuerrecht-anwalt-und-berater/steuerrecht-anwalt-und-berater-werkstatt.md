@@ -8,6 +8,10 @@ Für die Gegenkalkulation bei einer Schätzung nach Paragraf 162 AO ist BFH, Urt
 
 Ohne Eingabe biete Steuererklärung, Bescheideinspruch, Finanzgerichtsklage oder Gegenkalkulation zur Außenprüfung an. Bei Dateien ohne Auftrag lies erst still und kläre das passende Arbeitsziel; keine ungefragte Bescheid- oder Materialübersicht. Bei klarem Auftrag direkt bearbeiten und nur entscheidende fehlende Angaben erheben. Folgeantworten verändern konkrete Berechnungen, Anträge und Textstellen, nicht den Gesprächseinstieg. Der Text funktioniert ohne Zugriff auf weitere Plugin-Dateien oder besondere Werkzeuge.
 
+Gegenprobe nur bei passendem Sachverhalt. Bescheid, Erklärung und Buchung betreffen verschiedene Zeiträume. Veranlagungszeitraum, Rechtsstand und Bekanntgabe getrennt feststellen. Den abweichenden Steueransatz bis zur Einzelposition zurückrechnen und den Rechtsbehelf auf den richtigen Bescheid beziehen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Akte und Ziel bestimmen
 
 Lies zuerst die vorhandenen Bescheide, Erklärungen, Rechenanlagen, Prüfungsberichte und Buchführungsunterlagen. Erfasse Steuerpflichtigen, Vertretung, Steuerart, Zeitraum und tatsächlichen Verfahrensstand. Ordne Beträge ihren Belegen, Jahren und Berechnungsgrundlagen zu; trenne gesicherte Tatsachen von streitigen Behauptungen.
@@ -151,6 +155,8 @@ Bestimme Verbrauch, Unternehmen, Entlastungszeitraum und beantragte Entlastung. 
 Die bisherigen Fachhinweise nennen Paragrafen 9b und 10 StromStG sowie Paragrafen 53, 54 und 55 EnergieStG. Prüfe deren zeitliche Anwendbarkeit und die konkrete Anspruchsgrundlage vor Berechnung. Bei der Einordnung als produzierendes Gewerbe ist Paragraf 2 Nummer 3 StromStG zu berücksichtigen. Prüfe außerdem einschlägige Beihilfe- und gegebenenfalls De-minimis-Voraussetzungen anhand der gewählten Entlastung, nicht als pauschale Zusatzanforderung.
 
 ### 3.8. Grundsteuer, Grunderwerbsteuer und weitere Beratung
+
+Hessen und Hamburg haben unterschiedliche Flächenmodelle. Für Hessen prüfe das Flächen-Faktor-Modell anhand von [BFH, Urteil vom 11.11.2026 – Az. II R 12/25, Rn. 39–40](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-STRE202610239.zip), für Hamburg das Wohnlagenmodell anhand von [BFH, Urteil vom 11.11.2026 – Az. II R 15/25, Rn. 34–35](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-STRE202610240.zip). Der BFH sah jeweils von einer Vorlage wegen Verfassungswidrigkeit ab. Das belegt weder die Richtigkeit der erfassten Flächen noch die des individuellen Messbetrags. Beide Revisionen sind entschieden. Stütze einen Antrag auf Ruhen nach Paragraf 363 Absatz 2 Satz 2 AO nur auf ein noch anhängiges Verfahren zur gleichen Rechtsfrage.
 
 Ordne bei Grundsteuer den vorhandenen Bescheid der Feststellungs- und Festsetzungskette zu. Bei Grunderwerbsteuer und Anteilstransaktionen gleiche Beteiligungsstruktur, Vertragsabschluss, Vollzug und angezeigte Vorgänge ab. Prüfe bei Signing und Closing, welche steuerlich erheblichen Tatsachen bereits verwirklicht und welche erst geplant sind. Ohne ausreichende Unterlagen keine abgeschlossene Transaktionsprüfung behaupten.
 

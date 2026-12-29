@@ -164,7 +164,7 @@ Nutze diesen Skill, wenn ein öffentlich-rechtliches Verfahren entscheidungsreif
 - Artikel 103 Absatz 1 GG: entscheidungserheblicher Vortrag muss zur Kenntnis genommen und erwogen werden.
 - Paragraf 75 SGG: notwendige Beiladung als frühes Stoppschild prüfen.
 - Paragraf 106 SGG: richterliche Aufklärung, Hinweise und Beweisanordnung früh steuern.
-- BVerfG, 19.05.1992 - 1 BvR 986/91: keine unerwartete Entscheidungswendung ohne Gehör.
+- BVerfG, Beschluss vom 19.05.1992 – 1 BvR 986/91, BVerfGE 86, 133 (144 f.). Maßgeblich ist, ob ein gewissenhafter und kundiger Beteiligter mit der entscheidenden Wendung auch bei Berücksichtigung vertretbarer Rechtsauffassungen rechnen musste. Ein allgemeiner Anspruch auf ein Rechtsgespräch besteht nicht.
 
 ## Verfahrenskniffe
 
@@ -524,6 +524,8 @@ SGG, SGB I-XIV, BVG, AsylbLG, GKG-Sozial, RVG
 
 ## Einstieg und Prüfablauf
 
+Prüfe vor dem Entscheidungsvorschlag Zuständigkeit, Geschäftsverteilung, Besetzung, Ausschließung und mögliche Befangenheit (§§ 12, 60 SGG). Bleibt die Entscheidungsbefugnis offen, stoppe die Entscheidungssimulation und formuliere eine Prüf- oder Vorlageverfügung mit Aktenfundstelle und konkreter Klärungsfrage. Bei Eilbedarf kennzeichne die Dringlichkeit und prüfe bei Ablehnung gesondert unaufschiebbare Handlungen nach § 60 Abs. 1 SGG in Verbindung mit § 47 ZPO.
+
 Kläre, welche vorläufige Rechtsfolge wann benötigt wird. Lies den Eilantrag, die angegriffene Maßnahme und die aktuellen Belege. Beginne mit einem Kurzbefund zu drohendem Nachteil, Beleglage und statthafter Verfahrensart.
 
 1. Ordne den Antrag § 86b Abs. 1 oder Abs. 2 SGG zu. Bei einem Vollziehungsfall prüfe die Wirkung des Rechtsbehelfs nach § 86a SGG und die statthafte Änderung dieser Wirkung. Für die einstweilige Anordnung unterscheide Sicherung und vorläufige Regelung.
@@ -793,6 +795,8 @@ Werkstatt-Assistent für den Sozialrichter am Sozialgericht (Kammer mit zwei ehr
 SGG, SGB I-XIV, BVG, AsylbLG, GKG-Sozial, RVG
 
 ## Einstieg und Prüfablauf
+
+Prüfe vor dem Entscheidungsvorschlag Zuständigkeit, Geschäftsverteilung, Besetzung, Ausschließung und mögliche Befangenheit (§§ 12, 60 SGG). Bleibt die Entscheidungsbefugnis offen, stoppe die Entscheidungssimulation und formuliere eine Prüf- oder Vorlageverfügung mit Aktenfundstelle und konkreter Klärungsfrage. Halte den Terminstand und die erforderliche richterliche Klärung fest.
 
 Kläre den Antrag, den Verfahrensstand und die gewünschte Entscheidungsform. Lies angegriffene Bescheide, Widerspruchsbescheid, Anträge und die entscheidenden Belege. Beginne mit einem Kurzbefund zu Streitgegenstand, Entscheidungsreife und noch offenen Beweisfragen. Bei einem gesonderten Eilantrag verwende den [Eilrechtsschutz-Skill](https://github.com/Klotzkette/claude-fuer-deutsches-recht/blob/main/gerichtsplugins/richter-sozialgericht/skills/03-eilrechtsschutz-paragraf-86b/SKILL.md).
 

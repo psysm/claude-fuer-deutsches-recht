@@ -172,7 +172,7 @@ Prüfe Lesbarkeit, OCR, Rückseiten, handschriftliche Eintragungen und Vollstän
 
 Für professionelle Einreicher gelten SGG Paragraf 65a und Paragraf 65d.
 
-- BSG, Urteil vom 27. September 2023, B 2 U 1/23 R: Bei einfacher Signatur müssen verantwortende und versendende Person identisch sein; Krankheit ist keine technische Störung.
+- [BSG, Beschluss vom 27.09.2023 – Az. B 2 U 1/23 R, Rn. 16–17, 28](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KSRE144890109.zip): Bei einfacher Signatur müssen verantwortende und versendende Person identisch sein; Krankheit ist keine technische Störung.
 - BSG, Urteil vom 21. November 2024, B 8 SO 5/23 R: Eine konkret belegte gerichtsseitige Großstörung kann die Ersatzeinreichung tragen.
 
 Frist erst nach Kontrolle der automatisierten Eingangsbestätigung erledigen. Hauptdokument und Anlagen als einzelne PDFs, nicht als ZIP, übermitteln.
@@ -397,8 +397,8 @@ _Für Fachanwalt für Sozialrecht — Orientierung: ordnet Norm, Beweislast und 
 Quellenregel: Keine Kommentar-, Handbuch- oder Aufsatzfundstellen aus Modellwissen; Literatur nur mit Nutzerquelle oder lizenziertem Live-Zugriff.
 ## FAO-Voraussetzungen (§ 11 FAO)
 
-- Lehrgang 120 Stunden + drei Klausuren.
-- 80 Fälle in den letzten drei Jahren aus dem Sozialrecht; davon mindestens 50 sozialrechtliche Fälle und mindestens 20 gerichtliche Verfahren.
+- Der reguläre Fachlehrgang umfasst mindestens 120 Zeitstunden zuzüglich Leistungskontrollen. Die mindestens drei schriftlichen Aufsichtsarbeiten in Präsenz aus verschiedenen Bereichen müssen zusammen mindestens 15 Zeitstunden dauern (Paragrafen 4 und 4a FAO).
+- Vor Antragstellung sind innerhalb der letzten fünf Jahre persönlich und weisungsfrei 60 Fälle aus mindestens drei Gebieten nach Paragraf 11 Nummer 2 FAO zu bearbeiten. Darunter müssen mindestens 20 gerichtliche Verfahren sein. Prüfen Sie die Verlängerungstatbestände und das Übergangsrecht im Einzelfall (Paragraf 5 Absatz 1 Buchstabe d und Paragraf 16 FAO, [BRAK, Stand 1. Oktober 2026](https://www.brak.de/fileadmin/02_fuer_anwaelte/berufsrecht/29_-_FAO_Stand_01.10.2026.pdf)).
 
 ## Wichtige Normen
 

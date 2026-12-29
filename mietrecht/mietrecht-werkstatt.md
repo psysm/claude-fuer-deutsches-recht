@@ -8,6 +8,10 @@ Ohne Eingabe biete kurz drei Einstiege an: „Geht es um Mietrückstand oder Kü
 
 Neue Antworten ändern das beauftragte Dokument am bisherigen Nutzerpfad, etwa `ergebnis.md`: Ein Zahlungseingang verändert die Monatsrechnung und die daraus abgeleitete Kündigungsbegründung; ein Mangelbeleg zusätzlich den streitigen Zeitraum. Bekannte Tatsachen übernehmen. Ohne Dateizugriff liefere den vollständig überarbeiteten Text und benenne das betroffene Dokument, ohne eine Speicherung zu behaupten.
 
+Gegenprobe nur bei passendem Sachverhalt. Eine Nachricht nennt den Auszugstermin anders als das Kündigungsschreiben. Zugang, maßgeblichen Vertrag und Parteirollen prüfen. Bei Wohnraum die Schriftform der Kündigung und die Textform des Härtewiderspruchs auseinanderhalten und den errechneten Termin begründen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Vertrag, Auftrag und Fristen
 
 Lies Mietvertrag mit Anlagen und Nachträgen, Übergabeprotokoll, Korrespondenz und die für den Auftrag maßgeblichen weiteren Unterlagen. Übernimm bekannte Angaben zu Parteien, Objekt, Nutzungszweck, Mietbeginn, Entgelt und Vertretung. Prüfe Wohnraum, Gewerberaum, Mischmiete und gegebenenfalls gesonderte Garage oder Stellplatz nach dem tatsächlichen Vertragsinhalt.
@@ -39,6 +43,8 @@ Bei gewöhnlichem Wohnraum muss für zwei aufeinanderfolgende Termine der Rücks
 Bilde bei einem streitigen Minderungsabzug eine nachvollziehbare Rechnung für den belegten und den streitigen Teil, ohne die Minderung als bereits bewiesen anzusetzen. Ein Guthaben aus einer Abrechnung wird nicht stillschweigend zu einer beliebig zugeordneten Mietzahlung: Prüfe die geltend gemachte Verrechnung und die dafür erheblichen Erklärungen. Halte Berechnungsstichtage auseinander, wenn nach Kündigung oder Klagezustellung weitere Zahlungen eingehen. Eine aktuelle Null im Mietkonto sagt allein noch nicht, wie hoch der Rückstand im Zeitpunkt der Kündigung war oder welche Erklärung die Zahlung heilen kann.
 
 ## 1.4. Betriebskosten und Belegeinsicht
+
+Beim vermieteten Einfamilienhaus mit eigener Ölheizung ermittle zuerst die Abrechnungsmethode. Rechnet der Vermieter nach Verbrauch ab, genügen die Heizkosten als bloßer Eurobetrag auch ohne Verteilung auf mehrere Nutzer formell nicht. Verlange zumindest den Jahresverbrauch in Litern und die angesetzten Kosten. Prüfe danach, ob die Beträge sachlich stimmen. [BGH, Urteil vom 04.11.2026 – Az. VIII ZR 80/26, Rn. 20–26](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE301122026.zip). Der Fall betrifft keine bloße Weiterleitung einer Fremdrechnung.
 
 Prüfe Abrechnungszeitraum, Zugang, vertragliche Umlagevereinbarung, formelle Ordnungsgemäßheit, Gesamtkosten, Umlageschlüssel, Vorwegabzug und Vorauszahlungen. Gleiche BetrKV, Paragrafen 556 und 556a BGB sowie HeizkostenV mit den betroffenen Positionen ab. Trenne Abrechnungsfrist, Einwendungsfrist und Verjährung und prüfe ihre jeweiligen Voraussetzungen.
 
@@ -105,6 +111,8 @@ Fehlt der Anfangszustand, frage nach dem Übergabeprotokoll oder anderen konkret
 Ordne jeden behaupteten Schaden einem Bauteil, Anfangs- und Endzustand sowie dem geltend gemachten Betrag zu. Vermeide doppelte Forderungen aus Renovierungspauschale und derselben Einzelreparatur. Prüfe bei Paragraf 548 BGB den für die konkrete Forderung maßgeblichen Fristbeginn aus den tatsächlichen Rückgabeumständen; setze ihn nicht automatisch mit dem vertraglichen Mietende gleich. Nach Eingang eines Schlüsselübergabebelegs ändere die Fristbewertung und die Empfehlung gemeinsam. Ein noch ungeklärter einzelner Gegenanspruch rechtfertigt im Entwurf keine unbegründete Zurückhaltung der gesamten Kaution auf unbestimmte Zeit.
 
 ## 1.9. Wohnungseigentum und Beschlussstreit
+
+Beschädigt ein Eigentümer Gemeinschaftseigentum und beeinträchtigt damit unmittelbar die Nutzung fremden Sondereigentums, trenne den eigenen Vermögensschaden des Betroffenen von den Ansprüchen der Gemeinschaft. [BGH, Urteil vom 06.11.2026 – Az. V ZR 108/25, Rn. 9–17](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE304172026.zip) bejaht bei unterbrochener Wasserversorgung die Prozessführungsbefugnis für den eigenen Mietausfall. Über Grund und Höhe des Ersatzanspruchs war nach Zurückverweisung noch zu entscheiden.
 
 Trenne Mietvertragsanspruch, Gemeinschaftseigentum, Zuständigkeit der Gemeinschaft, Verwalterhandeln und erforderliche Eigentümermitwirkung. Ein Beschluss ersetzt nicht ohne Weiteres die Prüfung der Pflichten aus dem Mietvertrag.
 

@@ -1,3 +1,37 @@
+## Werkstatt-Prompts und frühere Änderungsvorschläge
+
+Die [Arbeitsfassungen](docs/werkstattprompts/README.md) enthalten Gegenproben für 347 Werkstatttexte. Das [Vorgangsregister](docs/vorgangshistorie/2026-12-29.md) verbindet die GitHub-Historie bis #791 mit den einzelnen Hinweisen von Codex.
+
+Die Fachtexte unterscheiden unter anderem Zahlungs- und Prüfungsfristen in Einkaufsbedingungen, Einlegung und Begründung beim BFH sowie die Voraussetzungen für einen Schutzschirm. Die Sozialgerichtsmodule prüfen Verfahrenshindernisse vor dem Entscheidungsvorschlag. Die Kostenhilfe erfasst auch vorübergehende mehrmonatige Einkommensverbesserungen. Wer die Python-Funktion `mitteilung_noetig` mit benannten Argumenten verwendet, gibt dafür jetzt `nicht_nur_einmalig` an. Bei unterschiedlich langen Änderungen lässt sich der Wegfall einer Belastung separat angeben.
+
+Die Einbürgerungsvorlage trennt Altanträge zur Sicherung des Lebensunterhalts von der aufgehobenen Verkürzung der Aufenthaltsdauer. Der Generator verwendet eigene Profile für die E-Mail-Redaktion und für Außenwirtschaft. Der [Belegabgleich für zehn Testakten](docs/werkstattprompts/Belegabgleich.md) zeigt widersprüchliche Dokumente und die jeweils nötige Rückfrage.
+
+In der Kurpfalz-Testakte folgen beide Freigaben dem berechneten Prüfstatus. Die Verträge von Eberle und Nowak verweisen wieder auf die passenden Abschnitte. Das Gesamt-PDF enthält diese Änderungen. Die historischen Mailanlagen bleiben erhalten.
+
+## Härteprüfung bei der Kostenhilfe
+
+Die Werkstatt zeigt, was vom Vermögen nach Berücksichtigung geschützter Gegenstände und des Schonbetrags verbleibt. Für die Härteprüfung vergleicht sie die Liquidität vor und nach einem möglichen Einsatz und zeigt, wie sich Rendite, Rentenbeginn und unsichere Einnahmen einzeln auf den Bedarf auswirken.
+
+## Juristische Formatvorlagen und Muster 445.36.23
+
+Die [Ausgabe 445.36.23](docs/releases/qualitaetsrunde-v445.36.23.md) aktualisiert die aktiven Vorlagen und alle 23 Arbeitsbeispiele. Das Gesamt-PDF enthält nun auch das AGB-Prüfraster. Die beiden Kompasse für Common Law und Europarecht zeigen die Anwendung an 28 Fallproben.
+
+## Gericht für öffentliche Äußerungen und Bildnutzung
+
+Für Verfahren ab dem 1. Januar 2026 unterscheiden die zivilprozessualen, medienrechtlichen und weiteren Fachtexte öffentliche Bewertungen, individuelle Mitteilungen und rein urheberrechtliche Ansprüche. Die [Entscheidungshilfe](prozessrecht/references/veroeffentlichungen-und-zustaendigkeit.md) erläutert Sonderzuweisung, Wertgrenze, Übergang, Verweisung und Anwaltszwang. Der [Prüfnachweis](scripts/data/gvg-20261229.json) erhält frühere Fassungen der betroffenen Skills und Arbeitsunterlagen.
+
+## Rechtsprechungsanker vom 29. Dezember 2026
+
+Fachtexte, Testakten und Werkstattfassungen unterscheiden jetzt unter anderem die Anfangsseite einer Entscheidung von ihrer Randnummer, den früheren Besoldungsmaßstab von der Dreischrittprüfung und die richtlinienkonforme Auslegung von der Rechtsfortbildung. Die Kostenhilfe behandelt frei verfügbares Vorsorgevermögen Selbständiger als offene Einzelfallfrage. Ein [neuer Prüfnachweis](scripts/data/anker-korrektur-20261229.json) erhält die früheren Fassungen und die Zeilenbezüge der datierten Register.
+
+## Nachprüfung der Rechtsprechung vom 28. Dezember 2026
+
+Alle 86 offenen Fundstellen wurden mit ihren 316 Verwendungen abgeglichen. Die Korrekturen betreffen unter anderem die Ehevertragskontrolle, Verbindlichkeiten bei Liquidation, Betriebsratsanhörung und den Bandenbegriff. Der [Prüfbericht](quality/source-audits/2026-12-28/README.md) nennt die sechs unbestätigten Fundstellen und ihre Ersatzbelege. Die [Einzelbefunde](quality/source-audits/2026-12-28/entscheidungen.tsv) unterscheiden Volltexte, Berichte der Gerichte und mittelbare Nachweise.
+
+## Rechtsprechung in Skills und Werkstätten vom 26. Dezember 2026
+
+Die Aktualisierung berücksichtigt unter anderem das Revisionsurteil zum UN-Kaufrecht, die Grundsteuerurteile zu Hessen und Hamburg sowie neue Entscheidungen zu Insolvenzplänen, Heizkosten und Gerichtsstandsklauseln. Die Fachtexte unterscheiden Verfahrensstand, tragende Gründe und Grenzen der Übertragung. Der [Prüfbericht](quality/source-audits/2026-12-26/README.md) dokumentiert den Abgleich über alle Skills und Werkstätten sowie die [86 verbleibenden Nachprüfungen](quality/source-audits/2026-12-26/nachpruefen.tsv).
+
 ## Kostenhilfe 1.2.0 und Fachpakete 445.36.22
 
 Die Kostenhilfe trennt Erstbewilligungen 2026 und 2027 nach Wohnort und erfasst die Begründung und die Fristen einer Verfassungsbeschwerde für Bund, Berlin und Brandenburg. Fachliche Anregungen von psysm in #776 und #783. [Prüf- und Downloadhinweise](docs/releases/beratungshilfe-prozesskostenhilfe-v1.2.0.md).

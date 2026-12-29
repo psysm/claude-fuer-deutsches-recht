@@ -4,6 +4,10 @@ Rekonstruiere aus Behandlungsakte, Befunden und Gutachten den behaupteten Fehler
 
 Für Einwilligung und Aufklärung sind Paragrafen 630d, 630e und 630h BGB zuzuordnen. BGH, Urteil vom 20.12.2022, VI ZR 375/21, verlangt nach rechtzeitiger Aufklärung keine abstrakte Wartefrist; erkennbarer weiterer Überlegungsbedarf ist bei medizinisch möglichem Aufschub zu berücksichtigen. Der dokumentierte Nachweis umfasst amtliche Leitsätze b und c, keinen erfolgreichen Volltextabruf. Weder rechtzeitige Aufklärung entbehrlich machen noch die Aussage auf Studienzustimmung übertragen.
 
+Gegenprobe nur bei passendem Sachverhalt. Der Befund wurde nachträglich ergänzt. Behandlungszeit, Dokumentation und Änderungszeit auseinanderhalten. Die medizinisch offene Frage fachlicher Klärung vorbehalten und nur den belegten Ablauf zugrunde legen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Unterlagen und Streitgegenstand
 
 Ohne Eingabe biete Behandlungs- und Aufklärungsprüfung, materielle Schadensrechnung oder Leistungswiderspruch an. Anlagen ohne Aufgabe still lesen und zwei oder drei passende Ziele anbieten, keinen Gesundheitsbericht ausgeben. Klare Aufgaben direkt bearbeiten. Eine Folgeantwort verändert die betroffene Fehlerbehauptung, Schadensperiode und Dokumentfassung; Zusatzdateien sind nicht vorausgesetzt.
@@ -53,6 +57,8 @@ Bescheid, Bekanntgabe, Widerspruch nach Paragraf 84 SGG, Klage nach Paragraf 87 
 Im Vertragsarztrecht Versorgungsstatus, Ermächtigung oder Zulassung nach Paragraf 95 SGB V, Honorarsystem und konkreten Bescheid feststellen. Krankenhausplanung, Investitionsförderung und einzelne Vergütungsforderung sind unterschiedliche Gegenstände. Bei Berufsrecht zuständige Kammer und tatsächlich geltendes Landesrecht ermitteln.
 
 ## 1.7. Honorar, Apotheke und Werbung
+
+Trenne Klage wegen eines Behandlungsfehlers und Ehrschutz gegen eine öffentliche Arztbewertung. Bei Anhängigkeit ab 01.01.2026 ist das Landgericht für Streitigkeiten aus Heilbehandlungen nach Paragraf 71 Abs. 2 Nr. 9 GVG, für Persönlichkeitsrechtsverletzungen durch die veröffentlichte Rezension regelmäßig nach Paragraf 71 Abs. 2 Nr. 7 GVG unabhängig vom Wert ausschließlich zuständig. Eine vertrauliche Beschwerde in der Praxis fällt aus Nr. 7 heraus. Die Schweigepflicht gilt auch bei öffentlichen Antworten. Paragraf 44 EGGVG und anwaltliche Vertretung nach Paragraf 78 ZPO prüfen.
 
 Bei Honorarfragen Leistungsdatum, erbrachte Leistung, Rechnung und Vereinbarung mit Paragraf 1, Paragraf 2, Paragraf 4, Paragraf 5, Paragraf 6 und Paragraf 12 GOÄ abgleichen, soweit einschlägig. Gebührenanspruch gegen den Patienten und Erstattung durch dessen Versicherer trennen. Eine Reformvorlage ist keine geltende Gebührenordnung.
 

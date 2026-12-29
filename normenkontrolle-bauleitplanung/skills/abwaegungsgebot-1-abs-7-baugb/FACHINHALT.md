@@ -145,13 +145,13 @@ description: "Für Abwägungsgebot Paragraf 1 Abs. 7 BauGB: ordnet Norm, Beweisl
 
 - BauGB §§ 1 Abs. 7, 2 Abs. 3, 214 Abs. 3, 215
 - BVerwG, Urteil vom 12.12.1969 – 4 C 105.66 (Vier-Stufen-Lehre)
-- BVerwG, Urteil vom 5.7.1974 – 4 C 50.72 (Abwägungsausfall)
-- BVerwG, Urteil vom 9.4.2008 – 4 CN 1.07 (Ermittlungspflicht § 2 Abs. 3)
+- BVerwG, Urteil vom 22.09.2010 – 4 CN 2.10, Rn. 21 ff., zur Trennung von Abwägungsvorgang und Abwägungsergebnis unter Bezug auf BVerwG, Urteil vom 05.07.1974 – 4 C 50.72, BVerwGE 45, 309 (312 ff.). Den vollständigen Abwägungsausfall gesondert prüfen.
+- BVerwG, Urteil vom 09.04.2008 – 4 CN 1.07, Rn. 20–21. Welche Belange musste die Gemeinde bei der Planung erkennen, ermitteln und bewerten (§ 2 Abs. 3 BauGB)?
 - BVerwG, Urteil vom 22.9.2010 – 4 CN 2.10 (Offensichtlichkeit)
 
 ## Ergänzende Rechtsprechungshinweise (bisheriger Stand 05/2026)
 
-- **BVerwG 03.04.2020, 4 CN 2.19**: Erhaltungssatzung § 172 BauGB — Anforderungen an Abwaegung und Erforderlichkeit. Quelle: bverwg.de.
+- [BVerwG, Urteil vom 29.10.2020 – Az. 4 CN 2.19, Rn. 13](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-WBRE202100010.zip). Bei Bekanntmachung der Genehmigung eines Flächennutzungsplans muss der räumliche Geltungsbereich der Darstellungen hinreichend deutlich werden. Prüfe Karte und Text zusammen. Die Entscheidung betrifft § 6 Absatz 5 BauGB und begründet keine allgemeine Regel zur Erhaltungssatzung.
 - **BVerwG 23.06.2020, 9 A 22.19** (Klimaschutz-Belang Verkehrsplanung; uebertragbar auf Bauleitplanung): Klima als bei Planungen zwingend einzustellender Belang. Quelle: bverwg.de.
 
 Die verbleibenden Zuordnungen wurden bei der gezielten Gegenprüfung am 16.10.2026 nicht neu verifiziert. Konkrete Entscheidungen vor Verwendung im amtlichen Volltext prüfen.

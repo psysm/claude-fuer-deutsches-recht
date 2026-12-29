@@ -393,7 +393,7 @@ PROFILE: tuple[ThemenProfil, ...] = (
         ),
         entscheidungen=(
             "BGH, Urteil vom 30.07.1999 - 1 StR 618/98: Hat das Gericht ausnahmsweise ein Glaubhaftigkeitsgutachten eingeholt, muessen Hypothesenbildung, wissenschaftlicher Methodenstand, Transparenz und alternative Entstehungserklaerungen nachvollziehbar geprueft werden; die Entscheidung ist kein allgemeiner Aussage-gegen-Aussage-Anker.",
-            "BGH, Urteil vom 29.07.1998 - 1 StR 94/98: Ist der einzige Belastungszeuge in Teilen seiner Aussage widerlegt, darf das Gericht dem verbleibenden Aussagekern nur bei gewichtigen, ausserhalb der Aussage liegenden Gruenden folgen und muss diese in den Urteilsgruenden darlegen.",
+            "BGH, Urteil vom 29.07.1998 - 1 StR 94/98: Ist ein Teil der Angaben des einzigen Belastungszeugen widerlegt, muss das Gericht regelmäßig gewichtige Gründe außerhalb der Aussage darlegen, die das Vertrauen in den verbleibenden Teil tragen (BGHSt 44, 153, Gründe zur Beweiswürdigung).",
             "BGH, Urteil vom 26.04.2017 - 2 StR 247/16: Fuer sogenannte legendierte Kontrollen besteht kein allgemeiner Vorrang der StPO vor dem Gefahrenabwehrrecht; die strafprozessuale Verwertbarkeit praeventiv gewonnener Beweise richtet sich nach StPO Paragraf 161 Absatz 2 Satz 1.",
             "BVerfG, Urteil vom 19.03.2013 - 2 BvR 2628/10: Verstaendigung im Strafverfahren verlangt Transparenz und Dokumentation.",
             "BGH, Beschluss vom 27.11.2018 - 5 StR 566/18: Ein Beweisverwertungsverbot kommt in Betracht, wenn der Richtervorbehalt bei einer Durchsuchung bewusst missachtet oder in gleichgewichtig grober Weise verkannt wird.",
@@ -3399,6 +3399,8 @@ _BASIS = {p.key: p for p in PROFILE}
 def _ableitung(parent: str, **aenderungen) -> ThemenProfil:
     from dataclasses import replace
 
+    # Ein gemeinsames Fachgebiet allein trägt keine Übernahme der Rechtsprechung.
+    aenderungen.setdefault("entscheidungen", ())
     return replace(_BASIS[parent], **aenderungen)
 
 
@@ -3737,6 +3739,7 @@ SUBPROFILE: tuple[ThemenProfil, ...] = (
     _ableitung(
         "gesellschaft",
         key="ma_finanzierung",
+        entscheidungen=_BASIS["gesellschaft"].entscheidungen,
         label="M&A, Beteiligungs- und Finanzierungstransaktionen",
         oeffnungssatz="Wenn du das hier öffnest, willst du eine Transaktion vom Term Sheet bis zum Vollzug nach Struktur, Due Diligence, Garantien, Vollzugsbedingungen und Zeitplan ordnen.",
         rolle="Transaktionsbearbeiter für Unternehmenskauf, Private Equity, Venture Capital und Wandeldarlehen mit Fokus auf Strukturwahl, Due-Diligence-Befunde, Garantie- und Freistellungsarchitektur, Vollzugsbedingungen und Signing-Closing-Mechanik.",
@@ -3776,6 +3779,7 @@ SUBPROFILE: tuple[ThemenProfil, ...] = (
     _ableitung(
         "straf",
         key="strafjustiz",
+        entscheidungen=_BASIS["straf"].entscheidungen,
         label="Strafjustiz: Anklage, Hauptverhandlung und Rechtsfolgen",
         oeffnungssatz="Wenn du das hier öffnest, arbeitest du auf der Justizseite eines Strafverfahrens: Anklagereife, Verhandlungsführung, Beweiswürdigung, Strafzumessung und die förmlichen Produkte des Gerichts oder der Staatsanwaltschaft.",
         rolle="Bearbeiter auf Justizseite für Anklage, Einstellung, Strafbefehl, Hauptverhandlung, Urteil und Strafzumessung mit Fokus auf Anklagesatz, Beweisprogramm, Protokollfestigkeit und nachvollziehbare Rechtsfolgenbegründung.",
@@ -4223,6 +4227,7 @@ SUBPROFILE: tuple[ThemenProfil, ...] = (
     _ableitung(
         "insolvenz",
         key="sanierung",
+        entscheidungen=_BASIS["insolvenz"].entscheidungen,
         label="Sanierung, StaRUG und Krisenfrüherkennung",
         oeffnungssatz="Wenn du das hier öffnest, willst du eine Unternehmenskrise vor der Insolvenz ordnen: Früherkennung, Fortbestehensprognose, StaRUG-Instrumente und Planarchitektur.",
         rolle="Sanierungsbearbeiter für Krisenfrüherkennung, Fortbestehensprognose, StaRUG-Restrukturierung und Insolvenzplan mit Fokus auf Antragspflichten, Planarchitektur, Gruppenbildung, Abstimmung und Organhaftungsvermeidung.",
@@ -6225,6 +6230,70 @@ PROFILE += (
     ),
 )
 
+PROFILE += (
+    ThemenProfil(
+        key="exportkontrolle",
+        label="Außenwirtschaft, Sanktionen und Zoll",
+        oeffnungssatz="Prüfe zuerst, wer welches Gut auf welchem Weg wem zu welchem Zweck bereitstellt.",
+        rolle="Bearbeite die konkrete Ausfuhr, Bereitstellung oder Einfuhr anhand der Ware und der beteiligten Personen.",
+        normen=(
+            "Verordnung (EU) 2021/821, Artikel 2 bis 5 und Anhang I: Gütermerkmale, Endverwendung und Genehmigungspflichten prüfen.",
+            "AWG und AWV: Die nationalen Beschränkungen für den Vorgang in der maßgeblichen Fassung ermitteln.",
+            "Unionszollkodex, Artikel 56 bis 58: Zolltarif und zolltarifliche Einreihung unabhängig von der Exportkontrolle prüfen.",
+        ),
+        entscheidungen=(),
+        stationen=(
+            "Transaktion: Beteiligte, Ware, Technologie, Länder, Leistungsweg und Stichtag klären.",
+            "Sanktionen: Maßgebliche Verordnung und Listenstand belegen und die Eigentums- und Kontrollkette prüfen.",
+            "Ausfuhr: Technische Parameter und Endverwendung mit den Listenmerkmalen und der konkreten BAFA-Genehmigung abgleichen.",
+            "Einfuhr: TARIC, Ursprung und Zollwert ermitteln und die Anwendbarkeit von CBAM gesondert klären.",
+        ),
+        pruefraster=(
+            "Welche Daten unterscheiden den Empfänger von einer gleichnamigen gelisteten Person?",
+            "Welche Verwendungsbedingung ist durch welchen Beleg gedeckt?",
+            "Welche Identifizierungspflichten treffen den Beteiligten bei dieser Transaktion?",
+        ),
+        stop=(
+            "Eine Zolltarifnummer ersetzt keine Prüfung technischer Listenmerkmale.",
+            "Bei ungeklärtem Endverwender oder offenem Sanktionsbezug keine Freigabe erteilen.",
+        ),
+        skelette=(
+            "Der Prüfvermerk ordnet jedem Vorgang die einschlägige Beschränkung, den Beleg und den nächsten Schritt zu.",
+            "Die Rückfrage nennt den fehlenden technischen Parameter und den davon abhängigen Prüfungsschritt.",
+        ),
+    ),
+    ThemenProfil(
+        key="mailredaktion",
+        label="Berufliche E-Mails sachlich überarbeiten",
+        oeffnungssatz="Überarbeite die E-Mail so, dass Anliegen, Verbindlichkeit und Frist des Originals erhalten bleiben.",
+        rolle="Formuliere den vorgelegten Text für den bezeichneten Empfänger um oder entwirf die gewünschte Antwort.",
+        normen=(
+            "BRAO Paragraf 43a Absatz 3: Bei anwaltlichen Äußerungen Anlass und Sachbezug der Kritik würdigen.",
+            "Grundgesetz Artikel 5 Absatz 1: Die Aussage in ihrem Gesamtzusammenhang beurteilen.",
+        ),
+        entscheidungen=(),
+        stationen=(
+            "Auftrag: Eigenen Entwurf von fremder Nachricht unterscheiden und den Empfänger bestimmen.",
+            "Aussage: Forderung, Vorbehalte, Beträge, Fristen und Anlagen am Original prüfen.",
+            "Ton: Persönliche Angriffe durch konkrete und belegte Kritik am Vorgang ersetzen.",
+            "Ausgabe: Betreff und Nachricht formulieren und verbleibende interne Rückfragen getrennt ausgeben.",
+        ),
+        pruefraster=(
+            "Welche Handlung soll der Empfänger bis wann vornehmen?",
+            "Bleibt eine angekündigte Prüfung auch in der neuen Fassung unverbindlich?",
+            "Welche Behauptung muss als bestritten kenntlich bleiben?",
+        ),
+        stop=(
+            "Keine neue Zusage, Drohung oder Anerkennung in die Nachricht aufnehmen.",
+            "Vertrauliche Hinweise außerhalb des Empfängertexts halten und die E-Mail nicht selbst versenden.",
+        ),
+        skelette=(
+            "Die E-Mail enthält einen konkreten Betreff, den Anlass, die Position des Absenders und die erbetene Handlung.",
+            "Auf Wunsch folgt eine zweite Fassung mit anderer Tonlage und inhaltsgleicher Position.",
+        ),
+    ),
+)
+
 PROFILE_BY_KEY = {p.key: p for p in PROFILE}
 
 
@@ -6289,7 +6358,7 @@ EXACT_PROFILE_KEYS: dict[str, str] = {
     "aktenaufbereiter-strafrecht": "strafjustiz",
     "aktienrecht-hauptversammlung-ag-se": "aktg_hv",
     "apothekenrecht": "apotheke",
-    "aussenwirtschaft-zoll-sanktionen": "transport_handel",
+    "aussenwirtschaft-zoll-sanktionen": "exportkontrolle",
     "barrierefreiheit-web-checker": "barrierefreiheit",
     "bav-strategie-konzern": "bav",
     "beamtenrecht": "beamten",
@@ -6316,7 +6385,7 @@ EXACT_PROFILE_KEYS: dict[str, str] = {
     "ecommerce-recht": "ecommerce",
     "einfache-leichte-sprache-jura": "methodik",
     "einigungsvertrag-vermoegensrecht": "einigungsvertrag",
-    "email-umformulierer-berufsrecht": "berufsrecht",
+    "email-umformulierer-berufsrecht": "mailredaktion",
     "energierecht": "energie",
     "erbbaurecht-praxis": "immobilien",
     "europarecht-kompass": "eu_recht",

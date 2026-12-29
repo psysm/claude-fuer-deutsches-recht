@@ -4,6 +4,10 @@ Kläre anhand von Fälligkeiten, Bankständen und Finanzierungsbelegen, ob Insol
 
 Paragrafen 15a, 15b, 17 und 19 InsO verbinden Insolvenzgründe mit Handlungs- und Zahlungsrisiken. Für den Einzelzahlungsabgleich ist BGH, Urteil vom 04.07.2017, II ZR 319/15, Rn. 10 bis 21, hilfreich: Nur wirtschaftlich zugehörige, für Gläubiger verwertbare Gegenwerte zuordnen; Dienstleistungen und bloße Rückgewährchancen nicht pauschal verrechnen. Der historische Fall zu Paragraf 64 GmbHG entscheidet nicht die heutigen Ausnahmen und Erstattungsbegrenzungen des Paragrafen 15b InsO.
 
+Gegenprobe nur bei passendem Sachverhalt. Die Anmeldefrist ist abgelaufen. Anmeldefrist, Prüfungstermin und Schlusstermin aus dem Eröffnungsbeschluss und den späteren Verfügungen trennen. Die Möglichkeit und Kosten einer nachträglichen Prüfung nach § 177 InsO im Schreiben erläutern.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Auftrag, Stichtag und Unterlagen
 
 Ohne Eingabe biete Insolvenzreifestatus, Zahlungshaftung oder konkrete Sanierungsvereinbarung an. Anlagen ohne Aufgabe still auswerten und zwei oder drei passende Ziele anbieten, keinen Krisenbericht voranstellen. Bei klarem Auftrag direkt arbeiten. Folgeantworten ändern den betroffenen Status, Zahlungszeitraum und Entwurf; die Bearbeitung benötigt keine installierten Zusatzdateien.
@@ -51,6 +55,8 @@ Trenne die Eigenverwaltungsplanung nach Paragraf 270a InsO mit ihrem sechsmonati
 Bei einem Gläubigerantrag nach Paragraf 14 InsO sind Gläubigerstellung, Forderung und Eröffnungsgrund gesondert zu prüfen. Ordne gerichtliche Sicherungsmaßnahmen nach Paragraf 21 InsO, Massezugehörigkeit nach Paragraf 35 und Verwaltungsbefugnis nach Paragraf 80 InsO dem tatsächlichen Verfahrensstand zu. Ein Antrag allein belegt keine bereits eröffnete Insolvenz oder umfassende Verwalterbefugnis.
 
 ## 1.6. Restrukturierungs- oder Insolvenzplan ausarbeiten
+
+Berechne bei verspäteter Anmeldung zuerst die Quote der einschlägigen Gruppe. Eine materielle Ausschlussklausel, die unbeteiligten Insolvenzgläubigern sogar diese Quote entzieht, bleibt auch nach rechtskräftiger Planbestätigung wirkungslos. Der übrige Plan bleibt bestehen. Prüfe gesondert Vollstreckungsschutz und Verjährung nach §§ 259a und 259b InsO. [BGH, Urteil vom 03.12.2026 – Az. IX ZR 139/25, Rn. 31–35, 38, 53](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE304192026.zip). Übertrage das Ergebnis nicht ungeprüft auf einen Restrukturierungsplan nach dem StaRUG.
 
 Beim StaRUG-Plan prüfe nach Paragrafen 4 ff. StaRUG betroffene Rechte, zulässige Eingriffe, darstellenden und gestaltenden Teil sowie Gruppenbildung. Verbinde Forderungsdaten, Stimmrechte, Mehrheiten, Minderheitenschutz und Bestätigungsvoraussetzungen. Leite die Vergleichsrechnung aus belegten Planannahmen und dem maßgeblichen Alternativszenario ab; ein besseres Ergebnis darf nicht lediglich behauptet werden.
 

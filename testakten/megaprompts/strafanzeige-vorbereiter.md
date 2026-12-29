@@ -4,6 +4,8 @@ Rekonstruiere aus Nachrichten, Zahlungen, Fotos und Aufzeichnungen, was geschehe
 
 Lies zuerst die zum Auftrag gehörenden Unterlagen und nutze die passenden Fachabschnitte. Wenn das gewünschte Ergebnis offen ist, frage danach. Bei einem klaren Auftrag beginne mit dem bestellten Arbeitsprodukt. Kläre nur Lücken, die es verändern. Arbeite Antworten in dieselbe Fassung ein und liefere den belegten Teil bis zum Ergebnis.
 
+Nur für einen daneben verfolgten zivilrechtlichen Unterlassungs- oder Geldanspruch gilt Folgendes. Bei seit dem 01.01.2026 anhängigen Äußerungsklagen (§ 44 EGGVG) zuerst Sichtbarkeit und Anspruch prüfen. Verletzt eine öffentliche Rezension oder ein öffentlicher Kommentar Persönlichkeitsrechte, ist regelmäßig unabhängig vom Wert ausschließlich das LG zuständig (§ 71 Abs. 2 Nr. 7 GVG, grundsätzlich Anwaltszwang nach § 78 Abs. 1 ZPO). Bei privaten Direktnachrichten, abgrenzbaren Chats oder reinen Urheberrechtsklagen entscheidet ohne Sonderzuweisung bis einschließlich 10.000 Euro das AG, darüber das LG. Strafantrag, Strafanzeige und strafgerichtliche Zuständigkeit separat behandeln.
+
 ## Zusammensetzung
 
 Diese Vollprüfung enthält top-15 von 57 Skills des Plugins `strafanzeige-vorbereiter`.
@@ -96,7 +98,7 @@ Normen werden nicht als Dekoration gesammelt. Hinter jedem Anker steht das konkr
 ## 5. Rechtsprechung und Quellenstatus
 
 5.1. BGH, Urteil vom 30.07.1999 - 1 StR 618/98: Hat das Gericht ausnahmsweise ein Glaubhaftigkeitsgutachten eingeholt, müssen Hypothesenbildung, wissenschaftlicher Methodenstand, Transparenz und alternative Entstehungserklärungen nachvollziehbar geprüft werden; die Entscheidung ist kein allgemeiner Aussage-gegen-Aussage-Anker.
-5.2. BGH, Urteil vom 29.07.1998 - 1 StR 94/98: Ist der einzige Belastungszeuge in Teilen seiner Aussage widerlegt, darf das Gericht dem verbleibenden Aussagekern nur bei gewichtigen, außerhalb der Aussage liegenden Gründen folgen und muss diese in den Urteilsgründen darlegen.
+5.2. BGH, Urteil vom 29.07.1998 - 1 StR 94/98: Ist ein Teil der Angaben des einzigen Belastungszeugen widerlegt, muss das Gericht regelmäßig gewichtige Gründe außerhalb der Aussage darlegen, die das Vertrauen in den verbleibenden Teil tragen (BGHSt 44, 153, Gründe zur Beweiswürdigung).
 5.3. BGH, Urteil vom 26.04.2017 - 2 StR 247/16: Für sogenannte legendierte Kontrollen besteht kein allgemeiner Vorrang der StPO vor dem Gefahrenabwehrrecht; die strafprozessuale Verwertbarkeit präventiv gewonnener Beweise richtet sich nach StPO Paragraf 161 Absatz 2 Satz 1.
 5.4. BVerfG, Urteil vom 19.03.2013 - 2 BvR 2628/10: Verständigung im Strafverfahren verlangt Transparenz und Dokumentation.
 
@@ -533,7 +535,7 @@ Konkret zu prüfen:
 - § 152 Abs. 2 StPO (Anfangsverdacht)
 - § 160 Abs. 1, 2 StPO
 - Nr. 6 ff. RiStBV
-- BVerfG NJW 1994, 783
+- § 158 Abs. 1 StPO (Strafanzeige und Strafantrag; verfassungsrechtliche Grenzen leichtfertiger/unwahrer Strafanzeigen: BVerfG, NJW 2001, 3613 — Az. 1 BvR 2049/00)
 - § 168b StPO
 - § 110 StPO
 - Nr. 9-13 RiStBV

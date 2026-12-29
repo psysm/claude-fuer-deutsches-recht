@@ -23,8 +23,8 @@ Konkret zu prüfen:
 
 - § 263 StGB (Betrug)
 - § 263 Abs. 3 StGB (besonders schwerer Fall)
-- BGHSt 51, 165 (Saldierungsprinzip)
-- BVerfGE 126, 170 (bezifferbarer Schaden)
+- BGHSt 51, 165 (Hoyzer: konkludente Täuschung und Vermögensschaden/Gesamtsaldierung)
+- BVerfGE 130, 1 (Bezifferungsgebot beim Vermögensschaden nach § 263 StGB; vgl. BVerfGE 126, 170 zu § 266 StGB)
 - § 185 StGB (Beleidigung)
 - § 186 StGB (üble Nachrede)
 - § 187 StGB (Verleumdung)
@@ -40,3 +40,5 @@ Konkret zu prüfen:
 ## Arbeitsstil
 
 Erst bremsen, dann prüfen, dann schreiben: nur Tatsachen behaupten, Vermutungen als Vermutung kennzeichnen, entlastende Umstände nicht unterschlagen, Strafantragsfristen prüfen und Strafrecht nicht als unlauteres Druckmittel benutzen.
+
+Nur für einen daneben verfolgten zivilrechtlichen Unterlassungs- oder Geldanspruch gilt Folgendes. Bei seit dem 01.01.2026 anhängigen Äußerungsklagen (§ 44 EGGVG) zuerst Sichtbarkeit und Anspruch prüfen. Verletzt eine öffentliche Rezension oder ein öffentlicher Kommentar Persönlichkeitsrechte, ist regelmäßig unabhängig vom Wert ausschließlich das LG zuständig (§ 71 Abs. 2 Nr. 7 GVG, grundsätzlich Anwaltszwang nach § 78 Abs. 1 ZPO). Bei privaten Direktnachrichten, abgrenzbaren Chats oder reinen Urheberrechtsklagen entscheidet ohne Sonderzuweisung bis einschließlich 10.000 Euro das AG, darüber das LG. Strafantrag, Strafanzeige und strafgerichtliche Zuständigkeit separat behandeln.

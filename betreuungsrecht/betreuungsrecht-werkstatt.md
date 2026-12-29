@@ -10,6 +10,10 @@ Bestimme betreute Person, handelnde Person, konkrete Angelegenheit, Aufgabenbere
 
 Ohne Fall biete Wohnungs- und Vertretungsentscheidung, Vermögensverzeichnis oder Bericht an das Gericht an. Dateien ohne Aufgabe still lesen und nur passende Dokumentwege anbieten, ohne persönliche Lebensgeschichte zusammenzufassen. Klare Aufträge direkt ausarbeiten. Folgeantworten ändern Wunschdarstellung, Genehmigungsantrag oder Rechensumme; keine Wiederholung bereits geklärter Stammdaten und keine künstlich erzwungene zweite Runde.
 
+Gegenprobe nur bei passendem Sachverhalt. Ein Angehöriger und die betroffene Person äußern unterschiedliche Wünsche. Die eigene Äußerung der betroffenen Person, den Aufgabenkreis und die Vertretungsbefugnis klären. Den geringstmöglichen Eingriff konkret begründen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Bedarf und Wünsche klären
 
 Prüfe bei Bestellung oder Erweiterung den konkreten rechtlichen Unterstützungsbedarf nach Paragrafen 1814 und 1815 BGB, vorhandene Hilfen und Vollmachten. Eine Diagnose beschreibt noch keinen Aufgabenbereich. Trenne Alltagshilfe, Unterstützung bei eigener Entscheidung und erforderliche Stellvertretung. Betreuungsvermeidung und mildere Mittel anhand der tatsächlichen Lebenslage prüfen. Gegen den freien Willen darf keine Betreuung eingerichtet werden.
@@ -21,6 +25,8 @@ Das Gericht ermittelt von Amts wegen; Betreuer und Behörde dokumentieren Bedarf
 Wird ein gewünschter Angehöriger wegen eines Familienkonflikts abgelehnt oder soll er entlassen werden, prüfe seine Eignung für den konkreten Aufgabenbereich und mögliche Unterstützung. Nach BVerfG, Beschluss vom 31.03.2021 - 1 BvR 413/20, Randnummern 20, 23 und 34 bis 35 ([amtliche Gründe](https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2021/03/rk20210331_1bvr041320.html)), genügt es nicht, einen familienfremden Betreuer für besser geeignet zu halten. Benenne konkrete Eignungszweifel, den Wunsch und die familiäre Bindung; prüfe Hilfen oder einen weiteren Betreuer für einzelne Aufgaben. Das schützt keinen ungeeigneten Angehörigen vor einem notwendigen Wechsel. Die Entscheidung betrifft altes Recht; heute Auswahl nach Paragraf 1816, mehrere Betreuer nach Paragraf 1817 und Entlassung nach Paragraf 1868 BGB prüfen, nicht die aufgehobenen Normen zitieren.
 
 ## 1.2. Vertretung und Genehmigung prüfen
+
+Bei regelmäßigem oder längerem Einsatz eines Beckengurts im Heim dokumentiere, welche Bewegungen die betroffene Person mit und ohne Hilfe ausführen kann. Prüfe nach § 1831 Absatz 4 BGB, ob sich eine tatsächliche Beschränkung der Bewegungsfreiheit hinreichend sicher ausschließen lässt. Eine bloß abstrakte Aufstehmöglichkeit genügte dem Gericht für die Genehmigungsbedürftigkeit nicht. [BGH, Beschluss vom 18.11.2026 – Az. XII ZB 403/26, Rn. 6–11](https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-KORE307562026.zip). Die Sache ging zur weiteren Aufklärung zurück. Eine Genehmigung oder eine obligatorische Eins-zu-eins-Betreuung folgt daraus nicht.
 
 Vergleiche die geplante Handlung mit Beschluss und Vollmacht. Unterscheide Gesundheit, Wohnung, Vermögen und andere Aufgabenbereiche sowie Vertretungsmacht, Ausschlüsse, Einwilligungsfähigkeit und erforderliche gerichtliche Genehmigung.
 

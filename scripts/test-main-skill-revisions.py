@@ -22,6 +22,20 @@ def put(root, path, data):
 
 
 class WerkstattRevisionTests(unittest.TestCase):
+    def test_kostenhilfe_zwischenstand_erfordert_vollstaendige_kette(self):
+        root = Path(__file__).resolve().parents[1]
+        plugin = "beratungshilfe-prozesskostenhilfe"
+        name = f"{plugin}/references/quellen.md"
+        row = workshop.followup_rows(root)[name]
+        expected = workshop.proof(root, workshop.KOSTENHILFE_PIN)["files"][name]["after_sha256"]
+        data = (root / name).read_bytes()
+        published = rev.historical_bytes(root, root / name, expected, plugin=plugin)
+        self.assertEqual(workshop.digest(published), expected)
+        self.assertNotEqual(data, published)
+        broken = dict(row, prior=dict(row["prior"], reverse=[]))
+        with self.assertRaises(ValueError):
+            workshop.restore_reviewed(name, data, broken, plugin, expected=expected)
+
     def test_decision_link_revisions_are_bound_to_actual_bytes(self):
         root = Path(__file__).resolve().parents[1]
         rows = workshop.citation_rows(root)
@@ -67,6 +81,11 @@ class WerkstattRevisionTests(unittest.TestCase):
             put(fixture, update, (root / update).read_bytes())
             archive = Path(workshop.FAMILY_PIN["path"])
             put(fixture, archive, (root / archive).read_bytes())
+            for pin in (workshop.KOSTENHILFE_PIN, workshop.CASELAW_PIN, workshop.URTEILE_PIN,
+                        workshop.ANKER_PIN, workshop.GVG_PIN, workshop.FORMAT_PIN,
+                        workshop.HAERTE_PIN, workshop.BEITRAEGE_PIN):
+                recent = Path(pin["path"])
+                put(fixture, recent, (root / recent).read_bytes())
             for name, row in rows.items():
                 with self.subTest(name=name):
                     current = (root / name).read_bytes()

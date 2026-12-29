@@ -4,6 +4,10 @@ Was ist nach Leistung, Teilzahlungen und Einwendungen noch zu zahlen? Rekonstrui
 
 Trenne den vertraglichen Zahlungsanspruch vom Verzug nach Paragraf 286 BGB. BGH, Urteil vom 25.10.2007, III ZR 91/07, unterscheidet: Eine erstmals auf der Rechnung gesetzte Frist begründet regelmäßig keinen Kalenderverzug; Kosten der ersten verzugsbegründenden Anwaltsmahnung sind nicht schon Verzugsschaden. Vereinbarte Fristen und eine eindeutige Mahnung in der Rechnung bleiben gesondert zu prüfen.
 
+Gegenprobe nur bei passendem Sachverhalt. Nach dem Entwurf geht eine Teilzahlung ein. Tilgungsbestimmung und gesetzliche Anrechnung prüfen. Die Zinsabschnitte taggenau trennen und Antrag, Forderungskonto und Kostenansatz abstimmen.
+
+Die Fallprobe liefert keine Tatsachen für die Akte. Einen neuen Beleg mit der bisherigen Aussage vergleichen und die Fundstelle auch bei gleichem Ergebnis berichtigen. Ändert sich die Bewertung, die betroffenen Stellen samt Folgewirkungen neu fassen. Bleibt ein Widerspruch entscheidend, beide Folgen knapp erklären und gezielt nach dem fehlenden Beleg fragen. Die übrige Arbeit im selben Entwurf abschließen. Interne Prüfnotizen getrennt halten.
+
 ## 1.1. Akte und entscheidende Lücken
 
 Lies die vorhandenen Unterlagen zuerst: Parteien und Vertretung, Bestellung, Vertrag und einbezogene AGB, Leistungsnachweise, Abnahme, Rechnung, Zugang, Mahnungen, Zahlungen, Gegenforderungen und gerichtliche Schreiben. Trenne gesicherte Tatsachen, streitige Behauptungen und fehlende Nachweise. Eine Rechnung belegt nicht automatisch Vertrag, Leistung und Fälligkeit; eine Gesellschaftsschuld begründet keinen persönlichen Anspruch gegen den Gesellschafter.
@@ -73,6 +77,8 @@ Bei einem Prozessauftrag sachliche Zuständigkeit nach Paragrafen 23 und 71 GVG 
 Ist eine hauseigene Vorlage vorhanden, lies `assets/vorlagen-leer/standardklage.md` und `references/hausregeln.json` nur soweit zugänglich und einschlägig. Übernimm Kanzleiangaben, Parteibezeichnungen und Formatvorgaben, keine fremden Tatsachen. Ohne Zusatzskill hier weiterarbeiten; keine Abhängigkeit erfinden. Ein Urkundenprozess setzt die besonderen Voraussetzungen der Paragrafen 592 ff. ZPO voraus; Paragraf 600 ZPO ist keine allgemeine Zuständigkeitsnorm.
 
 ## 1.6. Zahlungsklage und Versandunterlagen
+
+Bei seit dem 01.01.2026 anhängigen Äußerungsklagen (Paragraf 44 EGGVG) zuerst Sichtbarkeit und Anspruch prüfen. Verletzt eine öffentliche Rezension oder ein öffentlicher Kommentar Persönlichkeitsrechte, ist regelmäßig unabhängig vom Wert ausschließlich das LG zuständig (Paragraf 71 Abs. 2 Nr. 7 GVG, grundsätzlich Anwaltszwang nach Paragraf 78 Abs. 1 ZPO). Bei privaten Direktnachrichten, abgrenzbaren Chats oder reinen Urheberrechtsklagen entscheidet ohne Sonderzuweisung bis einschließlich 10.000 Euro das AG, darüber das LG.
 
 Für Paragraf 253 ZPO formuliere bestimmte Anträge, individualisiere jede Rechnung und erläutere den Zahlungsanspruch in chronologischem Zusammenhang. Verbinde streitige Tatsachen mit konkreten Beweisangeboten und Anlagen; Paragraf 286 ZPO regelt die Beweiswürdigung, nicht den materiellen Verzug. Ordne Vertrag, Bestellung, Leistungsnachweis, Rechnung, Zugang, Zahlung und Mahnung den betreffenden Absätzen zu.
 
